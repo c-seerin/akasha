@@ -9,7 +9,7 @@ const content=document.createElement('div');content.className='layout-page-conte
 const heading=document.createElement('div');heading.className='layout-page-heading';form.prepend(heading);
 const footer=document.createElement('div');footer.className='layout-page-footer';footer.innerHTML='<button type="button" data-page-back>返回</button><span aria-live="polite"></span><button type="button" data-page-next>继续　›</button>';inner.append(footer);footer.append(copy);
 let page=0,key='',drafts={};const titles=['','存在信息','种族与能力','个性与补充','档案'];
-const basics=new Set(['a3-name','a3-gender','a3-era','a3-look']);const extras=new Set(['a3-persona','a3-power','a3-notes']);
+const basics=new Set(['a3-name','a3-gender','a3-era','a3-look']);const extras=new Set(['a3-persona','a3-power','a3-notes','a3-saved-talents']);
 function save(){if(!key)return;drafts[key]={};form.querySelectorAll('.a3-grid input,.a3-grid select,.a3-grid textarea').forEach(e=>drafts[key][e.id]=e.value);}
 function show(n){page=n;root.dataset.page=String(n);types.hidden=n!==0;quote.hidden=n!==0;form.hidden=n===0||n===4;pick.hidden=n!==4;copy.hidden=n!==4;oldBack.hidden=true;heading.textContent=titles[n]; // subtype is shown on the identity page below
 form.querySelectorAll('.a3-grid>label').forEach(l=>{const id=l.querySelector('input,select,textarea')?.id;const group=basics.has(id)?1:extras.has(id)?3:2;l.hidden=group!==n;});
