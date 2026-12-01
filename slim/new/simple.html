@@ -4906,4 +4906,75 @@ select{ color:inherit; }
   setTimeout(sync, 300);
 })();
 </script>
+<script id="category-shim">
+/* 这个页面里的「作品分类磁贴」是静态写死的，而 createBrowser() 因为
+   #timeline-grid 上已经有 data-entry-categories-ready="true" 会直接 return，
+   结果磁贴从来没有绑过点击 —— 点了没反应。这里补上。 */
+(function(){
+  function wire(wrapId, gridId){
+    var wrap=document.getElementById(wrapId), grid=document.getElementById(gridId);
+    if(!wrap||!grid||wrap.dataset.shimReady) return;
+    var index=wrap.querySelector('.entry-category-index');
+    var toolbar=wrap.querySelector('.entry-category-toolbar');
+    var heading=wrap.querySelector('.entry-category-heading');
+    var count=wrap.querySelector('.entry-category-count');
+    var back=wrap.querySelector('.entry-category-back');
+    var status=wrap.querySelector('.entry-category-status');
+    var reveal=wrap.querySelector('.entry-category-reveal');
+    var tiles=wrap.querySelectorAll('.entry-category-tile');
+    var cards=[].slice.call(grid.children).filter(function(n){return n.classList.contains('timeline-card');});
+    if(!tiles.length) return;
+    wrap.dataset.shimReady='1';
+    var seriesTitle=document.getElementById('series-title');
+    var seriesGrid=document.getElementById('series-grid');
+
+    function sync(){                       /* 同步「已选」提示 */
+      var sel=grid.querySelector('input.pick:checked');
+      var card=sel&&sel.closest('.timeline-card');
+      var h=card&&card.querySelector('h4');
+      if(status) status.textContent = h ? ('已选：'+h.textContent.trim()) : '尚未选择世界线';
+      if(reveal) reveal.hidden = !sel;
+    }
+    function show(tile){
+      cards.forEach(function(c){ c.hidden=false; });
+      if(index) index.hidden=true;
+      if(toolbar) toolbar.hidden=false;
+      if(heading){
+        var t=tile.querySelector('.entry-category-tile-title');
+        heading.textContent=(t?t.textContent:tile.textContent).trim();
+      }
+      if(count) count.textContent=cards.length+' 个登录点';
+      grid.hidden=false;
+      if(seriesTitle) seriesTitle.hidden=true;
+      if(seriesGrid) seriesGrid.hidden=true;
+      tiles.forEach(function(x){ x.setAttribute('aria-expanded', String(x===tile)); });
+      sync();
+    }
+    function showIndex(){
+      grid.hidden=true;
+      if(toolbar) toolbar.hidden=true;
+      if(index) index.hidden=false;
+      if(seriesTitle) seriesTitle.hidden=false;
+      if(seriesGrid) seriesGrid.hidden=false;
+      tiles.forEach(function(x){ x.setAttribute('aria-expanded','false'); });
+      try{ wrap.scrollIntoView({block:'start',behavior:'instant'}); }catch(e){}
+    }
+    tiles.forEach(function(t){
+      t.addEventListener('click', function(){ show(t); });
+      t.addEventListener('keydown', function(e){
+        if(e.key==='Enter'||e.key===' '){ e.preventDefault(); show(t); }
+      });
+    });
+    if(back) back.addEventListener('click', showIndex);
+    grid.addEventListener('change', sync);
+    if(reveal) reveal.addEventListener('click', function(){
+      grid.hidden=false;
+      try{ grid.scrollIntoView({block:'start',behavior:'instant'}); }catch(e){}
+    });
+    sync();
+  }
+  wire('timeline-grid-categories','timeline-grid');
+  wire('servant-timeline-grid-categories','servant-timeline-grid');
+})();
+</script>
 </body></html>
