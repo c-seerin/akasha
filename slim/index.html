@@ -609,18 +609,36 @@ html body #news-dialog .news-home-intro .myth-writing .wb-item {
 })();
 </script>
 <script id="lazy-audio-warmup">
-/* 首屏不再下载 5 条音轨；首次交互后按需 preload，避免音频抢走图片带宽 */
+/* 首屏不下载任何音频。主界面 BGM 延后到 load 之后；
+   彩蛋页面的音频（里侧语音/BGM、异闻带 BGM、雨声雷声）在 load 后 1 秒整段后台预取，
+   保证长按/点击触发时已经就绪，按点播放。 */
 (function(){
+  var MAIN=/star_born|oblivious_inst/;
   var armed=false;
+  function prefetch(url){
+    try{ var a=document.createElement('audio'); a.preload='auto'; a.src=url; a.load(); }catch(e){}
+  }
   function arm(){
     if(armed) return; armed=true;
-    var list=document.querySelectorAll('audio[preload="none"]');
-    for(var i=0;i<list.length;i++){ try{ list[i].preload='metadata'; }catch(e){} }
+    var list=document.querySelectorAll('audio');
+    for(var i=0;i<list.length;i++){
+      var a=list[i], src=a.getAttribute('src')||'';
+      if(MAIN.test(src)) continue;                 /* 主界面 BGM 交给它自己的自动播放逻辑 */
+      if(!src) continue;
+      try{ a.preload='auto'; }catch(e){}
+      try{ a.load(); }catch(e){}
+    }
+    /* 这三条是运行时 new Audio 创建的，先拉进 HTTP 缓存 */
+    prefetch('https://c-seerin.github.io/akasha/slim/new/img/fgo/lbpv/faerie_bgm.mp3');   /* 异闻带 BGM */
+    prefetch('https://c-seerin.github.io/akasha/slim/new/img/fgo/lbpv/rain.mp3');         /* 快闪雨声 */
+    prefetch('https://c-seerin.github.io/akasha/slim/new/img/fgo/lbpv/thunder.mp3');      /* 快闪雷声 */
   }
-  ['pointerdown','keydown','touchstart','wheel'].forEach(function(t){
+  ['pointerdown','keydown','touchstart'].forEach(function(t){
     window.addEventListener(t, arm, {capture:true, passive:true, once:true});
   });
-  setTimeout(arm, 12000);
+  function later(){ setTimeout(arm, 1000); }
+  if(document.readyState==='complete') later();
+  else window.addEventListener('load', later, {once:true});
 })();
 </script>
 </head>
@@ -2659,7 +2677,7 @@ if(p2 && p2.then) p2.then(function(){ paint(); }).catch(function(){});
 else if(p2 && p2.catch) p2.catch(function(){});
 });
 }
-bootPlay();
+function __bootLater(){setTimeout(bootPlay,200);}if(document.readyState==='complete'){__bootLater();}else{window.addEventListener('load',__bootLater,{once:true});}
 function unmuteOnce(){
 if(killed || EMBEDDED) return;
 audio.muted = false; everPlayed = true;
@@ -5033,7 +5051,7 @@ select{ color:inherit; }
     if (t && t.closest && t.closest('.nav-btn')) setTimeout(tryPlay, 60);
   }, true);
   window.addEventListener('hashchange', tryPlay);
-  setTimeout(tryPlay, 600);
+  function __bgmLater(){setTimeout(tryPlay,200);}if(document.readyState==='complete'){__bgmLater();}else{window.addEventListener('load',__bgmLater,{once:true});}
 })();
 </script>
 <script id="lb-bgm-hook-js">
