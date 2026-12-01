@@ -4977,4 +4977,28 @@ select{ color:inherit; }
   wire('servant-timeline-grid-categories','servant-timeline-grid');
 })();
 </script>
+<script id="narr-stop-fix">/* 旁白：离开里侧登录(act3)立刻停止，未听完则下次重播 */
+(function(){
+  var voice=document.getElementById('act2-voice');
+  if(!voice||voice.dataset.stopFix)return;
+  voice.dataset.stopFix='1';
+  function stopVoice(resetArm){
+    var interrupted=false;
+    try{
+      var d=voice.duration||0, t=voice.currentTime||0;
+      interrupted = d>0 && t>0.3 && t<d-0.4;
+      if(!voice.paused) voice.pause();
+      voice.currentTime=0;
+    }catch(e){}
+    if(interrupted && resetArm!==false) window.__narrDone=false;
+  }
+  window.__stopAct2Voice=stopVoice;
+  try{
+    new MutationObserver(function(){
+      if(!document.body.classList.contains('act3')) stopVoice();
+    }).observe(document.body,{attributes:true,attributeFilter:['class']});
+  }catch(e){}
+  document.addEventListener('visibilitychange',function(){ if(document.hidden){ try{voice.pause();}catch(e){} } });
+  window.addEventListener('pagehide',function(){ try{voice.pause(); voice.currentTime=0;}catch(e){} });
+})();</script>
 </body></html>
