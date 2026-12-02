@@ -1,4 +1,15 @@
 /* Scene renderer calibrated against the user's MuMu observations. No game logic. */
+/* divineTimeline shim — new/ 版本没有定义该全局（定义只存在于 slim/index.html 的内联脚本）。
+   不加兜底会让 WorldMap.init 抛 TypeError: reading 'count'，导致地球整块不渲染。 */
+window.divineTimeline=window.divineTimeline||{
+  count:function(){return '';},
+  open:function(id){
+    var el=document.getElementById(id); if(!el) return;
+    var card=el.closest('.timeline-card');
+    if(card&&card.scrollIntoView) card.scrollIntoView({behavior:'smooth',block:'center'});
+    try{ el.checked=true; el.dispatchEvent(new Event('change',{bubbles:true})); }catch(e){}
+  }
+};
 window.AkashaMap={init(canvas){
  const root=canvas.closest('.game-terminal'), gl=canvas.getContext('webgl',{alpha:true,antialias:true,premultipliedAlpha:false});
  const fallback=()=>{canvas.hidden=true;root.querySelector('.map-fallback').hidden=false;};
