@@ -24,7 +24,7 @@
    <div class="globe-tilt"><button data-tilt="1" aria-label="向上旋转">▲</button><button data-tilt="-1" aria-label="向下旋转">▼</button></div>
   </div>
   <div class="terminal-quests">
-   <button class="release-banner" aria-label="查看月の记事录正式发布公告"><span class="banner-title"></span><span class="banner-character" aria-hidden="true"></span><span class="banner-date">上线时间：2026年11月20日0:00</span><span class="new-label">新!</span></button>
+   <button class="release-banner" aria-label="查看月の记事录正式发布公告"><span class="banner-title"></span><span class="banner-character" aria-hidden="true"></span><span class="banner-date">上线时间：2026年12月2日5:00</span><span class="new-label">新!</span></button>
    <div class="banner-indicator" aria-hidden="true"><i></i><span>RELEASE INFORMATION</span></div>
    <a class="quest-banner quest-world" href="#timeline"><span class="quest-tag">STORY</span><span class="quest-text"><strong>迦勒底之门</strong><em>Chaldea Gate</em><small>选择世界线 · 故事由此开始</small></span><span class="quest-seal" aria-hidden="true">◇</span></a>
    <a class="quest-banner quest-summon" href="#roll"><span class="quest-tag">SUMMON</span><span class="quest-text"><strong>天赋召唤</strong><em>Talent Summoning</em><small>出身 · 概念 · 技能 · 装备</small></span><span class="quest-seal" aria-hidden="true">✦</span></a>
@@ -47,7 +47,7 @@
   rankEntrance.addEventListener('click',e=>{e.preventDefault();if(e.detail===0)enterReverse();});
   window.addEventListener('hashchange',cancelRankHold);
   document.addEventListener('visibilitychange',cancelRankHold);
-  $('.release-banner').innerHTML='<img class="whole-release-poster" width="1600" height="600" src="img/announcement-release-wide.png" alt="月の记事录 · 正式发布纪念活动">';
+  $('.release-banner').innerHTML='<img class="whole-release-poster" width="1600" height="600" src="img/announcement-release-wide.png?v=20261202e" alt="月の记事录 · 正式发布纪念活动">';
   const figure=$('#release-top'); figure.hidden=false;
   figure.querySelector('.game-notice-heading').remove();
   figure.querySelector('figcaption').innerHTML='<button class="game-enter-primary" type="button">关闭</button><small>Confirmation</small>';
@@ -68,7 +68,7 @@
   news.querySelector('.news-scroll').append(detailView);
   const releaseArticle=document.createElement('div');
   const releaseImage=figure.querySelector('img');if(releaseImage){const img=releaseImage.cloneNode(true);img.removeAttribute('id');img.className='news-release-image';releaseArticle.append(img);}
-  const releaseText=document.createElement('p');releaseText.textContent='月の记事录 · 正式发布纪念活动\n上线时间：2026年11月20日0:00';releaseArticle.append(releaseText);articleStore.append(releaseArticle);
+  const releaseText=document.createElement('p');releaseText.textContent='月の记事录 · 正式发布纪念活动\n上线时间：2026年12月2日5:00';releaseArticle.append(releaseText);articleStore.append(releaseArticle);
   const homeIntroArticle=document.createElement('div');homeIntroArticle.className='news-home-intro';
   home.querySelectorAll(':scope > .card').forEach(card=>{
    const copy=card.cloneNode(true);
@@ -90,7 +90,7 @@
   ['公告','备注','更新','故障'].forEach((title,i)=>{
    const tab=document.createElement('button');tab.type='button';tab.textContent=title;tab.id='notice-tab-'+i;tab.setAttribute('role','tab');tab.setAttribute('aria-controls','notice-panel-'+i);tabs.append(tab);
    const panel=document.createElement('section');panel.id='notice-panel-'+i;panel.setAttribute('role','tabpanel');panel.setAttribute('aria-labelledby',tab.id);panels.append(panel);tab.addEventListener('click',()=>selectNotice(i));
-   if(i===0){panel.innerHTML='<button class="news-row release-news-row" type="button"><span class="news-date">2026-11-20</span><strong>月の记事录 · 正式发布纪念活动</strong></button>';panel.firstChild.addEventListener('click',()=>openArticle('月の记事录 · 正式发布纪念活动',releaseArticle,panel.firstChild));}
+   if(i===0){panel.innerHTML='<button class="news-row release-news-row" type="button"><span class="news-date">2026-12-02</span><strong>月の记事录 · 正式发布纪念活动</strong></button>';panel.firstChild.addEventListener('click',()=>openArticle('月の记事录 · 正式发布纪念活动',releaseArticle,panel.firstChild));}
    else if(i<3){const row=document.createElement('button');row.type='button';row.className='news-row';row.textContent=i===1?'作者备注':'更新日志';const content=$(i===1?'#log-note':'#log-changelog');if(content)articleStore.append(content);row.addEventListener('click',()=>openArticle(i===1?'作者备注':'更新日志',content,row));panel.append(row);}
    else panel.innerHTML='<p class="news-empty">暂无故障公告</p>';
   });
