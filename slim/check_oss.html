@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AKASHA · OSS 资源自检</title>
+<style>
+:root{--bg:#0b1016;--fg:#e6edf3;--dim:#8b98a5;--ok:#3fb950;--bad:#f85149;--warn:#d29922;--line:#21262d}
+*{box-sizing:border-box}
+body{margin:0;padding:18px;background:var(--bg);color:var(--fg);
+     font:13px/1.55 ui-monospace,Consolas,"Courier New",monospace}
+h1{font-size:16px;margin:0 0 12px;letter-spacing:.08em}
+.box{background:#11161d;border:1px solid var(--line);border-radius:6px;padding:12px;margin-bottom:14px}
+.k{color:var(--dim);display:inline-block;min-width:130px}
+.v{word-break:break-all}
+.ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--warn)}
+#sum{font-size:15px;font-weight:700;margin:6px 0}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{text-align:left;padding:4px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--dim);font-weight:400;position:sticky;top:0;background:var(--bg)}
+td.n{text-align:right;white-space:nowrap}
+.path{word-break:break-all;color:var(--dim)}
+tr.f td{background:rgba(248,81,73,.08)}
+pre{white-space:pre-wrap;word-break:break-all;background:#0d1117;padding:8px;border-radius:4px;
+    font-size:11px;margin:6px 0;color:var(--dim)}
+button{background:#21262d;color:var(--fg);border:1px solid var(--line);border-radius:4px;
+       padding:6px 14px;font:inherit;cursor:pointer}
+button:hover{background:#30363d}
+</style>
+</head>
+<body>
+<h1>AKASHA · OSS 资源自检</h1>
+<div class="box">
+  <div><span class="k">本页地址</span><span class="v" id="here"></span></div>
+  <div><span class="k">Referer</span><span class="v" id="ref"></span></div>
+  <div><span class="k">UA</span><span class="v" id="ua"></span></div>
+  <div><span class="k">时间</span><span class="v" id="ts"></span></div>
+</div>
+<div class="box">
+  <div id="sum">检查中…</div>
+  <div id="detail"></div>
+  <button onclick="location.reload()">重新检查</button>
+</div>
+<div class="box" style="padding:0;overflow:auto;max-height:70vh">
+<table><thead><tr><th>#</th><th>资源</th><th class="n">状态</th><th class="n">大小</th><th>类型</th><th>结果</th></tr></thead>
+<tbody id="tb"></tbody></table>
+</div>
+<script>
+const HOST = 'https://akasha-slim-2026.oss-cn-hangzhou.aliyuncs.com/';
+const KEYS = ["slim/new/img/fgo-ui/WhiteEarth_Color.webp", "slim/new/img/fgo-ui/WhiteEarthBg.webp", "slim/new/img/fgo-ui/questboard_cap401.webp", "slim/new/img/fgo-ui/ordeal-icons.webp", "slim/new/img/fgo-ui/ordeal-shortcut.webp", "slim/new/img/fgo-ui/ordeal-title-original.webp", "slim/new/img/fgo-ui/rank-original.webp", "slim/new/img/fgo-ui/local-render-assets.js", "slim/new/img/terminal-backdrop.webp", "slim/img/fgo/lbpv/moon-pv.mp4", "slim/new/fonts/NotoSerifSC-VF.woff2", "slim/new/fonts/cormorant-var.woff2", "slim/new/fonts/fgo-main.woff2", "slim/new/fonts/manrope-var.woff2", "slim/new/fonts/noto-sc-400.woff2", "slim/new/fonts/noto-sc-600.woff2", "slim/new/img/announcement-release-wide.webp", "slim/new/img/announcement-release.webp", "slim/new/img/audio/rvc_long.mp3", "slim/new/img/audio/welcome_v6.mp3", "slim/new/img/divine-plates/arthur-mark.webp", "slim/new/img/divine-plates/arthur.webp", "slim/new/img/divine-plates/greek-mark.webp", "slim/new/img/divine-plates/greek.webp", "slim/new/img/divine-plates/norse-mark.webp", "slim/new/img/divine-plates/norse.webp", "slim/new/img/divine-plates/sumer-mark.webp", "slim/new/img/divine-plates/sumer.webp", "slim/new/img/entry/shindai.mp3", "slim/new/img/entry/star_born.mp3", "slim/new/img/fgo-ui/CommonUIAtlas.webp", "slim/new/img/fgo-ui/UISkin02TerminalAtlas.webp", "slim/new/img/fgo-ui/blue-dock.webp", "slim/new/img/fgo-ui/dialog-native.webp", "slim/new/img/fgo-ui/ef_header_particles_21.webp", "slim/new/img/fgo-ui/ef_olg_light_ring.webp", "slim/new/img/fgo-ui/formation-bg.webp", "slim/new/img/fgo-ui/formation-blue.webp", "slim/new/img/fgo-ui/formation-character.webp", "slim/new/img/fgo-ui/native-back.webp", "slim/new/img/fgo-ui/native-blue.webp", "slim/new/img/fgo-ui/native-orange.webp", "slim/new/img/fgo-ui/native-silver.webp", "slim/new/img/fgo-ui/notice-close.webp", "slim/new/img/fgo-ui/notice-header.webp", "slim/new/img/fgo-ui/notice-row.webp", "slim/new/img/fgo-ui/notice-tab-off.webp", "slim/new/img/fgo-ui/notice-tab-on.webp", "slim/new/img/fgo-ui/rank-badge.svg", "slim/new/img/fgo-ui/rank-hd.webp", "slim/new/img/fgo-ui/record-panel.webp", "slim/new/img/fgo-ui/release-central-original.webp", "slim/new/img/fgo-ui/release-frame.webp", "slim/new/img/fgo-ui/release-knight.webp", "slim/new/img/fgo-ui/release-parasol.webp", "slim/new/img/fgo-ui/release-rainbow-clean.webp", "slim/new/img/fgo-ui/release-summon-title.webp", "slim/new/img/fgo-ui/reverse-vellum-grain.svg", "slim/new/img/fgo-ui/reverse-vellum-print.svg", "slim/new/img/fgo-ui/silver-header.webp", "slim/new/img/fgo-ui/summon-button.webp", "slim/new/img/fgo-ui/summon-card.webp", "slim/new/img/fgo-ui/summon-holdings.webp", "slim/new/img/fgo-ui/summon-notice-banner.jpg", "slim/new/img/fgo-ui/summon-scene.json", "slim/new/img/fgo-ui/terminal-scene.webp", "slim/new/img/fgo/Fate_Grand_Order_奏章IV_人类裁决法庭_三位一体_梅塔特洛努斯.webp", "slim/new/img/fgo/Lostbelt_No_1_永久冻土帝国_阿纳斯塔西娅.webp", "slim/new/img/fgo/Lostbelt_No_2_无间冰焰世纪_诸神黄昏.webp", "slim/new/img/fgo/Lostbelt_No_3.webp", "slim/new/img/fgo/Lostbelt_No_4.webp", "slim/new/img/fgo/Lostbelt_No_5.webp", "slim/new/img/fgo/Lostbelt_No_6_妖精圆桌领域_阿瓦隆_勒_菲.webp", "slim/new/img/fgo/Lostbelt_No_7_黄金树海纪行_纳维_米克特兰.webp", "slim/new/img/fgo/Ordeal_Call_III_新灵长后继战_Archetype_Inception.webp", "slim/new/img/fgo/Ordeal_Call_II_不可逆废弃孔_Id.webp", "slim/new/img/fgo/Ordeal_Call_I_虚数罗针盘_Paper_Moon.webp", "slim/new/img/fgo/lbpv/faerie_bgm.mp3", "slim/new/img/fgo/lbpv/flash_full_v2.mp4", "slim/new/img/fgo/lbpv/rain.mp3", "slim/new/img/fgo/lbpv/thunder.mp3", "slim/new/img/fgo/亚种特异点III_尸山血河舞台_下总国.webp", "slim/new/img/fgo/亚种特异点II_传承地底世界_雅戈泰.webp", "slim/new/img/fgo/亚种特异点IV_禁忌降临庭园_塞勒姆.webp", "slim/new/img/fgo/亚种特异点I_恶性隔绝魔境_新宿.webp", "slim/new/img/fgo/地狱界曼荼罗_平安京_轰雷一闪.webp", "slim/new/img/fgo/死想显现界域_Traum_某个幻想的生与死.webp", "slim/new/img/fgo/特异点F_燃烧污染都市_冬木.webp", "slim/new/img/fgo/第一特异点_邪龙百年战争_奥尔良.webp", "slim/new/img/fgo/第七特异点_绝对魔兽战线_巴比伦尼亚.webp", "slim/new/img/fgo/第三特异点_封锁终局四海_俄刻阿诺斯.webp", "slim/new/img/fgo/第二特异点.webp", "slim/new/img/fgo/第五特异点_北美神话大战_合众为一.webp", "slim/new/img/fgo/第六特异点_神圣圆桌领域_卡美洛.webp", "slim/new/img/fgo/第四特异点_死界魔雾都市_伦敦.webp", "slim/new/img/fgo/终局特异点_冠位时间神殿_所罗门.webp", "slim/new/img/fgo/非灵长生存圈_通古斯卡_圣域.webp", "slim/new/img/kara/avalon.webp", "slim/new/img/kara/avalon_light.webp", "slim/new/img/kara/bg.webp", "slim/new/img/kara/gate_word.webp", "slim/new/img/kara/hy_dai_metal.webp", "slim/new/img/kara/hy_shen_metal.webp", "slim/new/img/summon-composer/arrow.webp", "slim/new/img/summon-composer/button-coral.webp", "slim/new/img/summon-composer/button-gold.webp", "slim/new/img/summon-composer/button-purple.webp", "slim/new/img/summon-composer/characters.webp", "slim/new/img/summon-composer/labels-stars.webp", "slim/new/img/works/apocrypha.webp", "slim/new/img/works/ccc.webp", "slim/new/img/works/elmelloi.webp", "slim/new/img/works/extra.webp", "slim/new/img/works/fate_zero.webp", "slim/new/img/works/fgo.webp", "slim/new/img/works/fsn.webp", "slim/new/img/works/fsn_hf.svg", "slim/new/img/works/hollow.webp", "slim/new/img/works/kara.webp", "slim/new/img/works/last_encore.webp", "slim/new/img/works/mahoyo.webp", "slim/new/img/works/melty.webp", "slim/new/img/works/prisma.webp", "slim/new/img/works/prototype.webp", "slim/new/img/works/strange_fake.webp", "slim/new/img/works/tsukihime_r.webp"];
+document.getElementById('here').textContent = location.href;
+document.getElementById('ref').textContent  = document.referrer || '(空 — 浏览器未发送 Referer)';
+document.getElementById('ua').textContent   = navigator.userAgent;
+document.getElementById('ts').textContent   = new Date().toLocaleString('zh-CN');
+
+const IMG = /\.(webp|png|jpg|jpeg|gif|svg)(\?|$)/i;
+const tb = document.getElementById('tb');
+let ok=0, bad=0, done=0;
+const fails=[];
+
+function row(i, key){
+  const tr=document.createElement('tr');
+  tr.innerHTML = `<td class="n">${i}</td><td class="path">${key}</td>
+                  <td class="n">—</td><td class="n">—</td><td>—</td><td>…</td>`;
+  tb.appendChild(tr);
+  return tr;
+}
+
+function mark(tr, status, size, type, verdict, good){
+  const c=tr.children;
+  c[2].textContent = status;
+  c[3].textContent = size ? (size/1024).toFixed(1)+' KB' : '—';
+  c[4].textContent = type || '—';
+  c[5].innerHTML = good ? `<span class="ok">${verdict}</span>` : `<span class="bad">${verdict}</span>`;
+  if(!good) tr.classList.add('f');
+}
+
+function check(i, key){
+  return new Promise(res=>{
+    const tr = row(i, key);
+    const url = HOST + key.split('/').map(encodeURIComponent).join('/');
+    if(IMG.test(key)){
+      const img = new Image();
+      const t0 = performance.now();
+      img.onload = ()=>{ ok++; mark(tr, 200, img.naturalWidth? 0:0, 'image',
+        `✅ 解码成功 ${img.naturalWidth}×${img.naturalHeight} (${(performance.now()-t0).toFixed(0)}ms)`, true); res(); };
+      img.onerror = ()=>{ bad++; fails.push(key);
+        mark(tr, 'FAIL', 0, 'image', '❌ 加载/解码失败（403 或 404 或内容损坏）', false); res(); };
+      img.src = url;
+    } else {
+      fetch(url, {method:'GET', mode:'cors', cache:'no-store'})
+        .then(r=>{
+          const len = r.headers.get('content-length');
+          const ct  = r.headers.get('content-type');
+          if(r.ok){ ok++; mark(tr, r.status, +len||0, ct, '✅ 正常', true); }
+          else { bad++; fails.push(key+' ('+r.status+')'); mark(tr, r.status, +len||0, ct, '❌ HTTP '+r.status, false); }
+          res();
+        })
+        .catch(e=>{ bad++; fails.push(key+' ('+e.message+')');
+          mark(tr, 'ERR', 0, '', '❌ '+e.message, false); res(); });
+    }
+    done++;
+    if(done % 10 === 0 || done === KEYS.length){
+      document.getElementById('sum').innerHTML =
+        `已检查 ${done}/${KEYS.length} &nbsp; <span class="ok">成功 ${ok}</span> &nbsp; <span class="bad">失败 ${bad}</span>`;
+    }
+  });
+}
+
+(async ()=>{
+  // 分批并发，避免一次性打爆
+  const BATCH = 6;
+  for(let i=0;i<KEYS.length;i+=BATCH){
+    await Promise.all(KEYS.slice(i,i+BATCH).map((k,j)=>check(i+j+1, k)));
+  }
+  const s = document.getElementById('sum');
+  if(bad===0){
+    s.innerHTML = `<span class="ok">✅ 全部 ${KEYS.length} 个资源加载正常</span> —— 素材侧没有问题，如果页面仍显示异常，是浏览器缓存或页面 JS 的问题`;
+  }else{
+    s.innerHTML = `<span class="bad">❌ ${bad} 个资源加载失败</span>（成功 ${ok}）`;
+    document.getElementById('detail').innerHTML =
+      '<pre>失败清单：\n' + fails.join('\n') + '</pre>' +
+      (document.referrer
+        ? '<pre>若大量 403：当前 Referer 是 <b>'+document.referrer+'</b>，需要把它的域名加进 OSS 防盗链白名单。</pre>'
+        : '<pre>若大量 403：本页没有 Referer，请通过正常入口打开。</pre>');
+  }
+})();
+</script>
+</body>
+</html>
