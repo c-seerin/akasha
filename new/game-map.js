@@ -65,7 +65,8 @@ window.AkashaMap={init(canvas){
  root.querySelector('.map-overview').onclick=()=>{overview();root.querySelector('[data-chapter]').focus();};
  function setMode(next){mode=next;focus=null;tween=null;root.classList.toggle('is-globe',!!mode);document.body.classList.toggle('show-ordeal',!!mode&&document.body.dataset.screen==='home');root.classList.remove('map-focused','moon-focused');canvas.dataset.mode=mode?'globe':'cylinder';yaw=mode?2.05:.8;pitch=mode?.68:.50;roll=mode?0:.23;zoom=mode?.833:.86;shift=0;canvas.dataset.focus='';root.querySelectorAll('[data-map]').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.map==='globe')===!!mode)));}
  root.querySelectorAll('[data-map]').forEach(b=>b.onclick=()=>setMode(b.dataset.map==='globe'?1:0));setMode(0);
- window.AkashaMap.openDivine=()=>{location.hash='home';setMode(1);root.querySelector('[data-chapter]').focus({preventScroll:true});};
+ // new/ 版没有 [data-chapter] 节点，直接 .focus() 会抛 TypeError，点击等于没反应
+ window.AkashaMap.openDivine=()=>{location.hash='home';setMode(1);const tgt=root.querySelector('[data-chapter]')||document.querySelector('.timeline-card');if(tgt){try{tgt.focus({preventScroll:true});}catch(e){}if(tgt.scrollIntoView)tgt.scrollIntoView({behavior:'smooth',block:'center'});}};
  const exit=document.createElement('button');exit.className='divine-map-exit';exit.textContent='◀ 返回终端';exit.onclick=()=>{setMode(0);document.querySelector('.ordeal-entry')?.focus({preventScroll:true});};root.querySelector('.ordeal-ui').append(exit);
  document.querySelector('.game-back').addEventListener('click',e=>{if(mode&&document.body.dataset.screen==='home'){e.preventDefault();e.stopImmediatePropagation();setMode(0);}},true);
  const formBack=document.createElement('button');formBack.type='button';formBack.className='divine-form-back';formBack.textContent='◀ 返回神代地图';formBack.onclick=()=>window.AkashaMap.openDivine();document.getElementById('divine-login').prepend(formBack);
