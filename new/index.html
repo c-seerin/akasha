@@ -358,10 +358,10 @@ window.akashaRenderAssetURL = (() => {
   </div>
   <figure class="release-hero" id="release-top">
     <div class="game-notice-heading"><span>INFORMATION</span><strong>正式发布纪念公告</strong><button type="button" class="game-enter" aria-label="关闭公告，进入终端">×</button></div>
-    <a href="img/announcement-release.png?v=20261120" target="_blank" rel="noopener" aria-label="查看月の记事录正式发布海报原图">
-      <img src="img/announcement-release.png?v=20261120" width="1672" height="941" fetchpriority="high" alt="月の记事录正式发布纪念活动。上线时间：2026年11月20日0:00。">
+    <a href="img/announcement-release.webp?v=20261202e" target="_blank" rel="noopener" aria-label="查看月の记事录正式发布海报原图">
+      <img src="img/announcement-release.webp?v=20261202e" width="1672" height="941" fetchpriority="high" alt="月の记事录正式发布纪念活动。上线时间：2026年12月2日5:00。">
     </a>
-    <figcaption><span>2026.11.20 / 00:00 上线</span><a href="img/announcement-release.png?v=20261120" target="_blank" rel="noopener">查看原图 ↗</a><button class="game-enter game-enter-primary" type="button">进入终端 <span aria-hidden="true">▶</span></button></figcaption>
+    <figcaption><span>2026.12.02 / 05:00 上线</span><a href="img/announcement-release.webp?v=20261202e" target="_blank" rel="noopener">查看原图 ↗</a><button class="game-enter game-enter-primary" type="button">进入终端 <span aria-hidden="true">▶</span></button></figcaption>
   </figure>
   <header id="site-title">
     <h1 class="st-zh">月の记事录</h1>
@@ -398,7 +398,7 @@ window.akashaRenderAssetURL = (() => {
       </div>
       <div class="release-intro">
         <div><span class="release-eyebrow">RELEASE INFORMATION / 发布公告</span><h2>新的故事，从这一页开始。</h2><p>选择你的世界线，写下属于你的型月记录。</p></div>
-        <div class="release-date"><span>正式上线</span><strong>2026.11.20</strong><time datetime="2026-11-20T00:00:00+08:00">00:00 · 北京时间</time></div>
+        <div class="release-date"><span>正式上线</span><strong>2026.12.02</strong><time datetime="2026-12-02T05:00:00+08:00">00:00 · 北京时间</time></div>
       </div>
       <div class="release-actions" aria-label="快捷入口">
         <a class="release-action" href="#timeline"><span class="action-number">01</span><span><strong>选择世界线</strong><small>从历史的分歧处启程</small></span><span class="action-arrow" aria-hidden="true">↗</span></a>
@@ -5048,6 +5048,30 @@ html.touch-editing body{padding-bottom:var(--keyboard-inset)!important}
   wire('servant-timeline-grid-categories','servant-timeline-grid');
 })();
 </script>
+<script id="narr-stop-fix">/* 旁白：离开里侧登录(act3)立刻停止，未听完则下次重播 */
+(function(){
+  var voice=document.getElementById('act2-voice');
+  if(!voice||voice.dataset.stopFix)return;
+  voice.dataset.stopFix='1';
+  function stopVoice(resetArm){
+    var interrupted=false;
+    try{
+      var d=voice.duration||0, t=voice.currentTime||0;
+      interrupted = d>0 && t>0.3 && t<d-0.4;
+      if(!voice.paused) voice.pause();
+      voice.currentTime=0;
+    }catch(e){}
+    if(interrupted && resetArm!==false) window.__narrDone=false;
+  }
+  window.__stopAct2Voice=stopVoice;
+  try{
+    new MutationObserver(function(){
+      if(!document.body.classList.contains('act3')) stopVoice();
+    }).observe(document.body,{attributes:true,attributeFilter:['class']});
+  }catch(e){}
+  document.addEventListener('visibilitychange',function(){ if(document.hidden){ try{voice.pause();}catch(e){} } });
+  window.addEventListener('pagehide',function(){ try{voice.pause(); voice.currentTime=0;}catch(e){} });
+})();</script>
 </body></html>
 
 
