@@ -61,10 +61,10 @@ const init=()=>{
   const heading=x.card.querySelector('h4');if(x.id==='pick-prisma-s1')heading.textContent='Fate/kaleid liner';
   const logo=x.card.querySelector('.work-logo');
   if(logo){const classify=()=>{if(logo.naturalHeight/ logo.naturalWidth>1.05)x.card.classList.add('raised-logo-card');};if(logo.complete)classify();else logo.addEventListener('load',classify,{once:true});}
- if(logo?.getAttribute('src').includes('prisma.webp'))x.card.classList.add('champagne-story','wide-logo-story');
-  else if(logo?.getAttribute('src').includes('elmelloi.webp'))x.card.classList.add('wide-logo-story');
- 
-  const group=groups.find(g=>g.ids.includes(x.id));if(group?.id==='mahoyo')x.card.classList.add('mahoyo-blue');
+  const group=groups.find(g=>g.ids.includes(x.id));
+  if(logo?.getAttribute('src').includes('prisma.webp'))x.card.classList.add('champagne-story','wide-logo-story');
+  else if(group?.id==='case-files'||group?.id==='adventures')x.card.classList.add('wide-logo-story');
+  if(group?.id==='mahoyo')x.card.classList.add('mahoyo-blue');
   const palette={'fate-series':[11000,0],'prisma':[11000,55],'case-files':[11000,38],'adventures':[12000,30],'tsukihime':[11000,22],'kara':[11000,8],'mahoyo':[11000,0],'custom':[11000,290]};
   if(!x.card.querySelector('textarea,input:not([type=radio])')){paintWorkBoard(x.card,'',...(palette[group?.id]||[11000,0]));x.card.classList.add('metal-story-card');}
  x.card.tabIndex=0;x.card.setAttribute('role','button');x.card.setAttribute('aria-label',x.card.querySelector('h4')?.textContent.trim()||x.radio.value);
