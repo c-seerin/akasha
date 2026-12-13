@@ -3,7 +3,7 @@
  const root=document.querySelector('#roll'), grid=document.querySelector('#fs-grid');
  if(!root||!grid||root.dataset.summonView)return;root.dataset.summonView='pool';
  const brand=root.querySelector('.fs-brand');
- brand.innerHTML=`<img class="release-figure figure-knight" src="img/fgo-ui/release-knight.svg" alt="白色铠甲骑士"><img class="release-figure figure-parasol" src="img/fgo-ui/release-parasol.svg" alt="白发持伞少女"><img class="release-rainbow" src="img/fgo-ui/release-rainbow-clean.png" alt="" aria-hidden="true"><img class="release-title" src="img/fgo-ui/release-summon-title.svg" alt="月の记事录 正式发布 纪念活动"><img class="release-central-original" src="img/fgo-ui/release-central-original.png" alt="原版召唤中央组件，原文字对照"><div class="release-fan" aria-hidden="true"><img src="img/fgo-ui/summon-card.svg"><img src="img/fgo-ui/summon-card.svg"><img src="img/fgo-ui/summon-card.svg"></div><div class="release-heading"><strong>命运召唤</strong><span>纪念卡池</span></div><div class="release-strip"><span>月の记事录发布纪念<br><b>命运卡池推荐召唤</b></span><time datetime="2026-12-02T05:00:00+08:00">12月2日（周三）<br><b>5:00开始！</b></time></div><div class="release-rules"><strong class="release-rule-title">出身召唤</strong><div class="release-rule-text">每次呈现 <em>6 张</em>出身卡牌<br>选择 <em>1～2 张</em>作为你的出身</div></div><p class="release-note">依次完成出身、概念、技能、装备四步选择。可通过「持有状况」查看已选卡牌。</p>`;
+ brand.innerHTML=`<div class="release-rules"><strong class="release-rule-title">出身召唤</strong><div class="release-rule-text">每次呈现 <em>6 张</em>出身卡牌<br>选择 <em>1～2 张</em>作为你的出身</div></div>`;
 
  const roll=document.querySelector('#fs-roll');roll.innerHTML='<span>召唤 × 6</span>';
  const names=['出身','概念','技能','装备'], counts=[6,3,4,3], picks=['1～2','1','2','1'];
@@ -20,7 +20,7 @@
  results.innerHTML='<header><button type="button" class="results-dismiss" aria-label="关闭召唤结果">×</button><h2 id="summon-results-title">召唤结果</h2><p class="results-rule"></p></header><div class="results-scroll"></div><footer><button type="button" data-action="clear">清空选择</button><button type="button" data-action="redraw">重新抽取</button><button type="button" data-action="close">确认选择</button></footer>';
  root.append(results);results.querySelector('.results-scroll').append(grid,detail);
  const skin=document.createElement('style');skin.textContent=`
- body #app-shell #roll dialog.summon-results-dialog{position:fixed!important;inset:0!important;margin:auto!important;width:min(1100px,94vw);height:min(620px,86dvh);max-width:none;max-height:none;padding:28px 34px 50px;border:0;background:url('img/fgo-ui/release-frame.png') center/100% 100% no-repeat;color:white;overflow:hidden;font-family:SummonFGO,sans-serif;box-sizing:border-box}
+ body #app-shell #roll dialog.summon-results-dialog{position:fixed!important;inset:0!important;margin:auto!important;width:min(1100px,94vw);height:min(620px,86dvh);max-width:none;max-height:none;padding:28px 34px 50px;border:0;background:url('img/fgo-ui/release-frame.webp') center/100% 100% no-repeat;color:white;overflow:hidden;font-family:SummonFGO,sans-serif;box-sizing:border-box}
  #roll dialog.summon-results-dialog:not([open]){display:none!important}
  #roll dialog.summon-results-dialog[open]{display:flex!important;flex-direction:column;gap:14px}
  .summon-results-dialog::backdrop{background:#020b21a8}
@@ -58,5 +58,5 @@
  const refresh=()=>{grid.querySelectorAll('.fs-card').forEach(c=>{c.setAttribute('aria-label',c.querySelector('h4')?.textContent);c.setAttribute('aria-pressed',String(c.classList.contains('picked')));});};
  new MutationObserver(refresh).observe(grid,{childList:true});refresh();
  window.addEventListener('hashchange',()=>{if(location.hash==='#roll')setView('pool')});
- };if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(start,0));else start();
+ };const maybeStart=()=>{if(location.hash==='#roll'||document.body?.dataset?.screen==='roll')start();};window.addEventListener('hashchange',maybeStart);const onReady=()=>{maybeStart();if(document.body)new MutationObserver(maybeStart).observe(document.body,{attributes:true,attributeFilter:['data-screen']});};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',onReady);else onReady();
 })();

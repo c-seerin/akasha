@@ -107,17 +107,6 @@
     '巴泽特':              SG_DB.bazett
   };
 
-  const MYSTIC_CODES = [
-    { slug: 'clock-tower',      short: '魔术协会', full: '魔术礼装·魔术协会制服' },
-    { slug: 'atlas',            short: '阿特拉斯', full: '魔术礼装·阿特拉斯院制服' },
-    { slug: 'chaldea-decisive', short: '决战制服', full: '决战用迦勒底制服' },
-    { slug: 'chaldea-std',      short: '迦勒底',   full: '魔术礼装·迦勒底' },
-    { slug: 'fuyuki-2004',      short: '2004碎片', full: '2004年的碎片' },
-    { slug: 'misaki-high',      short: '三咲校服', full: '三咲高校学生服' },
-    { slug: 'souya-high',       short: '总耶校服', full: '总耶高校学生服' },
-    { slug: 'lunar-sea',        short: '月之海',   full: '月之海的记忆' }
-  ];
-
   const CANON_ROSTER = [
     { name: '阿尔托莉雅·潘德拉贡', sub: 'Fate/stay night', line: 'Fate/stay night · 第五次圣杯战争', note: '以剑阶现界冬木，守护契约御主', img: 'img/fgo-creator/thumb-saber-artoria.webp' },
     { name: '摩根',                sub: '妖精圆桌领域',    line: 'Fate/Grand Order · 妖精圆桌领域', note: '坐镇卡美洛白垩之城的冬之女王', img: 'img/fgo-creator/thumb-berserker-morgan.webp' },
@@ -229,10 +218,9 @@
   const MAGUS_PRESETS = [
     {
       label: '时钟塔学生',
-      mc: 'clock-tower',
       data: {
         'p-name': '久世苍真', 'p-gender': '男', 'p-age': '19', 'p-body': '匀称',
-        'p-look': '魔术协会制服大衣，左腕缠着灵脉抑制带。',
+        'p-look': '',
         'p-origin': '映射', 'p-circuit-quantity': 'B级 (30-49条)', 'p-circuit-quality': 'A级 (最高等级/异质 - Abnormal)',
         'p-persona': '冷静审慎，凡事先留退路。',
         'p-idea': '看清代价，再去触碰神秘。',
@@ -244,10 +232,9 @@
     },
     {
       label: '阿特拉斯院',
-      mc: 'atlas',
       data: {
         'p-name': '拉蒂亚', 'p-gender': '女', 'p-age': '18', 'p-body': '纤细',
-        'p-look': '阿特拉斯院制服，随身带着演算丝线与水晶棱镜。',
+        'p-look': '',
         'p-origin': '分割', 'p-circuit-quantity': 'D级 (1-9条)', 'p-circuit-quality': 'B级 (优秀)',
         'p-persona': '理性寡言，求知欲极强。',
         'p-idea': '回路不足，就用演算补齐。',
@@ -259,10 +246,9 @@
     },
     {
       label: '冬木少年',
-      mc: 'fuyuki-2004',
       data: {
         'p-name': '白石朔', 'p-gender': '男', 'p-age': '17', 'p-body': '精悍',
-        'p-look': '深色学园外套，指节留有锻习魔术的淡白灼痕。',
+        'p-look': '',
         'p-origin': '剑', 'p-circuit-quantity': 'C级 (10-29条)', 'p-circuit-quality': 'C级 (凡庸/平均)',
         'p-persona': '执拗认真，遇事容易逞强。',
         'p-idea': '先把眼前的人护住再说。',
@@ -277,8 +263,7 @@
   const state = {
     openingMode: 'direct',
     genesisHint: '',
-    forcedSource: 'auto',
-    mysticCode: 'clock-tower'
+    forcedSource: 'auto'
   };
 
   const $ = (sel, root = document) => root.querySelector(sel);
@@ -463,8 +448,7 @@
     const gender = val('p-gender') || '男';
     const age = val('p-age') || '19';
     const body = val('p-body') || '匀称';
-    const mcObj = MYSTIC_CODES.find(m => m.slug === state.mysticCode) || MYSTIC_CODES[0];
-    const look = val('p-look') || `身着${mcObj.full}`;
+    const look = val('p-look') || '未特定（由玩家自行定义或随场景自然着装）';
     const origin = val('p-origin') || '观测';
     const qty = val('p-circuit-quantity') || 'C级 (10-29条)';
     const qual = val('p-circuit-quality') || 'B级 (优秀)';
@@ -490,7 +474,6 @@
       `起源: ${origin}`,
       `魔术回路·量: ${qty}`,
       `魔术回路·质: ${qual}`,
-      `礼装外观: ${mcObj.full}`,
       '',
       '【世界登录点】',
       world.full,
@@ -606,7 +589,7 @@
     ];
     bar.innerHTML = modes.map(([id, plateSrc, title]) => `
       <a href="#${id}" class="cd-plate-tab${id === activeScreen ? ' is-active' : ''}" title="${title}">
-        <img src="${plateSrc}" alt="${title}" draggable="false">
+        <img data-cd-src="${plateSrc}" alt="${title}" draggable="false">
         <span class="cd-plate-label">${title}</span>
       </a>
     `).join('');
@@ -779,8 +762,8 @@
     left.innerHTML = `
       <div class="cd-left-shell">
         <div class="cd-sg-card-wrap" aria-label="FGO 灵基圣肖像卡">
-          <img class="cd-sg-art is-classcard" data-sv-art src="img/fgo-creator/card-gold-saber.webp" alt="" draggable="false">
-          <img class="cd-sg-frame" data-sv-frame src="img/fgo-creator/frame-5-saber.webp" alt="" draggable="false">
+          <img class="cd-sg-art is-classcard" data-sv-art data-cd-src="img/fgo-creator/card-gold-saber.webp" alt="" draggable="false">
+          <img class="cd-sg-frame" data-sv-frame data-cd-src="img/fgo-creator/frame-5-saber.webp" alt="" draggable="false">
           <div class="cd-sg-nameplate">
             <strong data-sv-title-name>Saber · 剑士</strong>
             <small data-sv-title-sub>秩序·善 ｜ 御主：待定</small>
@@ -874,7 +857,7 @@
       btn.type = 'button';
       btn.className = 'cd-class-tile';
       btn.dataset.classId = c.id;
-      btn.innerHTML = `<img src="img/fgo-creator/icon-${c.slug}.png" alt="" draggable="false"><strong>${c.id}</strong><small>${c.cn}</small>`;
+      btn.innerHTML = `<img data-cd-src="img/fgo-creator/icon-${c.slug}.png" alt="" draggable="false"><strong>${c.id}</strong><small>${c.cn}</small>`;
       btn.addEventListener('click', () => {
         setInputValue('s-class', c.id, 'servant-profile');
         refreshAllStudios();
@@ -1103,7 +1086,7 @@
     pGender.placeholder = '男 / 女';
     pAge.placeholder = '如：19';
     pBody.placeholder = '如：匀称';
-    pLook.placeholder = '衣着与外貌特征';
+    pLook.placeholder = '选填，留空则不预设固定长相与衣着';
     pOrigin.placeholder = '如：剑 / 空虚 / 观测';
     pPersona.placeholder = '日常性格';
     pIdea.placeholder = '行事准则';
@@ -1114,22 +1097,71 @@
     const studio = document.createElement('div');
     studio.className = 'cd-studio';
 
-    /* Left Wing: Official FGO Master Mystic Code Standing Stage + Command Spell */
+    const ticksMarkup = Array.from({ length: 24 }, (_, i) => {
+      const a = (i * 15) * Math.PI / 180;
+      const r1 = i % 6 === 0 ? 81 : (i % 2 === 0 ? 84 : 86);
+      const r2 = 91;
+      const x1 = (120 + r1 * Math.cos(a)).toFixed(1);
+      const y1 = (120 + r1 * Math.sin(a)).toFixed(1);
+      const x2 = (120 + r2 * Math.cos(a)).toFixed(1);
+      const y2 = (120 + r2 * Math.sin(a)).toFixed(1);
+      return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${i % 6 === 0 ? '#ffe79e' : 'rgba(245,223,155,0.48)'}" stroke-width="${i % 6 === 0 ? '1.8' : '1'}"/>`;
+    }).join('');
+    const nodesMarkup = Array.from({ length: 8 }, (_, i) => {
+      const a = (i * 45 - 90) * Math.PI / 180;
+      const cx = (120 + 66 * Math.cos(a)).toFixed(1);
+      const cy = (120 + 66 * Math.sin(a)).toFixed(1);
+      return `<circle cx="${cx}" cy="${cy}" r="${i % 2 === 0 ? '3.6' : '2.6'}" fill="${i % 2 === 0 ? '#79ebff' : '#ffe699'}" stroke="#0b2244" stroke-width="1.1"/>`;
+    }).join('');
+
+    /* Left Wing: Identity-Neutral Arcane Astrolabe & Magic Circuit Crest Stage */
     const left = document.createElement('aside');
     left.className = 'cd-wing-left';
     left.innerHTML = `
       <div class="cd-left-shell">
-        <div class="cd-master-stage" aria-label="御主魔术礼装立绘">
-          <div class="cd-master-ring"></div>
-          <img class="cd-master-cmd-seal" src="img/fgo-creator/command-spell.png" alt="令咒" draggable="false">
+        <div class="cd-master-stage" aria-label="魔术基盘与回路观测">
+          <img class="cd-master-filigree" data-cd-src="img/fgo-creator/gold-filigree-crest.webp" alt="" aria-hidden="true" draggable="false">
+          <span class="cd-master-archive-tag">魔术基盘</span>
           <span class="cd-master-rank-pill" data-mg-rank-tag>典位</span>
-          <img class="cd-master-fig" data-mg-fig src="img/fgo-creator/master-clock-tower-m.webp" alt="" draggable="false">
+          <svg class="cd-master-astrolabe" viewBox="0 0 240 240" aria-hidden="true">
+            <defs>
+              <radialGradient id="cdAstrolabeGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#62e3ff" stop-opacity="0.34"/>
+                <stop offset="58%" stop-color="#1d63b8" stop-opacity="0.16"/>
+                <stop offset="100%" stop-color="#091a36" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="cdGoldStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fff3c4"/>
+                <stop offset="50%" stop-color="#d7ae54"/>
+                <stop offset="100%" stop-color="#f8e29c"/>
+              </linearGradient>
+            </defs>
+            <circle cx="120" cy="120" r="102" fill="url(#cdAstrolabeGlow)"/>
+            <circle cx="120" cy="120" r="93" fill="none" stroke="url(#cdGoldStroke)" stroke-width="1.4" stroke-opacity="0.78"/>
+            <circle cx="120" cy="120" r="81" fill="none" stroke="rgba(135, 214, 255, 0.36)" stroke-width="1" stroke-dasharray="3 4"/>
+            ${ticksMarkup}
+            <polygon points="120,36 179.4,60.6 204,120 179.4,179.4 120,204 60.6,179.4 36,120 60.6,60.6" fill="rgba(11, 31, 64, 0.34)" stroke="rgba(245, 223, 155, 0.44)" stroke-width="1.1"/>
+            <rect x="73" y="73" width="94" height="94" fill="none" stroke="rgba(116, 226, 255, 0.42)" stroke-width="1.15"/>
+            <rect x="73" y="73" width="94" height="94" transform="rotate(45 120 120)" fill="none" stroke="url(#cdGoldStroke)" stroke-width="1.2" stroke-opacity="0.72"/>
+            <circle cx="120" cy="120" r="66" fill="none" stroke="rgba(99, 229, 255, 0.25)" stroke-width="4"/>
+            <circle cx="120" cy="120" r="66" fill="none" stroke="#68e7ff" stroke-width="3.2" stroke-linecap="round" transform="rotate(-90 120 120)" stroke-dasharray="260 415" data-mg-circuit-arc/>
+            ${nodesMarkup}
+            <circle cx="120" cy="120" r="42" fill="rgba(8, 23, 49, 0.86)" stroke="url(#cdGoldStroke)" stroke-width="1.6"/>
+            <circle cx="120" cy="120" r="36" fill="none" stroke="rgba(122, 224, 255, 0.38)" stroke-width="0.9"/>
+            <polygon points="120,18 124,27 120,33 116,27" fill="#ffe79e"/>
+            <polygon points="120,222 124,213 120,207 116,213" fill="#ffe79e"/>
+            <polygon points="18,120 27,124 33,120 27,116" fill="#ffe79e"/>
+            <polygon points="222,120 213,124 207,120 213,116" fill="#ffe79e"/>
+          </svg>
+          <div class="cd-master-core-readout">
+            <span class="cd-master-core-kicker">ORIGIN</span>
+            <strong data-mg-crest-origin>观测</strong>
+          </div>
           <div class="cd-master-plate">
-            <strong data-mg-title-name>魔术师</strong>
-            <small data-mg-title-sub>起源未填 · 魔术协会</small>
+            <strong data-mg-title-name>魔术师登记</strong>
+            <small data-mg-title-sub>起源待定 · 出身待定</small>
           </div>
         </div>
-        <div class="cd-mc-wardrobe" data-mc-wardrobe aria-label="切换魔术礼装立绘"></div>
         <div class="cd-circuit-panel">
           <div class="cd-circuit-row">
             <div class="cd-circuit-label"><span>回路数量</span><b data-mg-qty-txt>C级</b></div>
@@ -1151,28 +1183,11 @@
       </div>
     `;
 
-    const wardrobe = left.querySelector('[data-mc-wardrobe]');
-    MYSTIC_CODES.forEach(mc => {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'cd-mc-btn';
-      b.dataset.mcSlug = mc.slug;
-      b.title = mc.full;
-      b.innerHTML = `<img data-mc-img src="img/fgo-creator/mc-icon-${mc.slug}-m.webp" alt="" draggable="false"><span>${mc.short}</span>`;
-      b.addEventListener('click', () => {
-        state.mysticCode = mc.slug;
-        window.__lastFilledSection = 'profile';
-        refreshAllStudios();
-      });
-      wardrobe.appendChild(b);
-    });
-
     const mgPresets = left.querySelector('[data-mg-presets]');
     MAGUS_PRESETS.forEach(p => {
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'cd-preset-btn'; b.textContent = p.label;
       b.addEventListener('click', () => {
-        if (p.mc) state.mysticCode = p.mc;
         Object.entries(p.data).forEach(([id, v]) => setInputValue(id, v, 'profile'));
         const fillCustom = (wrapId, list) => {
           const wrap = document.getElementById(wrapId);
@@ -1395,8 +1410,8 @@
     left.innerHTML = `
       <div class="cd-left-shell">
         <div class="cd-sg-card-wrap" aria-label="人物灵基卡">
-          <img class="cd-sg-art" data-or-art src="img/fgo-creator/sg-saber-artoria.webp" alt="" draggable="false">
-          <img class="cd-sg-frame" data-or-frame src="img/fgo-creator/frame-5-saber.webp" alt="" draggable="false">
+          <img class="cd-sg-art" data-or-art data-cd-src="img/fgo-creator/sg-saber-artoria.webp" alt="" draggable="false">
+          <img class="cd-sg-frame" data-or-frame data-cd-src="img/fgo-creator/frame-5-saber.webp" alt="" draggable="false">
           <div class="cd-sg-nameplate">
             <strong data-or-title-name>阿尔托莉雅·潘德拉贡</strong>
             <small data-or-title-line>点选右侧角色切换</small>
@@ -1438,7 +1453,7 @@
       btn.type = 'button';
       btn.className = 'cd-canon-card';
       btn.dataset.canonName = c.name;
-      btn.innerHTML = `<img src="${c.img}" alt="${c.name}" draggable="false"><div><strong>${c.name}</strong><small>${c.sub}</small></div>`;
+      btn.innerHTML = `<img data-cd-src="${c.img}" alt="${c.name}" draggable="false"><div><strong>${c.name}</strong><small>${c.sub}</small></div>`;
       btn.addEventListener('click', () => {
         setInputValue('o-name', c.name, 'origin-login');
         setInputValue('o-line', c.line, 'origin-login');
@@ -1515,7 +1530,29 @@
   /* ------------------------------------------------------------------
      9. Live Synchronization Loop
      ------------------------------------------------------------------ */
+  function setDeferredImg(el, url) {
+    if (!el || !url) return;
+    el.dataset.cdSrc = url;
+    const active = location.hash.slice(1) || document.body?.dataset?.screen || 'home';
+    const sec = el.closest('section.tm-section');
+    if (!sec || sec.id === active) {
+      if (el.getAttribute('src') !== url) el.setAttribute('src', url);
+    }
+  }
+
+  function hydrateActiveStudioImages() {
+    const active = location.hash.slice(1) || document.body?.dataset?.screen || 'home';
+    if (!['profile', 'servant-profile', 'origin-login', 'preview-all'].includes(active)) return;
+    const sec = document.getElementById(active);
+    if (!sec) return;
+    sec.querySelectorAll('img[data-cd-src]').forEach(im => {
+      const target = im.dataset.cdSrc;
+      if (target && im.getAttribute('src') !== target) im.setAttribute('src', target);
+    });
+  }
+
   function refreshAllStudios() {
+    hydrateActiveStudioImages();
     const world = getSelectedWorldInfo();
     const talents = getTalentRollSummary();
 
@@ -1545,16 +1582,16 @@
       const sgHit = SAINT_GRAPHS[sNameVal];
       const frameImg = $('[data-sv-frame]', svSec);
       const artImg = $('[data-sv-art]', svSec);
-      if (frameImg) frameImg.src = `img/fgo-creator/frame-5-${meta.slug}.webp`;
+      if (frameImg) setDeferredImg(frameImg, `img/fgo-creator/frame-5-${meta.slug}.webp`);
       if (artImg) {
         artImg.style.display = '';
         if (sgHit) {
           artImg.classList.remove('is-classcard');
-          if (artImg.getAttribute('src') !== sgHit.sg) artImg.setAttribute('src', sgHit.sg);
+          setDeferredImg(artImg, sgHit.sg);
         } else {
           artImg.classList.add('is-classcard');
           const goldCard = `img/fgo-creator/card-gold-${meta.slug}.webp`;
-          if (artImg.getAttribute('src') !== goldCard) artImg.setAttribute('src', goldCard);
+          setDeferredImg(artImg, goldCard);
         }
       }
 
@@ -1619,34 +1656,19 @@
     const mgSec = document.getElementById('profile');
     if (mgSec && mgSec.classList.contains('cd-ready')) {
       const pNameVal = val('p-name');
-      const pGenderVal = val('p-gender');
       const pOriginVal = val('p-origin');
+      const pBirthVal = val('p-birth');
       const pQtyVal = val('p-circuit-quantity') || 'C级 (10-29条)';
       const pQualVal = val('p-circuit-quality') || 'B级 (优秀)';
-      const gSuffix = pGenderVal.includes('女') ? 'f' : 'm';
-      const mcObj = MYSTIC_CODES.find(m => m.slug === state.mysticCode) || MYSTIC_CODES[0];
-
-      const fig = $('[data-mg-fig]', mgSec);
-      if (fig) {
-        fig.style.display = '';
-        const figSrc = `img/fgo-creator/master-${mcObj.slug}-${gSuffix}.webp`;
-        if (fig.getAttribute('src') !== figSrc) fig.setAttribute('src', figSrc);
-      }
-
-      $$('.cd-mc-btn', mgSec).forEach(b => {
-        const slug = b.dataset.mcSlug;
-        b.classList.toggle('is-on', slug === state.mysticCode);
-        const im = b.querySelector('[data-mc-img]');
-        const eqSrc = `img/fgo-creator/mc-icon-${slug}-${gSuffix}.webp`;
-        if (im && im.getAttribute('src') !== eqSrc) im.setAttribute('src', eqSrc);
-      });
 
       $$('[data-qty-strip] .cd-tier-btn', mgSec).forEach(b => b.classList.toggle('is-on', b.dataset.tierVal === pQtyVal));
       $$('[data-qual-strip] .cd-tier-btn', mgSec).forEach(b => b.classList.toggle('is-on', b.dataset.tierVal === pQualVal));
 
-      const nmEl = $('[data-mg-title-name]', mgSec); if (nmEl) nmEl.textContent = pNameVal || '魔术师';
+      const nmEl = $('[data-mg-title-name]', mgSec); if (nmEl) nmEl.textContent = pNameVal || '魔术师登记';
       const subEl = $('[data-mg-title-sub]', mgSec);
-      if (subEl) subEl.textContent = `${pOriginVal ? '起源：' + pOriginVal : '起源未填'} · ${mcObj.short}`;
+      if (subEl) subEl.textContent = `${pOriginVal ? '起源：' + pOriginVal : '起源待定'} · ${pBirthVal || '出身待定'}`;
+      const crestOrg = $('[data-mg-crest-origin]', mgSec);
+      if (crestOrg) crestOrg.textContent = (pOriginVal || '未定').slice(0, 4);
 
       const pctOf = (s) => s.startsWith('EX') ? 100 : s.startsWith('A') ? 84 : s.startsWith('B') ? 66 : s.startsWith('C') ? 46 : 26;
       const qtyPct = pctOf(pQtyVal), qualPct = pctOf(pQualVal);
@@ -1656,6 +1678,12 @@
       const qlBar = $('[data-mg-qual-bar]', mgSec); if (qlBar) qlBar.style.width = qualPct + '%';
 
       const avg = (qtyPct + qualPct) / 2;
+      const arcEl = $('[data-mg-circuit-arc]', mgSec);
+      if (arcEl) {
+        const circ = 414.7;
+        const filled = Math.round((avg / 100) * circ);
+        arcEl.setAttribute('stroke-dasharray', `${filled} ${Math.ceil(circ)}`);
+      }
       const rankTag = avg >= 90 ? '色位' : avg >= 72 ? '祭位' : avg >= 54 ? '典位' : '末子';
       const rtEl = $('[data-mg-rank-tag]', mgSec); if (rtEl) rtEl.textContent = rankTag;
 
@@ -1689,14 +1717,14 @@
         orArt.style.display = '';
         if (sgHit) {
           orArt.classList.remove('is-classcard');
-          if (orArt.getAttribute('src') !== sgHit.sg) orArt.setAttribute('src', sgHit.sg);
-          orFrame.src = `img/fgo-creator/frame-5-${sgHit.frame}.webp`;
+          setDeferredImg(orArt, sgHit.sg);
+          setDeferredImg(orFrame, `img/fgo-creator/frame-5-${sgHit.frame}.webp`);
           if (orAtk) orAtk.textContent = sgHit.atk;
           if (orHp) orHp.textContent = sgHit.hp;
         } else {
           orArt.classList.add('is-classcard');
-          orArt.setAttribute('src', 'img/fgo-creator/card-gold-ruler.webp');
-          orFrame.src = 'img/fgo-creator/frame-5-ruler.webp';
+          setDeferredImg(orArt, 'img/fgo-creator/card-gold-ruler.webp');
+          setDeferredImg(orFrame, 'img/fgo-creator/frame-5-ruler.webp');
           if (orAtk) orAtk.textContent = '11,500';
           if (orHp) orHp.textContent = '14,200';
         }

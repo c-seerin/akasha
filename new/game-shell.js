@@ -12,7 +12,7 @@
    <div class="map-toolbar"><div class="map-modes" role="group" aria-label="地图形态"><button data-map="cylinder" aria-pressed="true">筒状地图</button><button data-map="globe" aria-pressed="false">白色地球</button></div><div class="map-controls"><button data-turn="-1" aria-label="向左旋转">◀</button><button id="map-pause" aria-label="暂停地图旋转" aria-pressed="false">Ⅱ</button><button data-turn="1" aria-label="向右旋转">▶</button></div><small>拖动旋转 · 点击标记前往</small></div>
   </div>
   <div class="ordeal-ui">
-   <button type="button" class="ordeal-rank" aria-label="人理奠基盘"><img src="img/fgo-ui/rank-hd.png" alt="人理奠基盘 A RANK" draggable="false"></button>
+   <button type="button" class="ordeal-rank" aria-label="人理奠基盘"><img src="img/fgo-ui/rank-hd.webp" alt="人理奠基盘 A RANK" draggable="false"></button>
    <div class="chapter-selectors">
     <button data-chapter="0" aria-pressed="false"><small>奏章 IV</small>人类裁决法庭</button>
     <button data-chapter="1" aria-pressed="false"><small>奏章 III</small>新灵长后继战</button>
@@ -47,7 +47,7 @@
   rankEntrance.addEventListener('click',e=>{e.preventDefault();if(e.detail===0)enterReverse();});
   window.addEventListener('hashchange',cancelRankHold);
   document.addEventListener('visibilitychange',cancelRankHold);
-  $('.release-banner').innerHTML='<img class="whole-release-poster" width="1600" height="600" src="img/announcement-release-wide.png?v=20261202e" alt="月の记事录 · 正式发布纪念活动">';
+  $('.release-banner').innerHTML='<img class="whole-release-poster" width="1600" height="600" src="img/announcement-release-wide.webp?v=20261214a" alt="月の记事录 · 正式发布纪念活动">';
   const figure=$('#release-top'); figure.hidden=false;
   figure.querySelector('.game-notice-heading').remove();
   figure.querySelector('figcaption').innerHTML='<button class="game-enter-primary" type="button">关闭</button><small>Confirmation</small>';
@@ -101,7 +101,7 @@
   const slides=[banner],slot=news.querySelector('.news-banner-slot'),dots=news.querySelector('.news-dots');
   introTopics.forEach((topic,index)=>{
    const slide=document.createElement('button');slide.type='button';slide.className='news-topic-banner topic-'+index;
-   slide.innerHTML='<img class="topic-poster" width="1600" height="600" src="img/'+(index===0?'notice-world-art.png?v=3af3a441':'notice-features-art.png?v=0c199fee')+'" alt="'+topic.title+'" draggable="false">';
+   slide.innerHTML='<img class="topic-poster" width="1600" height="600" loading="lazy" decoding="async" src="img/'+(index===0?'notice-world-art.webp?v=20261214a':'notice-features-art.webp?v=20261214a')+'" alt="'+topic.title+'" draggable="false">';
    slide.setAttribute('aria-label','查看'+topic.title);slot.append(slide);slides.push(slide);
    slide.addEventListener('dblclick',()=>openArticle(topic.title,topic.content,slide));
    const row=document.createElement('button');row.type='button';row.className='news-row home-intro-news-row';row.innerHTML='<strong>'+topic.title+'</strong>';
@@ -176,7 +176,7 @@
   document.querySelectorAll('#horizontal-nav .nav-btn').forEach(a=>{const id=a.dataset.target;if(!icons[id])return;const label=id==='roll'?'召唤':labels[id][0];a.setAttribute('aria-label',labels[id][0]);a.innerHTML=`<span class="nav-diamond"><svg viewBox="0 0 64 64" aria-hidden="true">${icons[id]}</svg></span><span class="nav-title">${label}</span>`;});
   labels.formation=['编队','Formation'];
   const formation=document.createElement('section');formation.id='formation';formation.className='tm-section';
-  formation.innerHTML='<div class="formation-character" aria-hidden="true"><img src="img/fgo-ui/formation-character.png" alt="" draggable="false"></div><div class="formation-heading"><h1>编队</h1><p>选择需要编写或查看的角色记录</p></div><div class="formation-list">'+[
+  formation.innerHTML='<div class="formation-character" aria-hidden="true"><img data-formation-src="img/fgo-ui/formation-character.webp" alt="" draggable="false"></div><div class="formation-heading"><h1>编队</h1><p>选择需要编写或查看的角色记录</p></div><div class="formation-list">'+[
    ['profile','魔术师登记','Magus Record','魔术回路、起源与个人经历','fgo-plate-master.png'],
    ['servant-profile','英灵登记','Servant Record','职阶、能力与宝具记录','fgo-plate-grand.png'],
    ['origin-login','原角色登记','Original Character','原作角色与个人设定','fgo-plate-second.png']
@@ -193,14 +193,17 @@
   $('#horizontal-nav').innerHTML=navs.map(([id,title,asset,baked])=>'<a class="nav-btn native-nav '+(baked?'native-baked':'native-custom')+'" data-target="'+id+'" href="#'+id+'" aria-label="'+title+'"><span class="native-sprite"><img src="img/fgo-ui/'+asset+'.png" alt=""></span>'+(baked?'':'<span class="nav-title">'+title+'</span>')+'</a>').join('');
   const roll=$('#roll'),brand=$('.fs-brand');
   brand.innerHTML='<div class="summon-eyebrow">AKASHA · TALENT PICKUP</div><h1>可能性召唤</h1><div class="summon-line"><span>天赋构筑</span><b>常驻卡池</b></div><p>四步抽卡 · 出身 / 概念 / 技能 / 装备</p>';
-  const summoning=document.createElement('div');summoning.className='summon-art';summoning.setAttribute('aria-hidden','true');summoning.innerHTML='<canvas class="summon-native-canvas"></canvas>';roll.prepend(summoning);const nativeBackground=document.createElement('script');nativeBackground.src='summon-background.js';document.head.append(nativeBackground);
+  const summoning=document.createElement('div');summoning.className='summon-art';summoning.setAttribute('aria-hidden','true');summoning.innerHTML='<canvas class="summon-native-canvas"></canvas>';roll.prepend(summoning);
+  let summonBgBooted=false;
+  const ensureSummonBg=()=>{if(summonBgBooted)return;summonBgBooted=true;const nativeBackground=document.createElement('script');nativeBackground.src='summon-background.js';document.head.append(nativeBackground);};
   $('#fs-roll').innerHTML='<small>寻找新的可能性</small><strong>天赋召唤</strong>';
   $('#fs-roll').addEventListener('click',()=>{roll.classList.remove('summoning');void roll.offsetWidth;roll.classList.add('summoning');setTimeout(()=>roll.classList.remove('summoning'),1100);});
   const cards=$('#fs-grid');
   const enhanceCards=()=>{cards.querySelectorAll('.fs-card').forEach((card,i)=>{card.setAttribute('role','button');card.setAttribute('tabindex','0');card.setAttribute('aria-pressed',String(card.classList.contains('picked')));card.style.setProperty('--card-index',i);});};
   new MutationObserver(enhanceCards).observe(cards,{childList:true});enhanceCards();
   cards.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.fs-card')){e.preventDefault();e.target.click();}});
-  const sync=()=>{const id=location.hash.slice(1)||'home';document.body.dataset.screen=id;document.body.classList.toggle('show-ordeal',id==='home'&&terminal.classList.contains('is-globe'));$('#game-location-label').textContent=(labels[id]||labels.home)[0];$('.game-location>span').textContent=(labels[id]||labels.home)[1];document.querySelectorAll('#horizontal-nav .nav-btn').forEach(a=>a.setAttribute('aria-current',(a.dataset.target===id||(a.dataset.target==='formation'&&['profile','servant-profile','origin-login'].includes(id)))?'page':'false'));if(dialog.open)closeNotice();requestAnimationFrame(()=>window.scrollTo({top:0,behavior:'instant'}));};
+  const ensureFormationArt=()=>{const fc=formation.querySelector('[data-formation-src]');if(fc&&!fc.getAttribute('src'))fc.src=fc.dataset.formationSrc;};
+  const sync=()=>{const id=location.hash.slice(1)||'home';document.body.dataset.screen=id;if(id==='formation')ensureFormationArt();if(id==='roll')ensureSummonBg();document.body.classList.toggle('show-ordeal',id==='home'&&terminal.classList.contains('is-globe'));$('#game-location-label').textContent=(labels[id]||labels.home)[0];$('.game-location>span').textContent=(labels[id]||labels.home)[1];document.querySelectorAll('#horizontal-nav .nav-btn').forEach(a=>a.setAttribute('aria-current',(a.dataset.target===id||(a.dataset.target==='formation'&&['profile','servant-profile','origin-login'].includes(id)))?'page':'false'));if(dialog.open)closeNotice();requestAnimationFrame(()=>window.scrollTo({top:0,behavior:'instant'}));};
   window.addEventListener('hashchange',sync);sync();
   if(window.AkashaMap)window.AkashaMap.init($('#world-map'));
   let seen=false;try{seen=sessionStorage.getItem('akasha-game-notice')==='1';}catch{}

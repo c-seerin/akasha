@@ -87,7 +87,7 @@ body.act3 .header-native-photons,body.in-genesis .header-native-photons{display:
 #app-shell>.header-native-photons{position:fixed;left:50%;top:calc(var(--fixed-game-header) - 20px);bottom:auto;transform:translateX(-50%);width:min(1100px,96vw);height:100px;pointer-events:none!important;z-index:0;mix-blend-mode:screen}
 /* Formation: header artwork behind the portrait; navigation remains in the header. */
 body[data-screen="formation"] .game-topbar::before{display:none!important}
-body[data-screen="formation"] #app-shell #formation::before{content:''!important;display:block!important;position:fixed;left:0;right:0;top:0;height:var(--fixed-game-header);z-index:0;pointer-events:none;background:url('img/fgo-ui/silver-header.png') right center/100% 100% no-repeat;border-bottom:2px solid #66d5f9;mask-image:linear-gradient(to right,transparent 0%,#0005 14%,#000 36%,#000 64%,#0005 86%,transparent 100%);-webkit-mask-image:linear-gradient(to right,transparent 0%,#0005 14%,#000 36%,#000 64%,#0005 86%,transparent 100%)}
+body[data-screen="formation"] #app-shell #formation::before{content:''!important;display:block!important;position:fixed;left:0;right:0;top:0;height:var(--fixed-game-header);z-index:0;pointer-events:none;background:url('img/fgo-ui/silver-header.webp') right center/100% 100% no-repeat;border-bottom:2px solid #66d5f9;mask-image:linear-gradient(to right,transparent 0%,#0005 14%,#000 36%,#000 64%,#0005 86%,transparent 100%);-webkit-mask-image:linear-gradient(to right,transparent 0%,#0005 14%,#000 36%,#000 64%,#0005 86%,transparent 100%)}
 body[data-screen="formation"] #app-shell #formation .formation-character{top:calc(20svh - var(--figure-size)*.35)!important}
 @media(max-width:740px){body[data-screen="formation"] #app-shell #formation .formation-character{top:calc(23svh - var(--figure-size)*.35)!important}}
 /* Native plaque alignment: account for the emblem's transparent top margin. */
@@ -119,7 +119,7 @@ html body #news-dialog .news-home-intro .wb-layer::before,html body #news-dialog
 
 /* Three announcement banners: release, world architecture, card features. */
 html body #news-dialog .news-banner-slot>[hidden]{display:none!important}
-html body #news-dialog .news-topic-banner{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;width:100%;aspect-ratio:3.5/1;box-sizing:border-box;margin:0;padding:16px;border:5px ridge #d8bf70;border-radius:0;background:linear-gradient(90deg,#10283c9c,#10283c30,#10283c9c),url('img/fgo-ui/formation-bg.png') center/cover;color:#fff;text-shadow:0 2px 4px #102d46;cursor:pointer;box-shadow:inset 0 0 0 1px #fff2b3}
+html body #news-dialog .news-topic-banner{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;width:100%;aspect-ratio:3.5/1;box-sizing:border-box;margin:0;padding:16px;border:5px ridge #d8bf70;border-radius:0;background:linear-gradient(90deg,#10283c9c,#10283c30,#10283c9c),url('img/fgo-ui/formation-bg.webp') center/cover;color:#fff;text-shadow:0 2px 4px #102d46;cursor:pointer;box-shadow:inset 0 0 0 1px #fff2b3}
 html body #news-dialog .news-topic-banner.topic-1{background-image:linear-gradient(90deg,#0d192b88,#142b4360,#0d192b88),url('img/fgo-ui/record-panel.png')}
 html body #news-dialog .news-topic-banner small{font:12px SummonFGO,sans-serif;letter-spacing:.24em;color:#e0ce9a}
 html body #news-dialog .news-topic-banner strong{font:400 clamp(25px,4.5cqw,48px)/1.3 SummonFGO,sans-serif;color:#fff;letter-spacing:.16em}
@@ -144,7 +144,7 @@ html body #news-dialog .news-banner-track img{pointer-events:none;-webkit-user-d
 
 /* Three announcement banners: release, world architecture, card features. */
 html body #app-shell .terminal-quests .news-banner-slot>[hidden]{display:none!important}
-html body #app-shell .terminal-quests .news-topic-banner{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;width:100%;aspect-ratio:3.5/1;box-sizing:border-box;margin:0;padding:16px;border:5px ridge #d8bf70;border-radius:0;background:linear-gradient(90deg,#10283c9c,#10283c30,#10283c9c),url('img/fgo-ui/formation-bg.png') center/cover;color:#fff;text-shadow:0 2px 4px #102d46;cursor:pointer;box-shadow:inset 0 0 0 1px #fff2b3}
+html body #app-shell .terminal-quests .news-topic-banner{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;width:100%;aspect-ratio:3.5/1;box-sizing:border-box;margin:0;padding:16px;border:5px ridge #d8bf70;border-radius:0;background:linear-gradient(90deg,#10283c9c,#10283c30,#10283c9c),url('img/fgo-ui/formation-bg.webp') center/cover;color:#fff;text-shadow:0 2px 4px #102d46;cursor:pointer;box-shadow:inset 0 0 0 1px #fff2b3}
 html body #app-shell .terminal-quests .news-topic-banner.topic-1{background-image:linear-gradient(90deg,#0d192b88,#142b4360,#0d192b88),url('img/fgo-ui/record-panel.png')}
 html body #app-shell .terminal-quests .news-topic-banner small{font:12px SummonFGO,sans-serif;letter-spacing:.24em;color:#e0ce9a}
 html body #app-shell .terminal-quests .news-topic-banner strong{font:400 clamp(25px,4.5cqw,48px)/1.3 SummonFGO,sans-serif;color:#fff;letter-spacing:.16em}

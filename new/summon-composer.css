@@ -1,4 +1,4 @@
-@font-face{font-family:SummonFGO;src:url('fonts/fgo-main.ttf') format('truetype');font-display:swap}
+@font-face{font-family:SummonFGO;src:url('fonts/fgo-main.woff2') format('woff2');font-display:swap}
 body[data-screen=roll] #horizontal-nav-container{display:block!important;z-index:1100!important}
 body[data-screen=roll] #app-shell #roll[data-composed=true]{inset:0!important;width:100vw!important;height:100dvh!important;margin:0!important;overflow:hidden!important}
 #roll[data-composed=true] .summon-art{display:block!important;position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;z-index:0!important;pointer-events:none}

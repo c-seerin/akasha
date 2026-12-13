@@ -60,9 +60,9 @@ const init=()=>{
   [...x.card.childNodes].filter(n=>n.nodeType===3&&!n.textContent.trim()).forEach(n=>n.remove());
   const heading=x.card.querySelector('h4');if(x.id==='pick-prisma-s1')heading.textContent='Fate/kaleid liner';
   const logo=x.card.querySelector('.work-logo');
-  if(logo){const classify=()=>{if(logo.naturalHeight/ logo.naturalWidth>1.05)x.card.classList.add('raised-logo-card');};if(logo.complete)classify();else logo.addEventListener('load',classify,{once:true});}
+  if(logo){const classify=()=>{if(logo.naturalWidth&&logo.naturalHeight/logo.naturalWidth>1.05)x.card.classList.add('raised-logo-card');};if(logo.complete&&logo.naturalWidth)classify();else logo.addEventListener('load',classify,{once:true});}
   const group=groups.find(g=>g.ids.includes(x.id));
-  if(logo?.getAttribute('src').includes('prisma.webp'))x.card.classList.add('champagne-story','wide-logo-story');
+  if((logo?.getAttribute('src')||logo?.dataset?.chapterSrc||'').includes('prisma.webp'))x.card.classList.add('champagne-story','wide-logo-story');
   else if(group?.id==='case-files'||group?.id==='adventures')x.card.classList.add('wide-logo-story');
   if(group?.id==='mahoyo')x.card.classList.add('mahoyo-blue');
   const palette={'fate-series':[11000,0],'prisma':[11000,55],'case-files':[11000,38],'adventures':[12000,30],'tsukihime':[11000,22],'kara':[11000,8],'mahoyo':[11000,0],'custom':[11000,290]};
@@ -80,10 +80,10 @@ const init=()=>{
   showIndex();window.scrollTo({top:0,behavior:'smooth'});
  },true);
  // Move the original nodes, preserving IDs, values, listeners and custom fields.
- all.forEach(x=>{x.card.hidden=true;chapters.append(x.card);if(x.card.classList.contains('node-card')){x.card.querySelectorAll('img.node-plate').forEach(img=>{img.loading='eager';});x.card.tabIndex=0;x.card.setAttribute('role','button');x.card.setAttribute('aria-label',x.card.querySelector('h4').textContent.trim());x.card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();x.radio.click();}});}});
+ all.forEach(x=>{x.card.hidden=true;chapters.append(x.card);if(x.card.classList.contains('node-card')){x.card.tabIndex=0;x.card.setAttribute('role','button');x.card.setAttribute('aria-label',x.card.querySelector('h4').textContent.trim());x.card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();x.radio.click();}});}});
  function update(){const chosen=all.find(x=>x.radio.checked);status.textContent=chosen?'已选择 · '+chosen.card.querySelector('h4').textContent.trim():'选择作品，再选择世界线';next.hidden=!chosen;all.forEach(x=>{x.card.classList.toggle('world-picked',x.radio.checked);if(x.card.classList.contains('node-card')||x.card.classList.contains('compact-world-card'))x.card.setAttribute('aria-pressed',String(x.radio.checked));});}
  function showIndex(){active=null;index.hidden=false;chapters.hidden=true;toolbar.hidden=true;all.forEach(x=>x.card.hidden=true);panel.scrollTop=0;}
- function showWork(g){active=g.id;chapters.dataset.work=g.id;index.hidden=true;chapters.hidden=false;toolbar.hidden=false;toolbar.querySelector('h2').textContent=g.label;all.forEach(x=>x.card.hidden=!g.ids.includes(x.id));panel.scrollTop=host.offsetTop-panel.offsetTop;update();}
+ function showWork(g){active=g.id;chapters.dataset.work=g.id;index.hidden=true;chapters.hidden=false;toolbar.hidden=false;toolbar.querySelector('h2').textContent=g.label;all.forEach(x=>{const vis=g.ids.includes(x.id);x.card.hidden=!vis;if(vis)x.card.querySelectorAll('img[data-chapter-src]').forEach(im=>{if(!im.getAttribute('src'))im.src=im.dataset.chapterSrc;});});panel.scrollTop=host.offsetTop-panel.offsetTop;update();}
  for(const g of groups){
   const btn=document.createElement('button');btn.type='button';btn.className='work-banner';btn.dataset.work=g.id;if(g.id==='mahoyo')btn.classList.add('mahoyo-blue');
   const title=document.createElement('strong');title.textContent=g.label;

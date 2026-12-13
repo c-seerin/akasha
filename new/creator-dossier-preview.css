@@ -20,7 +20,8 @@
   --fgo-gold-deep: #8c6922;
   --fgo-cyan-glow: #5fd9ff;
   --fgo-panel-line: #9bb5cb;
-  --fgo-serif: 'Akasha Registration Serif VF', 'Noto Serif SC', 'Songti SC', serif;
+  --fgo-title-serif: 'Akasha Registration Serif VF', 'Noto Serif SC', 'Songti SC', serif;
+  --fgo-serif: 'Noto Serif SC', 'Songti SC', serif;
   --fgo-sans: 'Microsoft YaHei', 'PingFang SC', 'Manrope', sans-serif;
 }
 
@@ -31,7 +32,7 @@ body[data-screen="origin-login"],
 body[data-screen="preview-all"] {
   background:
     linear-gradient(180deg, rgba(235, 247, 255, 0.14), rgba(176, 218, 242, 0.18)),
-    url('img/fgo-ui/formation-bg.png') center top / cover fixed no-repeat !important;
+    url('img/fgo-ui/formation-bg.webp') center top / cover fixed no-repeat !important;
   color: var(--fgo-navy-ink) !important;
 }
 
@@ -282,7 +283,7 @@ body[data-screen="preview-all"] #app-shell {
 
 .cd-sg-nameplate strong {
   display: block;
-  font-family: var(--fgo-serif);
+  font-family: var(--fgo-title-serif);
   font-size: 16px;
   font-weight: 800;
   color: #ffffff;
@@ -319,38 +320,44 @@ body[data-screen="preview-all"] #app-shell {
 .cd-sg-stat-atk { left: 19.5%; }
 .cd-sg-stat-hp  { right: 17.5%; }
 
-/* 5. Authentic FGO Master Mystic Code Standing Stage (#profile) */
+/* 5. Identity-Neutral Arcane Astrolabe & Magic Circuit Crest Stage (#profile) */
 .cd-master-stage {
   position: relative;
-  height: 360px;
+  height: 314px;
   border-radius: 6px;
   overflow: hidden;
   background:
-    radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.85), rgba(168, 216, 244, 0.52) 62%, rgba(34, 92, 148, 0.36) 100%);
-  border: 1px solid #96b4ce;
+    radial-gradient(circle at 50% 42%, rgba(44, 134, 218, 0.32) 0%, rgba(15, 42, 86, 0.78) 56%, rgba(8, 20, 44, 0.94) 100%),
+    url('img/fgo-ui/record-panel.png') center / cover no-repeat;
+  border: 1px solid var(--fgo-gold-rim);
+  box-shadow: inset 0 0 0 1px rgba(245, 223, 155, 0.25), 0 6px 18px rgba(9, 26, 52, 0.34);
 }
 
-.cd-master-ring {
+.cd-master-filigree {
   position: absolute;
   left: 50%;
-  top: 44%;
-  width: 260px;
-  height: 260px;
-  transform: translate(-50%, -50%);
-  background: url('img/fgo-ui/ef_olg_light_ring.png') center / contain no-repeat;
-  opacity: 0.55;
+  top: 4px;
+  width: 176px;
+  height: auto;
+  transform: translateX(-50%) rotate(180deg);
+  opacity: 0.42;
   pointer-events: none;
+  z-index: 1;
 }
 
-.cd-master-cmd-seal {
+.cd-master-archive-tag {
   position: absolute;
   left: 10px;
-  top: 10px;
+  top: 12px;
   z-index: 4;
-  width: 64px;
-  height: 64px;
-  object-fit: contain;
-  filter: drop-shadow(0 2px 5px rgba(10, 26, 48, 0.35));
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(9, 25, 52, 0.78);
+  border: 1px solid rgba(245, 223, 155, 0.52);
+  color: #f5df9b;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
 }
 
 .cd-master-rank-pill {
@@ -358,7 +365,7 @@ body[data-screen="preview-all"] #app-shell {
   right: 10px;
   top: 12px;
   z-index: 4;
-  padding: 4px 11px;
+  padding: 3px 11px;
   border-radius: 999px;
   background: linear-gradient(90deg, #133973, #2368b8);
   border: 1px solid var(--fgo-gold-hi);
@@ -368,17 +375,47 @@ body[data-screen="preview-all"] #app-shell {
   box-shadow: 0 2px 6px rgba(10, 32, 62, 0.28);
 }
 
-.cd-master-fig {
+.cd-master-astrolabe {
   position: absolute;
   left: 50%;
-  top: 8px;
-  transform: translateX(-50%);
-  height: 336px;
-  width: auto;
-  max-width: none !important;
+  top: 43%;
+  width: 214px;
+  height: 214px;
+  transform: translate(-50%, -50%);
   z-index: 2;
-  filter: drop-shadow(0 6px 14px rgba(14, 42, 76, 0.28)) !important;
+  filter: drop-shadow(0 0 12px rgba(78, 206, 255, 0.22));
   pointer-events: none;
+}
+
+.cd-master-core-readout {
+  position: absolute;
+  left: 50%;
+  top: 43%;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  pointer-events: none;
+}
+
+.cd-master-core-kicker {
+  font-family: Georgia, serif;
+  font-size: 8.5px;
+  letter-spacing: 0.18em;
+  color: rgba(158, 224, 255, 0.86);
+  margin-bottom: 2px;
+}
+
+.cd-master-core-readout strong {
+  font-family: var(--fgo-title-serif);
+  font-size: 15px;
+  font-weight: 800;
+  color: #fff5d1;
+  letter-spacing: 0.06em;
+  text-shadow: 0 0 10px rgba(96, 224, 255, 0.55), 0 1px 2px #051126;
 }
 
 .cd-master-plate {
@@ -388,15 +425,16 @@ body[data-screen="preview-all"] #app-shell {
   bottom: 0;
   z-index: 4;
   padding: 8px 12px;
-  background: linear-gradient(90deg, rgba(14, 42, 82, 0.94), rgba(28, 78, 138, 0.92));
-  border-top: 2px solid var(--fgo-gold-hi);
+  background: linear-gradient(90deg, rgba(11, 33, 66, 0.95), rgba(24, 68, 124, 0.93), rgba(11, 33, 66, 0.95));
+  border-top: 1.5px solid var(--fgo-gold-hi);
   color: #fff;
   text-align: center;
 }
 
 .cd-master-plate strong {
   display: block;
-  font-size: 16px;
+  font-family: var(--fgo-title-serif);
+  font-size: 15.5px;
   color: #ffffff !important;
   letter-spacing: 0.06em;
   text-shadow: 0 1px 2px #071936;
@@ -407,49 +445,9 @@ body[data-screen="preview-all"] #app-shell {
   margin-top: 2px;
   font-size: 11.5px;
   color: #ffe59e !important;
-}
-
-/* Mystic Code Wardrobe Strip */
-.cd-mc-wardrobe {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 6px;
-  margin-top: 10px;
-}
-
-.cd-mc-btn {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-  padding: 5px 3px;
-  border-radius: 5px;
-  border: 1px solid #a8bfd4;
-  background: linear-gradient(180deg, #ffffff, #e6eff7);
-  cursor: pointer;
-  transition: all 0.15s ease;
-}
-
-.cd-mc-btn img {
-  width: 38px;
-  height: 38px;
-  object-fit: contain;
-}
-
-.cd-mc-btn span {
-  font-size: 10px;
-  color: var(--fgo-navy-ink);
-  font-weight: 700;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  max-width: 100%;
-}
-
-.cd-mc-btn.is-on {
-  border-color: #c89b32;
-  background: linear-gradient(180deg, #fff9e2, #f0d78d);
-  box-shadow: inset 0 0 0 1px #fff, 0 2px 6px rgba(140, 102, 24, 0.25);
 }
 
 /* Radar & Mana Gauges inside FGO Pearl Sub-Card */
@@ -630,7 +628,7 @@ body[data-screen="preview-all"] #app-shell {
   align-items: center;
   gap: 9px;
   margin: 0 !important;
-  font-family: var(--fgo-serif) !important;
+  font-family: var(--fgo-title-serif) !important;
   font-size: 16px !important;
   font-weight: 800 !important;
   color: #ffffff !important;
@@ -1098,7 +1096,7 @@ body #app-shell .cd-studio .p-add {
   background: transparent url('img/fgo-ui/native-silver.png') center / 100% 100% no-repeat !important;
   border: 0 !important;
   color: #17345b !important;
-  font-family: var(--fgo-serif) !important;
+  font-family: var(--fgo-title-serif) !important;
   font-weight: 800 !important;
   font-size: 13.5px !important;
   cursor: pointer;
@@ -1385,10 +1383,14 @@ html body #act3.cd-hidden-ready[data-av-bg="avalon-tower"] {
   z-index: 10050 !important;
   overflow-x: hidden !important;
   overflow-y: auto !important;
+  background: #e8dff4;
+  color: var(--av-ink) !important;
+}
+
+html body.act3 #act3.cd-hidden-ready[data-av-bg="avalon-tower"] {
   background:
     radial-gradient(ellipse at 50% 0%, rgba(250, 245, 255, 0.24) 0%, rgba(242, 236, 252, 0.14) 58%, rgba(226, 238, 242, 0.22) 100%),
     #e8dff4 url('img/fgo-creator/fgo-bg-avalon-tower.webp') center top / cover no-repeat fixed !important;
-  color: var(--av-ink) !important;
 }
 
 html body #act3.cd-hidden-ready[data-av-bg="olympus-valley"] {
@@ -1438,7 +1440,7 @@ html body #act3.cd-hidden-ready[data-av-bg="fgo-sky"] {
   --av-muted: #4b638c;
   background:
     linear-gradient(180deg, rgba(226, 238, 255, 0.18) 0%, rgba(240, 246, 255, 0.26) 100%),
-    #dce8f8 url('img/fgo-ui/terminal-scene.png') center top / cover no-repeat fixed !important;
+    #dce8f8 url('img/fgo-ui/terminal-scene.webp') center top / cover no-repeat fixed !important;
 }
 
 html body #act3.cd-hidden-ready > .a3-inner,
@@ -3122,10 +3124,11 @@ html body #lb-gate .cd-hidden-single textarea:focus {
     max-width: 236px;
   }
   .cd-master-stage {
-    height: 300px;
+    height: 278px;
   }
-  .cd-master-fig {
-    height: 282px;
+  .cd-master-astrolabe {
+    width: 188px;
+    height: 188px;
   }
   .cd-class-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
