@@ -634,3 +634,28 @@ body #home .chapter-plate>b{top:100%;bottom:auto;}
   52% {opacity:.92}
   100% {transform:scale(1.48);opacity:0}
 }
+
+/* Compact, height-aware Formation plates: all 3 fit cleanly above the dock without scrolling. */
+body #app-shell #formation .formation-list {
+  top: var(--fixed-game-header) !important;
+  bottom: var(--dock-height) !important;
+  left: 51%;
+  right: 4%;
+  padding: 10px 8px !important;
+  gap: clamp(10px, 2svh, 22px) !important;
+  align-items: center;
+}
+body #app-shell #formation .formation-entry {
+  width: min(100%, 490px, calc((100svh - var(--fixed-game-header) - var(--dock-height) - 64px) * 444 / 351)) !important;
+  min-width: min(100%, 220px);
+}
+body #app-shell #formation .formation-entry:first-child { margin-top: auto !important; }
+body #app-shell #formation .formation-entry:last-child { margin-bottom: auto !important; }
+@media (max-width: 740px) {
+  body #app-shell #formation .formation-list {
+    left: 41%;
+    right: 2%;
+    padding: 8px 4px !important;
+    gap: clamp(10px, 1.8svh, 18px) !important;
+  }
+}
