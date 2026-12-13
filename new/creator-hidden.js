@@ -218,12 +218,7 @@
   const ROMAN_7 = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
 
   const BG_CHOICES = [
-    { id: 'avalon-tower',   label: '阿瓦隆·花之塔' },
-    { id: 'olympus-valley', label: '奥林波斯·湖谷' },
-    { id: 'olympus-garden', label: '奥林波斯·庭园' },
-    { id: 'avalon-spring',  label: '妖精乡·春之记忆' },
-    { id: 'fairy-woods',    label: '迷雾圣森' },
-    { id: 'fgo-sky',        label: '天球光环' }
+    { id: 'avalon-tower', label: '阿瓦隆·花之塔' }
   ];
 
   const DIVINE_TYPES = [
@@ -779,10 +774,6 @@
       <header class="av-sky-head">
         <div class="av-sky-bar">
           <button type="button" class="av-leave-pill" data-dv-exit>← 返回表侧</button>
-          <div class="av-bg-switcher" title="切换背景景观">
-            <span>背景</span>
-            ${BG_CHOICES.map(b => `<button type="button" class="av-bg-pill${dv.bg === b.id ? ' is-on' : ''}" data-dv-bg="${b.id}">${b.label}</button>`).join('')}
-          </div>
         </div>
         <div class="av-sky-kicker">REVERSE SIDE OF THE WORLD · INNER SEA OF THE PLANET</div>
         <h2 class="av-sky-title">里侧登录</h2>
@@ -903,16 +894,9 @@
 
     root.appendChild(shell);
     root.classList.add('cd-hidden-ready');
-    root.dataset.avBg = dv.bg;
+    root.dataset.avBg = 'avalon-tower';
 
     shell.querySelectorAll('[data-dv-exit]').forEach(b => b.addEventListener('click', closeAct3));
-    shell.querySelectorAll('[data-dv-bg]').forEach(b => {
-      b.addEventListener('click', () => {
-        dv.bg = b.dataset.dvBg;
-        root.dataset.avBg = dv.bg;
-        shell.querySelectorAll('[data-dv-bg]').forEach(x => x.classList.toggle('is-on', x.dataset.dvBg === dv.bg));
-      });
-    });
     shell.querySelectorAll('[data-dv-static]').forEach(inp => {
       inp.addEventListener('input', () => {
         dv.fields[inp.dataset.dvStatic] = inp.value;
