@@ -20,7 +20,7 @@
     { id: 'Avenger',     slug: 'avenger',    cn: '复仇者' },
     { id: 'Moon Cancer', slug: 'mooncancer', cn: '月之癌' },
     { id: 'Foreigner',   slug: 'foreigner',  cn: '降临者' },
-    { id: 'Pretender',   slug: 'pretender',  cn: '诈称者' }
+    { id: 'Pretender',   slug: 'pretender',  cn: '身披角色者' }
   ];
 
   /* Full-Bleed Official FGO Saint Graph Charagraphs (100% Unified FGO Art + Lv.90 Stats) */
