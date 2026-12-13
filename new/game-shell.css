@@ -577,7 +577,7 @@ body.show-ordeal #home .game-terminal{z-index:1;}
 body.show-ordeal #game-location-label::after{font-family:Georgia,serif!important;font-style:italic;font-weight:400;letter-spacing:0;}
 
 /* Reference artwork is inserted intact, without rebuilding its emblem. */
-body #home .ordeal-rank{background-image:url('img/fgo-ui/rank-original.png');aspect-ratio:331/311;width:clamp(145px,16vw,230px);}
+body #home .ordeal-rank{background-image:url('img/fgo-ui/rank-original.svg');aspect-ratio:331/311;width:clamp(145px,16vw,230px);}
 body #home .ordeal-rank>span{display:none!important;}
 body .game-topbar::before{mask-image:linear-gradient(to right,transparent 0%,#0005 14%,#000 36%,#000 64%,#0005 86%,transparent 100%);-webkit-mask-image:linear-gradient(to right,transparent 0%,#0005 14%,#000 36%,#000 64%,#0005 86%,transparent 100%);}
 body.show-ordeal .game-location{position:absolute;right:18px;top:3px;width:clamp(190px,24vw,330px);height:calc(var(--fixed-game-header) - 5px);background:url('img/fgo-ui/ordeal-title-original.svg') right center/contain no-repeat;}
