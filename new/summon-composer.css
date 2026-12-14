@@ -142,3 +142,11 @@ body[data-screen=roll] #horizontal-nav .native-sprite img {width:100%;height:100
     padding:3px 8px!important;
   }
 }
+#roll[data-composed=true] .summon-tier-bar{position:fixed;top:calc(var(--fixed-game-header,64px) + 7px);left:0!important;right:0!important;width:fit-content;max-width:calc(100vw - 16px);margin:0 auto!important;transform:none!important;z-index:9;display:flex;justify-content:center;align-items:center;gap:4px;padding:3px 5px;border-radius:999px;background:linear-gradient(180deg,rgba(7,24,52,.86),rgba(4,14,32,.92));border:1px solid rgba(196,225,255,.52);box-shadow:0 3px 12px rgba(2,10,28,.46);backdrop-filter:blur(6px)}
+#roll[data-composed=true][data-summon-view=results] .summon-tier-bar{display:none}
+#roll[data-composed=true] .summon-tier-bar button{border:0;border-radius:999px;padding:5px 14px;font:14px/1.2 SummonFGO,sans-serif;color:#d6ebff;background:transparent;cursor:pointer;white-space:nowrap;transition:background .16s,color .16s,box-shadow .16s}
+#roll[data-composed=true] .summon-tier-bar button:hover{color:#fff}
+#roll[data-composed=true] .summon-tier-bar button.is-on[data-tier=normal]{background:linear-gradient(180deg,#2c6fb8,#184377);color:#fff;box-shadow:0 0 10px rgba(102,185,255,.5),inset 0 1px 0 rgba(255,255,255,.35)}
+#roll[data-composed=true] .summon-tier-bar button.is-on[data-tier=apex]{background:linear-gradient(180deg,#d19120,#8c5206);color:#fffdf2;box-shadow:0 0 10px rgba(255,204,88,.55),inset 0 1px 0 rgba(255,244,196,.45)}
+#roll[data-composed=true] .summon-tier-bar button.is-on[data-tier=all]{background:linear-gradient(180deg,#4e627e,#2c394c);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.28)}
+@media(max-width:640px){#roll[data-composed=true] .summon-tier-bar{top:calc(var(--fixed-game-header,56px) + 5px);padding:2px 4px;gap:2px}#roll[data-composed=true] .summon-tier-bar button{padding:4px 10px;font-size:12px}}
