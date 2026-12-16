@@ -18,6 +18,7 @@
     { id: 'Berserker',   slug: 'berserker',  cn: '狂战士' },
     { id: 'Ruler',       slug: 'ruler',      cn: '裁定者' },
     { id: 'Avenger',     slug: 'avenger',    cn: '复仇者' },
+    { id: 'Alter Ego',   slug: 'alterego',   cn: '他人格' },
     { id: 'Moon Cancer', slug: 'mooncancer', cn: '月之癌' },
     { id: 'Foreigner',   slug: 'foreigner',  cn: '降临者' },
     { id: 'Pretender',   slug: 'pretender',  cn: '身披角色者' }
@@ -52,7 +53,8 @@
     hakuno:    { sg: 'img/fgo-creator/sg-mooncancer-hakuno.webp',  frame: 'mooncancer', atk: '9,126',  hp: '12,375' },
     nobu:      { sg: 'img/fgo-creator/sg-avenger-nobu.webp',       frame: 'avenger',    atk: '12,641', hp: '11,761' },
     skadi:     { sg: 'img/fgo-creator/sg-caster-skadi.webp',       frame: 'caster',     atk: '10,753', hp: '14,406' },
-    bazett:    { sg: 'img/fgo-creator/sg-alterego-bazett.webp',    frame: 'alterego',   atk: '11,971', hp: '13,907' }
+    bazett:    { sg: 'img/fgo-creator/sg-alterego-bazett.webp',    frame: 'alterego',   atk: '11,971', hp: '13,907' },
+    tiamat:    { sg: 'img/fgo-creator/sg-alterego-tiamat.webp',    frame: 'alterego',   atk: '12,068', hp: '15,000' }
   };
 
   const SAINT_GRAPHS = {
@@ -104,7 +106,10 @@
     '岸波白野':            SG_DB.hakuno,
     '织田信长':            SG_DB.nobu,
     '斯卡哈·斯卡蒂':       SG_DB.skadi,
-    '巴泽特':              SG_DB.bazett
+    '巴泽特':              SG_DB.bazett,
+    '马纳南·麦克·利尔〔巴泽特〕': SG_DB.bazett,
+    '提亚马特':            SG_DB.tiamat,
+    '幼虫／提亚马特':      SG_DB.tiamat
   };
 
   const CANON_ROSTER = [
@@ -363,9 +368,9 @@
   function buildBespokeServantDossier() {
     const cls = val('s-class') || 'Saber';
     const master = val('s-master') || '（待定／現地缔结）';
-    const name = val('s-name') || '阿尔托莉雅·潘德拉贡';
-    const gender = val('s-gender') || '女';
-    const hw = val('s-height-weight') || '154cm / 42kg';
+    const name = val('s-name') || '未指定';
+    const gender = val('s-gender') || '未指定';
+    const hw = val('s-height-weight') || '未指定';
     const align = val('s-alignment') || '秩序·善';
     const look = val('s-appearance') || '依职阶灵衣与真名传承显现';
     const persona = val('s-personality') || '依生平信念与现界处境自然展开';
@@ -445,7 +450,7 @@
 
   function buildBespokeMagusDossier() {
     const name = val('p-name') || '久世苍真';
-    const gender = val('p-gender') || '男';
+    const gender = val('p-gender') || '未指定';
     const age = val('p-age') || '19';
     const body = val('p-body') || '匀称';
     const look = val('p-look') || '未特定（由玩家自行定义或随场景自然着装）';
@@ -506,6 +511,7 @@
 
   function buildBespokeOriginDossier() {
     const n = val('o-name');
+    const g = val('o-gender');
     const l = val('o-line');
     const x = val('o-note');
     const world = getSelectedWorldInfo();
@@ -523,6 +529,7 @@
       ? ['【里侧登录】', '类型：原著人物', `姓名：${n}`]
       : ['【入场登记】', '登记类型: 原著人物', `姓名：${n}`];
 
+    if (g && g !== '依原设') L.push(`性别：${g}`);
     if (worldFinal) L.push(`世界线：${worldFinal}`);
     if (x) L.push(`备注：${x}`);
 
@@ -624,7 +631,7 @@
         </div>
         <div class="cd-field" data-genesis-hint-wrap hidden style="margin-bottom:14px;">
           <label class="cd-field-label">补充方向</label>
-          <input type="text" data-genesis-hint-input placeholder="如：战前两周从伦敦出发，或中途加入冬木新都、以独行散修身份切入">
+          <input type="text" data-genesis-hint-input placeholder="如：战前两周从伦敦出发，或中途加入冬木新都、以自由魔术师身份切入">
         </div>
         <div class="cd-contract-box">
           <pre class="cd-contract-pre" data-live-contract></pre>
@@ -734,7 +741,7 @@
 
     sName.placeholder = '如：阿尔托莉雅·潘德拉贡';
     sMaster.placeholder = '留空默认待定';
-    sGender.placeholder = '女 / 男';
+    sGender.placeholder = '女 / 男 / 无性 / 未指定';
     sHW.placeholder = '如：154cm / 42kg';
     sAlign.placeholder = '点选左侧或手填';
     sLook.placeholder = '发色、服饰或随身武器';
@@ -877,7 +884,7 @@
       chip.addEventListener('click', () => { setInputValue('s-master', txt, 'servant-profile'); refreshAllStudios(); });
       f1.querySelector('[data-chips-for="s-master"]').appendChild(chip);
     });
-    ['女', '男', '无性', '随灵衣变化'].forEach(txt => {
+    ['女', '男', '无性', '随灵衣变化', '未指定'].forEach(txt => {
       const chip = document.createElement('button');
       chip.type = 'button'; chip.className = 'cd-chip'; chip.textContent = txt;
       chip.addEventListener('click', () => { setInputValue('s-gender', txt, 'servant-profile'); refreshAllStudios(); });
@@ -1083,7 +1090,7 @@
     if (!pName || !pQty || !pQual) return;
 
     pName.placeholder = '留空随机';
-    pGender.placeholder = '男 / 女';
+    pGender.placeholder = '男 / 女 / 未指定';
     pAge.placeholder = '如：19';
     pBody.placeholder = '如：匀称';
     pLook.placeholder = '选填，留空则不预设固定长相与衣着';
@@ -1122,7 +1129,7 @@
         <div class="cd-master-stage" aria-label="魔术基盘与回路观测">
           <img class="cd-master-filigree" data-cd-src="img/fgo-creator/gold-filigree-crest.webp" alt="" aria-hidden="true" draggable="false">
           <span class="cd-master-archive-tag">魔术基盘</span>
-          <span class="cd-master-rank-pill" data-mg-rank-tag>典位</span>
+          <span class="cd-master-rank-pill" data-mg-rank-tag>回路 · 良质</span>
           <svg class="cd-master-astrolabe" viewBox="0 0 240 240" aria-hidden="true">
             <defs>
               <radialGradient id="cdAstrolabeGlow" cx="50%" cy="50%" r="50%">
@@ -1256,7 +1263,7 @@
     const pRelations = document.getElementById('p-relations');
     if (pRole) {
       f1.querySelector('[data-slot="p-role"]').insertBefore(pRole, f1.querySelector('[data-mg-role]'));
-      ['时钟塔外派', '地方魔术家系', '圣堂教会关联', '独行散修', '表侧学生 / 居民'].forEach(r => {
+      ['时钟塔外派', '地方魔术家系', '圣堂教会关联', '自由魔术师', '魔术使', '表侧学生 / 居民'].forEach(r => {
         const c = document.createElement('button');
         c.type = 'button'; c.className = 'cd-chip'; c.textContent = r;
         c.addEventListener('click', () => { setInputValue('p-role', r, 'profile'); refreshAllStudios(); });
@@ -1266,13 +1273,13 @@
     if (pRelations) f1.querySelector('[data-slot="p-relations"]').appendChild(pRelations);
     f1.querySelector('[data-slot="p-look"]').appendChild(pLook);
 
-    ['男', '女'].forEach(g => {
+    ['男', '女', '未指定'].forEach(g => {
       const c = document.createElement('button');
       c.type = 'button'; c.className = 'cd-chip'; c.textContent = g;
       c.addEventListener('click', () => { setInputValue('p-gender', g, 'profile'); refreshAllStudios(); });
       f1.querySelector('[data-mg-gender]').appendChild(c);
     });
-    ['时钟塔名门支流', '三流魔术家系末裔', '阿特拉斯院炼金术师', '圣堂教会代行者', '彷徨海', '魔术绝缘体'].forEach(b => {
+    ['时钟塔名门支流', '三流魔术家系末裔', '阿特拉斯院炼金术师', '圣堂教会代行者', '彷徨海', '无魔术回路（一般人）'].forEach(b => {
       const c = document.createElement('button');
       c.type = 'button'; c.className = 'cd-chip'; c.textContent = b;
       c.addEventListener('click', () => { setInputValue('p-birth', b, 'profile'); refreshAllStudios(); });
@@ -1437,11 +1444,16 @@
           <div class="cd-field span-full" data-slot="o-name">
             <label class="cd-field-label" for="o-name">角色名</label>
           </div>
+          <div class="cd-field" data-slot="o-gender">
+            <label class="cd-field-label" for="o-gender">性别（立香／白野等可显式指定）</label>
+            <input id="o-gender" type="text" value="依原设" placeholder="依原设 / 男 / 女 / 未指定">
+            <div class="cd-micro-chips" data-or-genders></div>
+          </div>
           <div class="cd-field" data-slot="o-line">
             <label class="cd-field-label" for="o-line">世界线</label>
             <div class="cd-micro-chips" data-or-lines></div>
           </div>
-          <div class="cd-field" data-slot="o-note">
+          <div class="cd-field span-full" data-slot="o-note">
             <label class="cd-field-label" for="o-note">备注</label>
           </div>
         </div>
@@ -1456,6 +1468,7 @@
       btn.innerHTML = `<img data-cd-src="${c.img}" alt="${c.name}" draggable="false"><div><strong>${c.name}</strong><small>${c.sub}</small></div>`;
       btn.addEventListener('click', () => {
         setInputValue('o-name', c.name, 'origin-login');
+        setInputValue('o-gender', '依原设', 'origin-login');
         setInputValue('o-line', c.line, 'origin-login');
         setInputValue('o-note', c.note, 'origin-login');
         refreshAllStudios();
@@ -1466,6 +1479,13 @@
     f1.querySelector('[data-slot="o-name"]').appendChild(oName);
     f1.querySelector('[data-slot="o-line"]').insertBefore(oLine, f1.querySelector('[data-or-lines]'));
     f1.querySelector('[data-slot="o-note"]').appendChild(oNote);
+
+    ['依原设', '男', '女', '未指定'].forEach(g => {
+      const chip = document.createElement('button');
+      chip.type = 'button'; chip.className = 'cd-chip'; chip.textContent = g;
+      chip.addEventListener('click', () => { setInputValue('o-gender', g, 'origin-login'); refreshAllStudios(); });
+      f1.querySelector('[data-or-genders]').appendChild(chip);
+    });
 
     ['Fate/stay night', 'Fate/Zero', 'FGO · 冬木特异点', 'FGO · 妖精圆桌领域', '月姬', '魔法使之夜'].forEach(wl => {
       const chip = document.createElement('button');
@@ -1684,7 +1704,9 @@
         const filled = Math.round((avg / 100) * circ);
         arcEl.setAttribute('stroke-dasharray', `${filled} ${Math.ceil(circ)}`);
       }
-      const rankTag = avg >= 90 ? '色位' : avg >= 72 ? '祭位' : avg >= 54 ? '典位' : '末子';
+      const rankTag = pBirthVal.includes('无魔术回路')
+        ? '无魔术回路'
+        : (avg >= 92 ? '回路 · 规格外' : avg >= 76 ? '回路 · 异质' : avg >= 58 ? '回路 · 优秀' : avg >= 40 ? '回路 · 良质' : '回路 · 平庸');
       const rtEl = $('[data-mg-rank-tag]', mgSec); if (rtEl) rtEl.textContent = rankTag;
 
       const magCnt = ((window.__getCustomList && window.__getCustomList('magic')) || []).length;
@@ -1737,16 +1759,8 @@
     /* --- #preview-all --- */
     const recMerge = document.getElementById('record-merge');
     if (recMerge) {
-      let body = resolveActiveDossierText();
-      if (window.__akashaRollText) {
-        try {
-          const rt = window.__akashaRollText();
-          if (rt && rt.includes('〔四步抽卡结果〕') && !body.includes('召唤共鸣天赋')) {
-            body = body + '\n\n' + rt.trim();
-          }
-        } catch {}
-      }
-      recMerge.textContent = body;
+      // Each dossier already includes the selected talents.
+      recMerge.textContent = resolveActiveDossierText();
       recMerge.style.whiteSpace = 'pre-wrap';
     }
   }

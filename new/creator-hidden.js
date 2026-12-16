@@ -17,6 +17,7 @@
     { id: 'Berserker',   slug: 'berserker',  cn: '狂战士' },
     { id: 'Ruler',       slug: 'ruler',      cn: '裁定者' },
     { id: 'Avenger',     slug: 'avenger',    cn: '复仇者' },
+    { id: 'Alter Ego',   slug: 'alterego',   cn: '他人格' },
     { id: 'Moon Cancer', slug: 'mooncancer', cn: '月之癌' },
     { id: 'Foreigner',   slug: 'foreigner',  cn: '降临者' },
     { id: 'Pretender',   slug: 'pretender',  cn: '身披角色者' }
@@ -265,30 +266,36 @@
     '神官 / 巫女': '侍奉祭坛与圣所的人类媒介，通过礼拜祝词、洗礼秘迹或凭依仪式借用神明加护。'
   };
 
-  const DEITY_RANKS = ['主神', '从属神', '地方神', '原始神', '无社野神'];
+  const DEITY_RANKS = [
+    { short: '主神 · 最高神', full: '主神 · 最高神', note: '统率神系顶点的最高主权神灵（如宙斯、奥丁、奎里努斯、天照）；大权能额度为每篇章 1 项，行使受现界形态限制。' },
+    { short: '创世 · 地母神', full: '创世神 · 地母神', note: '先于神系秩序诞生或孕育诸神与万象的原初神格（如提亚马特、大地母神系）；大权能额度为每篇章 1 项，行使受现界形态限制。' },
+    { short: '大神', full: '大神', note: '神系中司掌核心天象或人类文明权能的主要柱神（如伊什塔尔、太阳神、出云大神）；大权能额度为每两篇章 1 项，行使受现界形态限制。' },
+    { short: '下级神 · 小神', full: '下级神 · 小神', note: '隶属大神麾下司掌单一神职的下级神，或行星自然诞生、守望一方水土的地域小神；不可行使大权能。' },
+    { short: '自然灵 · 零落', full: '自然灵 · 零落神灵', note: '尚未被神系教典收束的自然现象灵格（自然灵），或因信仰消退而神格跌落的零落神灵；不可行使大权能。' }
+  ];
   const DEITY_FORMS_STD = [
-    { short: '0档 · 神代本体', full: '神代本体（完全权能）', note: '神代环境或星之内海真身驻留，可无损行使全部权能与大权能。' },
-    { short: '-2档 · 隔界分灵', full: '分灵（降2档）', note: '自星之内海分割一缕神核投射现世，受界壁制约，权能出力下调 2 档。' },
-    { short: '-3档 · 人间凭依', full: '拟似从者 / 凭依（降3档）', note: '依附波长契合的人类凭依躯现界，免受人理排斥，权能出力下调 3 档。' },
-    { short: '-3档 · 神灵从者', full: '神灵从者（权能受限，降3档）', note: '削减神核规模适应英灵灵基召唤，权能降 3 档并多以技能或宝具形式受限行使。' },
-    { short: '神骸 · 残片遗存', full: '残留神骸 / 神核碎片（不可直接行使权能）', note: '真体已灭而仅余神核或圣遗物残片留存现世，无法主动展开完全权能。' }
+    { short: '神代本体', full: '0档 · 神代本体（完全权能）', note: '神代环境或星之内海真身驻留，权能维持原级。大权能遵循所选神格的权限与额度。' },
+    { short: '隔界分灵', full: '-2档 · 隔界分灵（权能上限降1级）', note: '自星之内海分割一缕神核投射现世，受界壁制约，权能可用上限下调 1 级（不可行使大权能）。' },
+    { short: '凭依 · 拟似从者', full: '-3档 · 拟似从者 / 人间凭依（权能降3级）', note: '依附波长契合的人类凭代现界，免受人理排斥；权能可用上限降 3 级，复合权能删减为单一面向。' },
+    { short: '神灵从者', full: '-3档 · 神灵从者（权能降3级 · 受限）', note: '削减神核规模适应英灵灵基召唤；权能可用上限降 3 级，多化作保有技能或宝具受限行使。' },
+    { short: '神骸 · 遗存', full: '神骸 · 残片遗存（不可直接行使权能）', note: '真体已灭而仅余神核或圣遗物残片留存现世，不可直接发动权能，仅保留被动神性或单向概念加护。' }
   ];
   const DEITY_FORMS_MACHINE = [
-    { short: '0档 · 机神真体', full: '机神真体（完全机能）', note: '保有星际/神代机械真体（Aletheia），可直接执行行星级环境编纂与大权能。' },
-    { short: '-1档 · 机神终端', full: '人形终端·拟体（机神，降1档）', note: '以人型巫女或自律终端在现世活动，常规机神权能出力下调 1 档。' },
-    { short: '-2档 · 隔界分灵', full: '分灵（降2档）', note: '失去真体后化作神灵自内海投射分灵，权能出力下调 2 档。' },
-    { short: '-3档 · 人间凭依', full: '拟似从者 / 凭依（降3档）', note: '借人类凭依躯容纳机神神核现界，权能出力下调 3 档。' },
-    { short: '-3档 · 神灵从者', full: '神灵从者（权能受限，降3档）', note: '以从者灵基现界，仅保留局部纳米机能或降档权能。' }
+    { short: '机神真体', full: '0档 · 机神真体（完全机能）', note: '保有星际／神代机械真体（Aletheia），权能维持原级。大权能遵循所选神格的权限与额度。' },
+    { short: '终端 · 拟体', full: '-1档 · 人形终端 · 拟体（机神，原级受容器限制）', note: '机神主躯派出的巫女或自律活动终端，权能维持原级不删减，仅受终端容器规模限制（需真体后盾方可动用大权能）。' },
+    { short: '隔界分灵', full: '-2档 · 隔界分灵（权能上限降1级）', note: '失去真体后化作神灵自星之内海投射分灵，权能可用上限下调 1 级。' },
+    { short: '凭依 · 拟似从者', full: '-3档 · 拟似从者 / 人间凭依（权能降3级）', note: '借人类凭代容纳机神神核现界，权能可用上限降 3 级且复合机能删减。' },
+    { short: '神灵从者', full: '-3档 · 神灵从者（权能降3级 · 受限）', note: '以从者灵基现界，权能可用上限降 3 级，仅保留局部纳米机能或化作技能/宝具行使。' }
   ];
   function getDeityFormsForSub(sub) {
     return sub === '机神' ? DEITY_FORMS_MACHINE : DEITY_FORMS_STD;
   }
 
   const PHANTASMAL_RANKS = {
-    '龙种': ['魔兽级 · 亚龙 / 飞龙', '幻兽级 · 上位龙种', '神兽级 · 纯血真龙', '古龙 / 神灵级龙种'],
-    '妖精': ['下级妖精', '普通妖精', '上级妖精（领域持有者）', '大妖精（大父 / 大母级）'],
-    '精灵': ['低位元素灵', '中位自然精灵', '上位守护精灵', '大精灵', '星之头脑体'],
-    '幻兽 · 神兽': ['魔兽（下位）', '幻兽（中位）', '神兽（上位）']
+    '龙种': ['魔兽级 · 亚龙 / 飞龙', '幻兽级 · 龙种', '神兽级 · 纯血真龙', '古龙 · 神灵级龙种'],
+    '妖精': ['下级妖精', '普通妖精', '上位妖精（领域持有者）', '亚铃（A-ray · 大父 / 大母级）'],
+    '精灵': ['元素灵', '自然灵', '守护精灵', '大精灵', '星之头脑体'],
+    '幻兽 · 神兽': ['魔兽', '幻兽', '神兽']
   };
   const DRAGON_ORIGINS = [
     '先天纯血龙种（生具龙之炉心）',
@@ -298,14 +305,38 @@
   ];
   const PHANTASMAL_FORMS = ['完全真身显现', '拟人化形行走', '灵体潜伏态', '契约使魔'];
   const VAMP_TIERS_BY_SUB = {
-    '真祖': ['王族级原初真祖', '高位纯血真祖', '一般真祖', '沉眠收敛态'],
-    '死徒二十七祖': ['第九阶梯 · 二十七祖正席', '二十七祖后继者', '列席异类（非吸血种之祖）'],
-    '死徒': ['第五阶梯 · 夜属（成体）', '第六阶梯 · 上位死徒', '第七阶梯 · 祭位（城主级）', '第八阶梯 · 君主（后继候补）']
+    '真祖': ['真祖（星球触觉）', '千年城王族（布伦史塔德）'],
+    '死徒二十七祖': ['第九阶梯 · 二十七祖正席', '第九阶梯 · 列席异类（非吸血种之祖）'],
+    '死徒': ['第四阶梯 · 夜属（Nightkin）', '第五阶梯 · 夜魔', '第六阶梯 · 死徒（下级）', '第七阶梯 · 上级死徒', '第八阶梯 · 后继者（祖候补）']
   };
-  const VAMP_IMPULSES = ['冲动完全锁止', '定期摄血维系', '满月灵格昂扬', '渴血临界态'];
+  const TRUE_ANCESTOR_STATES = ['未堕落', '魔王化真祖（冲动失控 / 堕落真祖）'];
+  const VAMP_IMPULSES_BY_SUB = {
+    '真祖': ['压制冲动', '未尝人血', '满月灵格昂扬', '冲动决堤临界'],
+    '死徒二十七祖': ['血量充盈（理性清明）', '定期摄血维系灵核', '甘美渴血昂扬', '饥渴临界态'],
+    '死徒': ['血量充盈（理性清明）', '定期摄血维系灵核', '甘美渴血昂扬', '饥渴临界态']
+  };
+  const VAMP_IMPULSE_NOTES = {
+    '真祖': '真祖无需吸血维生，平时将力量用于抑制吸血冲动。吸血可带来强烈快感，若沉溺其中，便有堕落之险。',
+    '死徒二十七祖': '吸血种出身的祖会依自身特性与原理维持存在，摄血需求因人而异。',
+    '死徒': '死徒通常需要摄取血液与遗传情报，以抑制肉体崩坏。'
+  };
+  const VAMP_ECSTASY = '本局演绎中，吸血可能使双方都感到强烈的快感，伴随麻痹陶醉或灵魂同调。痛感、抵抗与沉溺程度随人和情境变化。';
+  const isNonVampireSeat = () => dv.sub === '死徒二十七祖' && dv.fields.vampTier.includes('非吸血种');
+  function activeImpulses() {
+    if (isNonVampireSeat()) return [];
+    if (dv.sub === '真祖' && dv.fields.ancestorState.startsWith('魔王化')) return ['冲动失控', '沉溺吸血'];
+    return VAMP_IMPULSES_BY_SUB[dv.sub] || [];
+  }
+  function greatAuthorityNote() {
+    const { deityRank, deityForm } = dv.fields;
+    if (DEITY_RANKS.slice(3).some(x => x.full === deityRank)) return '仅登记，此神格不可行使';
+    if (deityForm.startsWith('0档')) return '本体可按神格额度行使';
+    if (deityForm.startsWith('-1档') && dv.sub === '机神') return '机神终端需真体后盾方可行使';
+    return '仅登记，此载体不可行使';
+  }
   const ATT_VESSELS = ['神代真身驻世', '神气受肉使者', '圣遗物凭依', '祭坛世代传承'];
-  const FAIRY_LINEAGES = ['乐园妖精（星之内海 / 使命）', '湖与水镜妖精（圣剑看护）', '大源自然妖精', '氏族妖精（六氏族谱系）', '原生大妖精'];
-  const FAIRY_STATES = ['无垢在世', '背负使命', '失却目的（灵基衰退）', '反转堕落（妖精亡主）'];
+  const FAIRY_LINEAGES = ['乐园妖精（星之内海 / 使命）', '亚铃（原生 · 大父 / 大母级）', '返亚铃（氏族返祖 · 亚铃灵基）', '氏族妖精（六氏族子孙）', '湖与水镜妖精（圣剑看护）', '大源自然妖精'];
+  const FAIRY_STATES = ['在世（保有目的）', '背负乐园使命', '妖精亡主（失格反转）', '摩耳斯化（异变或感染）'];
 
   /* 7-Card Candidate Pools (Strict Type-Moon Material / Nasuverse Canon Terminology) */
   const POOL_DEFS = {
@@ -515,7 +546,7 @@
       ranked: false,
       items: [
         ['时间逆行诅咒','并非治愈创伤，而是以诅咒将肉体时间回卷至负伤前的状态以达成不死'],
-        ['原理血戒','上位死徒篡夺或承继的古老戒律结晶，以自身灵血改写一条世界表层规则'],
+        ['吸血恍惚同调','吸血时双方可能因感官同调而体验强烈快感与恍惚陶醉，吸血者可借此摄取生机与情报'],
         ['使魔使役','将分出的血液与暗影化作黑犬、鸦群、虫群或幻想种使魔巡猎四方'],
         ['血液礼装锻造','高密度压缩体内咒血，凝成可贯穿魔术结界的荆棘、长枪或赤红刃装'],
         ['蚀离','接触融合诅咒，摄取他人血肉与器官修补自身，甚至夺取受害者术式'],
@@ -652,10 +683,10 @@
     activePoolTab: 'authority_nature',
     fields: {
       name: '', gender: '女', era: '', look: '', persona: '',
-      pantheon: '美索不达米亚', deityRank: '主神', deityForm: DEITY_FORMS_STD[0].full, truebody: '', divineRegalia: '',
+      pantheon: '美索不达米亚', deityRank: DEITY_RANKS[0].full, deityForm: DEITY_FORMS_STD[0].full, truebody: '', divineRegalia: '',
       raceRank: '神兽级 · 纯血真龙', dragonOrigin: DRAGON_ORIGINS[0], habitat: '', manifestForm: PHANTASMAL_FORMS[0], ability: '',
       lineage: FAIRY_LINEAGES[0], clan: '', fairyState: FAIRY_STATES[0], purpose: '',
-      vampTier: VAMP_TIERS_BY_SUB['真祖'][0], impulseState: VAMP_IMPULSES[0], territory: '', principle: '', special: '',
+      vampTier: VAMP_TIERS_BY_SUB['真祖'][0], ancestorState: TRUE_ANCESTOR_STATES[0], successorOf: '', impulseState: VAMP_IMPULSES_BY_SUB['真祖'][0], territory: '', principle: '', special: '',
       god: '', attRank: '神使', vesselBind: ATT_VESSELS[0], precept: '', blessing: '',
       weak: '', power: '', notes: '', archivedTalents: ''
     },
@@ -663,15 +694,21 @@
     poolSel: { subPhenomena: [] },
     poolRank: { derived: {} },
     greatAuths: [],
+    attendantRoles: {},
     showArchivedBox: false,
     openingMode: 'direct',
     genesisHint: ''
   };
 
+  function canPickCard(poolKey, name) {
+    if (poolKey !== 'vampire_da' || name !== '子嗣血契支配') return true;
+    return !/^(第四|第五)阶梯/.test(dv.fields.vampTier);
+  }
+
   function dealSeven(poolKey) {
     const def = POOL_DEFS[poolKey];
     if (!def) return [];
-    const src = def.items.slice();
+    const src = def.items.filter(([name]) => canPickCard(poolKey, name));
     const hand = [];
     while (src.length && hand.length < 7) {
       hand.push(src.splice(Math.floor(Math.random() * src.length), 1)[0]);
@@ -692,7 +729,7 @@
     }
     if (dv.type === '吸血种') {
       if (dv.sub === '真祖') return ['vampire_ta'];
-      if (dv.sub === '死徒二十七祖') return ['vampire_daa', 'vampire_da'];
+      if (dv.sub === '死徒二十七祖') return isNonVampireSeat() ? ['vampire_daa'] : ['vampire_daa', 'vampire_da'];
       return ['vampire_da'];
     }
     if (dv.sub === '半神') return ['attendant_demigod'];
@@ -703,23 +740,39 @@
   }
 
   function ensureValidDivineState() {
+    const f = dv.fields;
+    if (dv.type === '神明') {
+      if (!DEITY_RANKS.some(o => o.full === f.deityRank)) f.deityRank = DEITY_RANKS[0].full;
+      const forms = getDeityFormsForSub(dv.sub);
+      if (!forms.some(o => o.full === f.deityForm)) f.deityForm = forms[0].full;
+    } else if (dv.type === '幻想种') {
+      const rks = PHANTASMAL_RANKS[dv.sub] || [];
+      if (rks.length && !rks.includes(f.raceRank)) f.raceRank = rks[0];
+    } else if (dv.type === '吸血种') {
+      const vts = VAMP_TIERS_BY_SUB[dv.sub];
+      if (!vts.includes(f.vampTier)) f.vampTier = vts[0];
+      const imps = activeImpulses();
+      if (!imps.includes(f.impulseState)) f.impulseState = imps[0] || '';
+    } else if (dv.type === '神明眷属') {
+      f.attRank = dv.attendantRoles[dv.sub] ?? dv.sub;
+    }
     const pools = getActivePoolsForCurrent();
     if (!pools.includes(dv.activePoolTab)) dv.activePoolTab = pools[0];
     pools.forEach(pk => {
       if (!dv.poolSel[pk]) dv.poolSel[pk] = [];
       if (!dv.poolRank[pk]) dv.poolRank[pk] = {};
-      if (!dv.poolHand[pk] || !dv.poolHand[pk].length) dv.poolHand[pk] = dealSeven(pk);
+      if (!dv.poolHand[pk]?.length || dv.poolHand[pk].some(([n]) => !canPickCard(pk, n))) dv.poolHand[pk] = dealSeven(pk);
+      dv.poolSel[pk] = dv.poolSel[pk].filter(n => canPickCard(pk, n));
     });
     if (dv.type === '神明') {
-      const forms = getDeityFormsForSub(dv.sub);
-      if (!forms.some(o => o.full === dv.fields.deityForm)) dv.fields.deityForm = forms[0].full;
-    } else if (dv.type === '幻想种') {
-      const rks = PHANTASMAL_RANKS[dv.sub] || [];
-      if (rks.length && !rks.includes(dv.fields.raceRank)) dv.fields.raceRank = rks[0];
-    } else if (dv.type === '吸血种') {
-      const vts = VAMP_TIERS_BY_SUB[dv.sub] || VAMP_TIERS_BY_SUB['死徒'];
-      if (!vts.includes(dv.fields.vampTier)) dv.fields.vampTier = vts[0];
+      const valid = new Set(availablePhenomena());
+      dv.poolSel.subPhenomena = dv.poolSel.subPhenomena.filter(p => valid.has(p));
     }
+  }
+
+  function availablePhenomena() {
+    const chosen = getActivePoolsForCurrent().filter(k => k.startsWith('authority_')).flatMap(k => dv.poolSel[k] || []);
+    return [...new Set(chosen.flatMap(a => PHEN_MAP[a] || []))];
   }
 
   function lookupCardDesc(poolKey, name) {
@@ -745,7 +798,7 @@
 
     if (dv.type === '神明') {
       if (f.pantheon) L.push(`神系 / 地域：${f.pantheon}`);
-      if (f.deityRank) L.push(`神格位阶（职位）：${f.deityRank}`);
+      if (f.deityRank) L.push(`神灵灵格：${f.deityRank}`);
       if (f.deityForm) L.push(`现界形态：${f.deityForm}`);
       if (dv.sub === '机神' && f.truebody) L.push(`真体特性 / 功能：${f.truebody}`);
       if (dv.sub !== '机神' && f.divineRegalia) L.push(`神职司掌 / 神造礼装：${f.divineRegalia}`);
@@ -763,10 +816,13 @@
         if (f.ability) L.push(`种族固有能力：${f.ability}`);
       }
     } else if (dv.type === '吸血种') {
-      if (f.vampTier) L.push(`血统世代：${f.vampTier}`);
-      if (f.impulseState) L.push(`吸血冲动状态：${f.impulseState}`);
+      if (dv.sub === '真祖') L.push(`真祖身份：${f.vampTier}`, `真祖状态：${f.ancestorState}`);
+      else if (dv.sub === '死徒二十七祖') L.push(`二十七祖席位：${f.vampTier}`);
+      else L.push(`死徒阶梯：${f.vampTier}`);
+      if (!isNonVampireSeat() && f.impulseState) L.push(`吸血冲动状态：${f.impulseState}`);
       if (f.territory) L.push(`潜伏领地 / 谱系：${f.territory}`);
       if (dv.sub === '死徒二十七祖' && f.principle) L.push(`原理血戒 / 固有结界：${f.principle}`);
+      if (dv.sub === '死徒' && f.vampTier.startsWith('第八阶梯') && f.successorOf) L.push(`拟继承对象（尚未继承）：${f.successorOf}`);
       if (f.special) L.push(`异能与魔眼：${f.special}`);
     } else if (dv.type === '神明眷属') {
       if (f.god) L.push(`侍奉神明：${f.god}`);
@@ -803,9 +859,9 @@
     if (f.weak) L.push(`退治条件与制约：${f.weak}`);
     if (f.power) L.push(`特性 / 池外补充：${f.power}`);
 
-    const validGA = dv.greatAuths.filter(g => g.name.trim());
+    const validGA = dv.type === '神明' ? dv.greatAuths.filter(g => g.name.trim()) : [];
     if (validGA.length) {
-      L.push('大权能（自定义）：');
+      L.push('大权能（自定义）：', `行使限制：${greatAuthorityNote()}`);
       validGA.forEach(g => {
         L.push(`- 名称：${g.name.trim()}${g.effect.trim() ? '｜效果：' + g.effect.trim() : ''}${g.note.trim() ? '｜补充：' + g.note.trim() : ''}`);
       });
@@ -882,9 +938,9 @@
             </div>
             <div class="cd-field">
               <label class="cd-field-label">性别</label>
-              <input data-dv-static="gender" value="女" placeholder="女 / 男 / 无性 / 随灵基变化">
+              <input data-dv-static="gender" value="女" placeholder="女 / 男 / 无性 / 随灵基变化 / 未指定">
               <div class="cd-micro-chips">
-                ${['女','男','无性','随灵基变化'].map(g => `<button type="button" class="cd-chip" data-dv-gender="${g}">${g}</button>`).join('')}
+                ${['女','男','无性','随灵基变化','未指定'].map(g => `<button type="button" class="cd-chip" data-dv-gender="${g}">${g}</button>`).join('')}
               </div>
             </div>
             <div class="cd-field">
@@ -1068,11 +1124,7 @@
     });
     treeWrap.querySelectorAll('[data-pick-sub]').forEach(b => {
       b.addEventListener('click', () => {
-        const prevSub = dv.sub;
         dv.sub = b.dataset.pickSub;
-        if (dv.type === '神明眷属' && (!dv.fields.attRank || dv.fields.attRank === prevSub)) {
-          dv.fields.attRank = dv.sub;
-        }
         dv.activePoolTab = getActivePoolsForCurrent()[0];
         renderDivineDynamic();
       });
@@ -1087,6 +1139,7 @@
     if (dv.type === '神明') {
       const deityForms = getDeityFormsForSub(dv.sub);
       const curFormMeta = deityForms.find(o => o.full === f.deityForm) || deityForms[0];
+      const curRankMeta = DEITY_RANKS.find(o => o.full === f.deityRank) || DEITY_RANKS[0];
       specBody.innerHTML = `
         <div class="cd-field-grid">
           <div class="cd-field span-full">
@@ -1097,10 +1150,11 @@
             </div>
           </div>
           <div class="cd-field span-full">
-            <label class="cd-field-label">神灵位格（神话内职责）</label>
+            <label class="cd-field-label">神灵灵格（神系格位与存在性质）</label>
             <div class="av-step-track">
-              ${DEITY_RANKS.map(r => `<button type="button" class="av-step-btn${f.deityRank === r ? ' is-on' : ''}" data-set-f="deityRank" data-v="${r}">${r}</button>`).join('')}
+              ${DEITY_RANKS.map(o => `<button type="button" class="av-step-btn${f.deityRank === o.full ? ' is-on' : ''}" data-set-f="deityRank" data-v="${escAttr(o.full)}">${o.short}</button>`).join('')}
             </div>
+            <div class="av-spec-note">${escHtml(curRankMeta.note)}</div>
           </div>
           <div class="cd-field span-full">
             <label class="cd-field-label">灵基干涉形态（载体降档规则）</label>
@@ -1183,8 +1237,13 @@
         </div>
       `;
     } else if (dv.type === '吸血种') {
-      const vTiers = VAMP_TIERS_BY_SUB[dv.sub] || VAMP_TIERS_BY_SUB['死徒'];
-      const tierLabel = dv.sub === '真祖' ? '真祖灵格刻度' : (dv.sub === '死徒二十七祖' ? '二十七祖席位性质' : '死徒阶梯');
+      const vTiers = VAMP_TIERS_BY_SUB[dv.sub];
+      const vImps = activeImpulses();
+      const impNote = VAMP_IMPULSE_NOTES[dv.sub] + VAMP_ECSTASY;
+      const tierLabel = dv.sub === '真祖' ? '真祖身份' : (dv.sub === '死徒二十七祖' ? '二十七祖席位性质' : '死徒阶梯（第四至第八阶）');
+      const impLabel = dv.sub === '真祖' ? '吸血冲动状态' : '吸血冲动与摄血状态';
+      const canHoldPrinciple = dv.sub === '死徒二十七祖';
+      const isCandidate = dv.sub === '死徒' && f.vampTier.startsWith('第八阶梯');
       specBody.innerHTML = `
         <div class="cd-field-grid">
           <div class="cd-field span-full">
@@ -1193,12 +1252,21 @@
               ${vTiers.map(r => `<button type="button" class="av-step-btn${f.vampTier === r ? ' is-on' : ''}" data-set-f="vampTier" data-v="${r}">${r}</button>`).join('')}
             </div>
           </div>
+          ${dv.sub === '真祖' ? `
           <div class="cd-field span-full">
-            <label class="cd-field-label">吸血冲动与夜行状态</label>
+            <label class="cd-field-label">真祖状态</label>
             <div class="av-step-track">
-              ${VAMP_IMPULSES.map(r => `<button type="button" class="av-step-btn${f.impulseState === r ? ' is-on' : ''}" data-set-f="impulseState" data-v="${r}">${r}</button>`).join('')}
+              ${TRUE_ANCESTOR_STATES.map(r => `<button type="button" class="av-step-btn${f.ancestorState === r ? ' is-on' : ''}" data-set-f="ancestorState" data-v="${r}">${r}</button>`).join('')}
             </div>
-          </div>
+          </div>` : ''}
+          ${vImps.length ? `
+          <div class="cd-field span-full">
+            <label class="cd-field-label">${impLabel}</label>
+            <div class="av-step-track">
+              ${vImps.map(r => `<button type="button" class="av-step-btn${f.impulseState === r ? ' is-on' : ''}" data-set-f="impulseState" data-v="${r}">${r}</button>`).join('')}
+            </div>
+            <div class="av-spec-note">${escHtml(impNote)}</div>
+          </div>` : ''}
           <div class="cd-field span-full">
             <label class="cd-field-label">潜伏领地与派阀谱系</label>
             <input data-dv-f="territory" value="${escAttr(f.territory)}" placeholder="如：千年城布伦史塔德 / 魔术都市异界工坊 / 极东隐匿领地">
@@ -1206,7 +1274,14 @@
               ${['千年城正统','二十七祖派阀','魔术都市潜伏','圣堂追猎目标','孤高徘徊者'].map(t => `<button type="button" class="cd-chip${f.territory === t ? ' is-on' : ''}" data-set-f="territory" data-v="${t}">${t}</button>`).join('')}
             </div>
           </div>
-          ${dv.sub === '死徒二十七祖' ? `
+          ${isCandidate ? `
+            <div class="cd-field span-full">
+              <label class="cd-field-label">拟继承对象（选填）</label>
+              <input data-dv-f="successorOf" value="${escAttr(f.successorOf)}" placeholder="认可你的祖或拟继承的原理">
+              <div class="av-spec-note">后继者尚未继承原理血戒。若已正式继承，请选择「死徒二十七祖」。</div>
+            </div>
+          ` : ''}
+          ${canHoldPrinciple ? `
             <div class="cd-field span-full">
               <label class="cd-field-label">原理血戒 / 固有结界</label>
               <input data-dv-f="principle" value="${escAttr(f.principle)}" placeholder="血戒刻写的世界表层改窜原理，或固有结界的心象构造">
@@ -1292,12 +1367,7 @@
     }
 
     if (dv.type === '神明') {
-      const chosenAuths = [
-        ...(dv.poolSel.authority_nature || []),
-        ...(dv.poolSel.authority_human || []),
-        ...(dv.poolSel.authority_machine || [])
-      ];
-      const availPhen = Array.from(new Set(chosenAuths.flatMap(a => PHEN_MAP[a] || [])));
+      const availPhen = availablePhenomena();
       if (availPhen.length) {
         lockedSummaryRows += `
           <div class="av-rank-seals">
@@ -1353,10 +1423,10 @@
     `;
 
     /* 4. Module 4: Restrictions, Weaknesses & Optional Extensions */
-    const gaListHtml = dv.greatAuths.map((ga, idx) => `
+    const gaListHtml = (dv.type === '神明' ? dv.greatAuths : []).map((ga, idx) => `
       <div class="av-ga-card">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:12px;font-weight:700;color:var(--av-ink);">
-          <span>大权能 ${idx + 1}（仅 0 档神代本体可行使）</span>
+          <span>大权能 ${idx + 1}（${greatAuthorityNote()}）</span>
           <button type="button" class="av-tag" data-del-ga="${idx}">移除</button>
         </div>
         <div class="cd-field-grid">
@@ -1405,6 +1475,7 @@
     shell.querySelectorAll('[data-dv-f]').forEach(inp => {
       inp.addEventListener('input', () => {
         dv.fields[inp.dataset.dvF] = inp.value;
+        if (inp.dataset.dvF === 'attRank') dv.attendantRoles[dv.sub] = inp.value;
         syncDivineLive();
       });
     });
@@ -1473,7 +1544,7 @@
     const doAddCustomCard = () => {
       const inp = gachaBody.querySelector('[data-custom-card-in]');
       const v = (inp?.value || '').trim();
-      if (!v) return;
+      if (!v || !canPickCard(curPoolKey, v)) return;
       const arr = dv.poolSel[curPoolKey];
       const cap = POOL_DEFS[curPoolKey].cap;
       if (!arr.includes(v)) {
@@ -1528,16 +1599,18 @@
      ================================================================== */
   const LB_PLACES = ['南欧', '西欧', '中亚', '中东', '非洲', '太平洋'];
   const LB_DEPTHS = [
-    ['EX',  '偏离地球法则'],
-    ['A++', '行星规则改写'],
-    ['A+',  '神代仍未终结'],
-    ['A',   '神秘支配地表'],
-    ['B+',  '人理停滞受阻'],
-    ['D',   '地表环境剧变'],
-    ['E',   '历史轻微分歧'],
-    ['不定','观测年代不明']
+    ['EX',  '规格外'],
+    ['A++', '偏离极大'],
+    ['A+',  '偏离甚大'],
+    ['A',   '高度偏离'],
+    ['B+',  '显著偏离'],
+    ['B',   '较大偏离'],
+    ['C',   '中度偏离'],
+    ['D',   '轻度偏离'],
+    ['E',   '轻微偏离'],
+    ['不定','尚待观测']
   ];
-  const CRYPTER_RANKS = ['E', 'D', 'C', 'B', 'A', 'A+', 'A++', 'EX'];
+  const CRYPTER_RANKS = ['E', 'D', 'C', 'B', 'A', 'EX'];
 
   const lb = {
     mode: 'crypter',
@@ -1756,7 +1829,7 @@
           <input data-lb-w="year" value="${escAttr(w.year)}" placeholder="如：公元前 210 年 / 公元前 12000 年">
         </div>
         <div class="cd-field span-full">
-          <label class="cd-field-label">异闻带深度</label>
+          <label class="cd-field-label">异闻带深度（相对泛人类史的偏离程度）</label>
           <div class="cd-depth-grid">
             ${LB_DEPTHS.map(([rk, desc]) => `
               <button type="button" class="cd-tier-btn${w.depth === rk ? ' is-on' : ''}" data-set-w="depth" data-v="${rk}">
@@ -1800,9 +1873,9 @@
               <div class="cd-field"><label class="cd-field-label">姓名</label><input data-lb-c="name" value="${escAttr(c.name)}" placeholder="A 组御主登记名"></div>
               <div class="cd-field">
                 <label class="cd-field-label">性别</label>
-                <input data-lb-c="gender" value="${escAttr(c.gender)}" placeholder="男 / 女">
+                <input data-lb-c="gender" value="${escAttr(c.gender)}" placeholder="男 / 女 / 未指定">
                 <div class="cd-micro-chips">
-                  ${['男','女'].map(g => `<button type="button" class="cd-chip" data-set-c="gender" data-v="${g}">${g}</button>`).join('')}
+                  ${['男','女','未指定'].map(g => `<button type="button" class="cd-chip${c.gender === g ? ' is-on' : ''}" data-set-c="gender" data-v="${g}">${g}</button>`).join('')}
                 </div>
               </div>
               <div class="cd-field"><label class="cd-field-label">年龄</label><input data-lb-c="age" value="${escAttr(c.age)}" placeholder="如：20"></div>
@@ -1874,9 +1947,9 @@
               <div class="cd-field span-full"><label class="cd-field-label">真名</label><input data-lb-b="truename" value="${escAttr(b.truename)}" placeholder="在这条异闻史中的真名或称号"></div>
               <div class="cd-field">
                 <label class="cd-field-label">性别</label>
-                <input data-lb-b="gender" value="${escAttr(b.gender)}" placeholder="女 / 男 / 无性">
+                <input data-lb-b="gender" value="${escAttr(b.gender)}" placeholder="女 / 男 / 无性 / 未指定">
                 <div class="cd-micro-chips">
-                  ${['女','男','无性'].map(g => `<button type="button" class="cd-chip" data-set-b="gender" data-v="${g}">${g}</button>`).join('')}
+                  ${['女','男','无性','未指定'].map(g => `<button type="button" class="cd-chip${b.gender === g ? ' is-on' : ''}" data-set-b="gender" data-v="${g}">${g}</button>`).join('')}
                 </div>
               </div>
               <div class="cd-field"><label class="cd-field-label">身高 / 体重</label><input data-lb-b="size" value="${escAttr(b.size)}" placeholder="如：170cm / 55kg"></div>

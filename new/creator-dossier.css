@@ -668,11 +668,11 @@ body[data-screen="preview-all"] #app-shell {
   padding: 18px 20px 20px;
 }
 
-/* 7. 12-Class Official FGO Gold Diamond Medallion Grid */
+/* 7. 13-Class Official FGO Gold Diamond Medallion Grid (7 Regular + 6 Extra) */
 .cd-class-grid {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 8px;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 7px;
   margin-bottom: 18px;
 }
 
