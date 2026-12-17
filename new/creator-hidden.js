@@ -267,12 +267,22 @@
   };
 
   const DEITY_RANKS = [
-    { short: '主神 · 最高神', full: '主神 · 最高神', note: '统率神系顶点的最高主权神灵（如宙斯、奥丁、奎里努斯、天照）；大权能额度为每篇章 1 项，行使受现界形态限制。' },
-    { short: '创世 · 地母神', full: '创世神 · 地母神', note: '先于神系秩序诞生或孕育诸神与万象的原初神格（如提亚马特、大地母神系）；大权能额度为每篇章 1 项，行使受现界形态限制。' },
-    { short: '大神', full: '大神', note: '神系中司掌核心天象或人类文明权能的主要柱神（如伊什塔尔、太阳神、出云大神）；大权能额度为每两篇章 1 项，行使受现界形态限制。' },
-    { short: '下级神 · 小神', full: '下级神 · 小神', note: '隶属大神麾下司掌单一神职的下级神，或行星自然诞生、守望一方水土的地域小神；不可行使大权能。' },
-    { short: '自然灵 · 零落', full: '自然灵 · 零落神灵', note: '尚未被神系教典收束的自然现象灵格（自然灵），或因信仰消退而神格跌落的零落神灵；不可行使大权能。' }
+    { short: '主神 · 大神', full: '主神 · 大神', quota: '每篇章 1 项', note: '神系核心或独立的高位神祇，可有跨地域的祭祀中心。神王等职位另填。大权能每篇章 1 项，受现界形态限制。' },
+    { short: '正神', full: '正神', quota: '每两篇章 1 项', note: '神格完整，独立司掌一方领域，有稳定的区域或行业信仰。此位阶与善恶、阵营及信仰正统性无关。大权能每两篇章 1 项，受现界形态限制。' },
+    { short: '下级神 · 小神', full: '下级神 · 小神', note: '守护一方水土、聚落或特定行当，执掌有限领域。大权能只作登记。' },
+    { short: '自然灵 · 零落神灵', full: '自然灵 · 零落神灵', note: '神格尚未完备的自然灵，或信仰衰退的零落神灵，可有地方或秘传祭祀。大权能只作登记。' }
   ];
+  function normalizeDeityRank(f) {
+    const key = (f.deityRank || '').replace(/[\s·/／]/g, '');
+    const rank = DEITY_RANKS.find(r => r.full.replace(/[\s·]/g, '') === key);
+    if (rank) { f.deityRank = rank.full; return; }
+    if (['创世神地母神', '创世神', '地母神', '原初神', '神王', '最高神'].includes(key)) {
+      f.divineTitle = [f.divineTitle, f.deityRank].filter(Boolean).join('、');
+    }
+    if (key === '大神') f.legacyGreatQuota = true;
+    const aliases = { 下级神: 2, 小神: 2, 自然灵: 3, 零落神灵: 3, 自然灵零落: 3 };
+    f.deityRank = DEITY_RANKS[aliases[key] ?? 0].full;
+  }
   const DEITY_FORMS_STD = [
     { short: '神代本体', full: '0档 · 神代本体（完全权能）', note: '神代环境或星之内海真身驻留，权能维持原级。大权能遵循所选神格的权限与额度。' },
     { short: '隔界分灵', full: '-2档 · 隔界分灵（权能上限降1级）', note: '自星之内海分割一缕神核投射现世，受界壁制约，权能可用上限下调 1 级（不可行使大权能）。' },
@@ -329,9 +339,10 @@
   }
   function greatAuthorityNote() {
     const { deityRank, deityForm } = dv.fields;
-    if (DEITY_RANKS.slice(3).some(x => x.full === deityRank)) return '仅登记，此神格不可行使';
-    if (deityForm.startsWith('0档')) return '本体可按神格额度行使';
-    if (deityForm.startsWith('-1档') && dv.sub === '机神') return '机神终端需真体后盾方可行使';
+    const quota = dv.fields.legacyGreatQuota ? '旧档每两篇章 1 项' : DEITY_RANKS.find(x => x.full === deityRank)?.quota;
+    if (!quota) return '仅登记，此神格不可行使';
+    if (deityForm.startsWith('0档')) return '本体' + quota;
+    if (deityForm.startsWith('-1档') && dv.sub === '机神') return '机神终端需真体后盾，' + quota;
     return '仅登记，此载体不可行使';
   }
   const ATT_VESSELS = ['神代真身驻世', '神气受肉使者', '圣遗物凭依', '祭坛世代传承'];
@@ -683,7 +694,7 @@
     activePoolTab: 'authority_nature',
     fields: {
       name: '', gender: '女', era: '', look: '', persona: '',
-      pantheon: '美索不达米亚', deityRank: DEITY_RANKS[0].full, deityForm: DEITY_FORMS_STD[0].full, truebody: '', divineRegalia: '',
+      pantheon: '美索不达米亚', deityRank: DEITY_RANKS[0].full, divineTitle: '', deityForm: DEITY_FORMS_STD[0].full, truebody: '', divineRegalia: '',
       raceRank: '神兽级 · 纯血真龙', dragonOrigin: DRAGON_ORIGINS[0], habitat: '', manifestForm: PHANTASMAL_FORMS[0], ability: '',
       lineage: FAIRY_LINEAGES[0], clan: '', fairyState: FAIRY_STATES[0], purpose: '',
       vampTier: VAMP_TIERS_BY_SUB['真祖'][0], ancestorState: TRUE_ANCESTOR_STATES[0], successorOf: '', impulseState: VAMP_IMPULSES_BY_SUB['真祖'][0], territory: '', principle: '', special: '',
@@ -742,7 +753,7 @@
   function ensureValidDivineState() {
     const f = dv.fields;
     if (dv.type === '神明') {
-      if (!DEITY_RANKS.some(o => o.full === f.deityRank)) f.deityRank = DEITY_RANKS[0].full;
+      normalizeDeityRank(f);
       const forms = getDeityFormsForSub(dv.sub);
       if (!forms.some(o => o.full === f.deityForm)) f.deityForm = forms[0].full;
     } else if (dv.type === '幻想种') {
@@ -798,7 +809,9 @@
 
     if (dv.type === '神明') {
       if (f.pantheon) L.push(`神系 / 地域：${f.pantheon}`);
-      if (f.deityRank) L.push(`神灵灵格：${f.deityRank}`);
+      if (f.deityRank) L.push(`神格位阶：${f.deityRank}`);
+      if (f.divineTitle?.trim()) L.push(`神系身份 / 特殊性质：${f.divineTitle.trim()}`);
+      if (f.legacyGreatQuota) L.push('旧档大神额度：每两篇章 1 项，已用状态沿用');
       if (f.deityForm) L.push(`现界形态：${f.deityForm}`);
       if (dv.sub === '机神' && f.truebody) L.push(`真体特性 / 功能：${f.truebody}`);
       if (dv.sub !== '机神' && f.divineRegalia) L.push(`神职司掌 / 神造礼装：${f.divineRegalia}`);
@@ -1150,11 +1163,15 @@
             </div>
           </div>
           <div class="cd-field span-full">
-            <label class="cd-field-label">神灵灵格（神系格位与存在性质）</label>
+            <label class="cd-field-label">神格位阶</label>
             <div class="av-step-track">
               ${DEITY_RANKS.map(o => `<button type="button" class="av-step-btn${f.deityRank === o.full ? ' is-on' : ''}" data-set-f="deityRank" data-v="${escAttr(o.full)}">${o.short}</button>`).join('')}
             </div>
             <div class="av-spec-note">${escHtml(curRankMeta.note)}</div>
+          </div>
+          <div class="cd-field span-full">
+            <label class="cd-field-label" for="av-divine-title">神系身份 / 特殊性质（选填）</label>
+            <input id="av-divine-title" data-dv-f="divineTitle" value="${escAttr(f.divineTitle || '')}" placeholder="如：神王、创世神、地母神、原初神、城邦守护神，可并列">
           </div>
           <div class="cd-field span-full">
             <label class="cd-field-label">灵基干涉形态（载体降档规则）</label>
@@ -1481,6 +1498,7 @@
     });
     shell.querySelectorAll('[data-set-f]').forEach(btn => {
       btn.addEventListener('click', () => {
+        if (btn.dataset.setF === 'deityRank' && dv.fields.deityRank !== btn.dataset.v) delete dv.fields.legacyGreatQuota;
         dv.fields[btn.dataset.setF] = btn.dataset.v;
         renderDivineDynamic();
       });

@@ -1250,7 +1250,7 @@ return { selected: out, custom: '' };
     <div class="card">
       <h3 class="card-title">里侧登录 · 先选类型</h3>
       <div class="cp-note" style="color: var(--text-secondary); line-height: 1.8;">神代不属于现代魔术师体系。先选择你的存在类型，再选择细分类；选完后可填写姓名、外貌、时代与权能，生成神代档案。</div>
-      <div class="divine-types" id="divineTypes"><button type="button" class="divine-type" data-type="神明"><b>神明</b><span>神代的主宰者，拥有神性、权能与神话概念。主神只是职位，不是类型。</span></button><button type="button" class="divine-type" data-type="幻想种"><b>幻想种</b><span>「世界各地神话、传承中记载生物的总称。它们的存在本身就是神秘，哪怕在魔术世界中，它们被目击的事例也极为罕见。」</span></button><button type="button" class="divine-type" data-type="吸血种"><b>吸血种</b><span>「吸同样生物的血的东西的总称。……在月姬里被称为死徒，从人类变为了吸血种的人们被当成代表性的吸血种。」</span></button><button type="button" class="divine-type" data-type="神明眷属"><b>神明眷属</b><span>侍奉神明的使者、混血与神圣存在。</span></button></div>
+      <div class="divine-types" id="divineTypes"><button type="button" class="divine-type" data-type="神明"><b>神明</b><span>神代的主宰者，拥有神性、权能与神话概念。神格位阶与神系身份分开登记。</span></button><button type="button" class="divine-type" data-type="幻想种"><b>幻想种</b><span>「世界各地神话、传承中记载生物的总称。它们的存在本身就是神秘，哪怕在魔术世界中，它们被目击的事例也极为罕见。」</span></button><button type="button" class="divine-type" data-type="吸血种"><b>吸血种</b><span>「吸同样生物的血的东西的总称。……在月姬里被称为死徒，从人类变为了吸血种的人们被当成代表性的吸血种。」</span></button><button type="button" class="divine-type" data-type="神明眷属"><b>神明眷属</b><span>侍奉神明的使者、混血与神圣存在。</span></button></div>
       <div class="divine-current" id="divineCurrent">尚未选择类型</div>
     </div>
     <div class="card" id="divineSubCard" style="display:none">
@@ -1266,7 +1266,7 @@ return { selected: out, custom: '' };
         <div class="form-field"><label for="d-pantheon">神系 / 地域</label><select id="d-pantheon"><option selected="selected">希腊</option><option>美索不达米亚</option><option>凯尔特</option><option>北欧</option><option>日本</option><option>埃及</option><option>印度</option><option>中华</option><option>阿兹特克/南美</option><option>克苏鲁/外神</option><option>其他/自定义</option></select></div>
         <div class="form-field"><label for="d-mana">真以太适应</label><select id="d-mana"><option selected="selected">神代在生（全力发挥）</option><option>神代残存</option><option>现代召唤（大幅衰退）</option><option>凭依现代（受限）</option></select></div>
         <div class="form-field"><label for="d-look">外貌</label><input id="d-look" value=""></div>
-        <div class="form-field" id="d-rank-field" style="display:none"><label for="d-rank">神灵灵格</label><select id="d-rank"><option selected="selected">主神 · 最高神</option><option>创世神 · 地母神</option><option>大神</option><option>下级神 · 小神</option><option>自然灵 · 零落神灵</option></select></div>
+        <div class="form-field" id="d-rank-field" style="display:none"><label for="d-rank">神格位阶</label><select id="d-rank"><option selected="selected">主神 · 大神</option><option>正神</option><option>下级神 · 小神</option><option>自然灵 · 零落神灵</option></select><label for="d-title">神系身份 / 特殊性质（选填）</label><input id="d-title" placeholder="如：神王、创世神、地母神、原初神"></div>
         <div class="form-field" id="d-form-field" style="display:none"><label for="d-form">现界形态</label><select id="d-form"><option selected="selected">神代本体（完全权能）</option><option>现代拟似从者/凭依</option><option>神灵从者（权能受限）</option><option>残留神骸/神体碎片</option></select></div>
         <div class="form-field" id="d-race-rank-field" style="display:none"><label for="d-race-rank">格位</label><select id="d-race-rank"><option selected="selected">古龙 · 神灵级龙种</option><option>神兽级 · 纯血真龙</option><option>幻兽级 · 龙种</option><option>魔兽级 · 亚龙 / 飞龙</option></select></div>
         <div class="form-field full-width" id="d-race-ability-field" style="display:none"><label for="d-race-ability">种族能力</label><textarea id="d-race-ability" rows="3"></textarea></div>
@@ -1659,7 +1659,7 @@ createBrowser('servant-timeline-grid');
 <!-- 里侧登录模块：类型/细分/权能池/档案生成 -->
 <script>(function(){
 const TYPES = {
-"神明": {desc:"神代的主宰者，拥有神性、权能与神话概念。主神只是职位，不是类型。", subs:{
+"神明": {desc:"神代的主宰者，拥有神性、权能与神话概念。神格位阶与神系身份分开登记。", subs:{
 "自然神": "自然现象的人格化；用现象池确定其领域。",
 "概念神": "概念本身的神格；用概念池确定其概念。",
 "机神": "同时具备真体机神与神明位格即可视为机神，不限于奥林波斯/希腊舰队。"
@@ -1716,7 +1716,7 @@ const traitCard=document.getElementById('divineTraitCard');
 const traitEl=document.getElementById('divineTrait');
 const ruleCard=document.getElementById('divineRuleCard');
 const ruleText=document.getElementById('divineRuleText');
-const AUTHORITY_RULE="【权能·原作基准】权能是神代法则中的“权限”，不是技能/宝具；位格高于一般魔术，能改事象、时间流、国土等世界级现象。大权能=国造/无中生有，从者不可行使，甚至超出最古英灵的理解；本卡仅主神级/特殊神格可触及，且代价极大。现代物理法则确立后权能衰退；在低神秘环境强行使用会造成灵基负荷/自毁。权能不是跨领域万能：只对其神格/神话/领域有效；领域内可能近似绝对，但不能无条件压过其他权能、对神/对界/更高位格。\n【本卡裁定】局部/广域/大权能是按规模做的游戏分级；原作只明确“大权能”一词。需要范围、准备、代价；不默认跨领域必中/无敌。自然神核心权能来自其现象，可因神话/习合延伸，但不能无依据跨领域。";
+const AUTHORITY_RULE="【权能·原作基准】权能是神代法则中的“权限”，不是技能/宝具；位格高于一般魔术，能改事象、时间流、国土等世界级现象。大权能=国造/无中生有，从者不可行使，甚至超出最古英灵的理解；本卡仅主神·大神或正神可触及，且代价极大。现代物理法则确立后权能衰退；在低神秘环境强行使用会造成灵基负荷/自毁。权能不是跨领域万能：只对其神格/神话/领域有效；领域内可能近似绝对，但不能无条件压过其他权能、对神/对界/更高位格。\n【本卡裁定】局部/广域/大权能是按规模做的游戏分级；原作只明确“大权能”一词。需要范围、准备、代价；不默认跨领域必中/无敌。自然神核心权能来自其现象，可因神话/习合延伸，但不能无依据跨领域。";
 const currentEl=document.getElementById('divineCurrent');
 const outputEl=document.getElementById('divine-profile-merge');
 let curType='', curSub='';
@@ -1872,11 +1872,11 @@ if(!curType||!curSub){ alert('先选类型和细分类'); return; }
 const desc=TYPES[curType].subs[curSub]||'';
 const lines=['【里侧登录】','类型：'+curType,'细分类：'+curSub+'（'+desc+'）'];var _w2 = window.__WORLDLINE__ ? window.__WORLDLINE__() : ''; if (_w2) lines.push('世界线：' + _w2); /* build 已接世界线 */
 if(TRAITS[curType]) lines.push('种族共通特性：'+TRAITS[curType]);
-if(curType === '神明') lines.push('权能/现象约束：权能只作用于已选领域，越界会被世界拒绝；载体降档＝本体0／人形终端1／分灵2／凭依·神灵从者3；大权能仅本体可用，必有代价。');
+if(curType === '神明') lines.push('权能/现象约束：权能只作用于已选领域，越界会被世界拒绝；载体降档＝本体0／人形终端1／分灵2／凭依·神灵从者3；大权能限主神·大神或正神本体及有真体后盾的机神终端，必有代价。');
 const common=[['神系 / 地域','d-pantheon'],['真以太适应','d-mana']];
 common.forEach(([label,id])=>{const v=val(id); if(v) lines.push(label+'：'+v);});
 if(curType === '神明'){
-const rank=val('d-rank'); if(rank) lines.push('神灵灵格：'+rank);
+const rank=val('d-rank'); if(rank) lines.push('神格位阶：'+rank); if(val('d-title')) lines.push('神系身份 / 特殊性质：'+val('d-title'));
 const form=val('d-form'); if(form) lines.push('现界形态：'+form);
 activePools.forEach(k=>{ if(selectedPools[k].length) lines.push(POOLS[k].title+'：'+(window.__FMT_POOL__?window.__FMT_POOL__(k):selectedPools[k].join('、'))); });
 }
@@ -2635,7 +2635,7 @@ document.addEventListener('keydown', function(e){ if(e.key==='Escape' && g.class
       <p>没有别的意思。只是已经很久，没有人从星球的表侧回来了。</p>
     </div>
     <div class="a3-types">
-      <button data-type="神明"><b>神明</b><span>神代的主宰者，拥有神性、权能与神话概念。主神只是职位，不是类型。</span></button>
+      <button data-type="神明"><b>神明</b><span>神代的主宰者，拥有神性、权能与神话概念。神格位阶与神系身份分开登记。</span></button>
       <button data-type="幻想种" class="on"><b>幻想种</b><span>「世界各地神话、传承中记载生物的总称。它们的存在本身就是神秘。」</span></button>
       <button data-type="吸血种"><b>吸血种</b><span>夜里才活的那一类。血是他们的粮食，也是他们的镣铐。</span></button>
       <button data-type="神明眷属"><b>神明眷属</b><span>侍奉神明的使者、混血与神圣存在。</span></button>
@@ -2646,7 +2646,7 @@ document.addEventListener('keydown', function(e){ if(e.key==='Escape' && g.class
         <select id="a3-sub"><option selected="selected">龙种</option><option>兽类</option><option>妖精</option><option>精灵</option></select>
       </div>
       <div class="a3-grid"><label class="a3-f">姓名 / 神名<input id="a3-name" placeholder="你在神代的称呼" value=""></label><label class="a3-f">性别<input id="a3-gender" placeholder="男 / 女 / 无性 / 随形态变化" value=""></label><label class="a3-f">时代 / 地域<input id="a3-era" placeholder="神代之前 / 神代 / 神代之后" value=""></label><label class="a3-f">外貌<input id="a3-look" placeholder="一眼能认出来的特征" value=""></label><label class="a3-f">格位<select id="a3-race-rank"><option selected="selected">魔兽级之龙</option><option>幻兽级之龙</option><option>神兽级之龙</option></select></label><label class="a3-f a3-f-wide">种族能力<textarea id="a3-ability" rows="2" placeholder="这个种族天生会的事，以及为此付出的代价"></textarea></label><label class="a3-f a3-f-wide">权能 / 特殊能力总述<textarea id="a3-special" rows="2" placeholder="能做什么、做不到什么，一句话概括"></textarea></label><label class="a3-f">性格<input id="a3-persona" placeholder="说话方式、执念、会在什么事上失态" value=""></label><label class="a3-f">特性 / 池外补充<input id="a3-power" placeholder="池子里没抽到、但确实属于你的设定" value=""></label><label class="a3-f a3-f-wide">补充说明<textarea id="a3-notes" rows="2" placeholder="你想补充的内容"></textarea></label></div>
-      <div class="a3-pools" id="a3-pools" hidden=""></div><div class="card" id="greatAuthCard" style="display:none"><h3 class="card-title">大权能（自定义 · 选填）</h3><div style="color:var(--text-secondary);line-height:1.9;font-size:.86rem;margin-bottom:.6rem">大权能＝改写世界之法的力（造界／创生·消灭／时空间），与权能不是一个层级。来源：神代本体可行使；分灵／凭依／从者形态不可。名称、效果、补充随便写，形式参照宝具。</div><div id="greatAuthList"></div><button type="button" id="addGreatAuth" style="margin-top:.6rem;padding:.35rem .9rem;border:1px solid rgba(43,85,96,.5);background:transparent;color:#2b5560;cursor:pointer">＋ 添加大权能</button><div style="margin-top:.5rem;color:var(--text-secondary);font-size:.8rem;line-height:1.7">建议：名称写「概念」（土／夜／镜／名／潮），效果写「能改写什么」，补充写「代价」与来源。AI 会按概念升华成奇迹，不会按数值放大。</div></div><script>(function(){var list=document.getElementById('greatAuthList');var card=document.getElementById('greatAuthCard');if(!list||!card)return;function row(){var d=document.createElement('div');d.style.marginTop='.5rem';d.innerHTML='<label class="a3-f">名称<input class="ga-name" placeholder="例：国土创造"></label><label class="a3-f">效果<input class="ga-effect" placeholder="一句话说明它能做什么"></label><label class="a3-f a3-f-wide">补充说明<textarea class="ga-note" rows="2" placeholder="来源、限制、代价等"></textarea></label>';list.appendChild(d);}window.__GREAT_AUTH__=function(){var out=[];var rows=list.children;for(var i=0;i<rows.length;i++){var n=(rows[i].querySelector('.ga-name').value||'').trim();if(!n)continue;var e=(rows[i].querySelector('.ga-effect').value||'').trim();var t=(rows[i].querySelector('.ga-note').value||'').trim();out.push('- 名称：'+n+(e?'｜效果：'+e:'')+(t?'｜补充：'+t:''));}return out.length?['大权能（自定义）：'].concat(out):[];};var btn=document.getElementById('addGreatAuth');if(btn)btn.addEventListener('click',function(ev){ev.preventDefault();card.style.display='block';row();});})();</script>
+      <div class="a3-pools" id="a3-pools" hidden=""></div><div class="card" id="greatAuthCard" style="display:none"><h3 class="card-title">大权能（自定义 · 选填）</h3><div style="color:var(--text-secondary);line-height:1.9;font-size:.86rem;margin-bottom:.6rem">大权能＝改写世界之法的力（造界／创生·消灭／时空间），与权能不是一个层级。主神·大神每篇章 1 项，正神每两篇章 1 项，仅限本体及有真体后盾的机神终端，其余仅登记。名称、效果、补充随便写，形式参照宝具。</div><div id="greatAuthList"></div><button type="button" id="addGreatAuth" style="margin-top:.6rem;padding:.35rem .9rem;border:1px solid rgba(43,85,96,.5);background:transparent;color:#2b5560;cursor:pointer">＋ 添加大权能</button><div style="margin-top:.5rem;color:var(--text-secondary);font-size:.8rem;line-height:1.7">建议：名称写「概念」（土／夜／镜／名／潮），效果写「能改写什么」，补充写「代价」与来源。AI 会按概念升华成奇迹，不会按数值放大。</div></div><script>(function(){var list=document.getElementById('greatAuthList');var card=document.getElementById('greatAuthCard');if(!list||!card)return;function row(){var d=document.createElement('div');d.style.marginTop='.5rem';d.innerHTML='<label class="a3-f">名称<input class="ga-name" placeholder="例：国土创造"></label><label class="a3-f">效果<input class="ga-effect" placeholder="一句话说明它能做什么"></label><label class="a3-f a3-f-wide">补充说明<textarea class="ga-note" rows="2" placeholder="来源、限制、代价等"></textarea></label>';list.appendChild(d);}window.__GREAT_AUTH__=function(){var out=[];var rows=list.children;for(var i=0;i<rows.length;i++){var n=(rows[i].querySelector('.ga-name').value||'').trim();if(!n)continue;var e=(rows[i].querySelector('.ga-effect').value||'').trim();var t=(rows[i].querySelector('.ga-note').value||'').trim();out.push('- 名称：'+n+(e?'｜效果：'+e:'')+(t?'｜补充：'+t:''));}return out.length?['大权能（自定义）：'].concat(out):[];};var btn=document.getElementById('addGreatAuth');if(btn)btn.addEventListener('click',function(ev){ev.preventDefault();card.style.display='block';row();});})();</script>
       <div class="a3-talent-tip">
         天赋抽取的四步结果会自动写进档案 ·
         <a href="#roll" id="a3-to-talent">去抽天赋</a>
@@ -2736,7 +2736,7 @@ var RANKS = {
 };
 var FAIRY_LINEAGE = ['亚铃的子孙','亚铃（原生 · 大父 / 大母级）','返亚铃（子孙返祖而具亚铃灵基）','乐园妖精（星之种 · 会成长）','非不列颠外来妖精'];
 var FAIRY_STATE = ['在世','妖精亡主（失去光辉而堕落）','摩耳斯化（妖精的末路）'];
-var DEITY_RANK = ['主神 · 最高神','创世神 · 地母神','大神','下级神 · 小神','自然灵 · 零落神灵'];
+var DEITY_RANK = ['主神 · 大神','正神','下级神 · 小神','自然灵 · 零落神灵'];
 var DEITY_FORM = ['神代本体（完全权能）','人形终端·拟体（机神，降1档）','分灵（降2档）','现代拟似从者/凭依（降3档）','神灵从者（权能受限，降3档）','残留神骸/神体碎片（不可行使）'];
 var POOL_ITEMS = {"authority_nature": ["雷霆", "天空", "风暴", "海洋", "地震", "火山", "太阳", "月", "星辰", "光明", "黑暗", "夜", "昼", "火", "水", "土", "风", "大地", "森林", "山岳", "河流", "湖泊", "洋流", "泉水", "雾", "干旱", "春", "夏", "秋", "冬", "金星", "丰收", "农业", "狩猎", "死亡", "瘟疫", "疾病", "治愈", "灵魂", "轮回", "转生", "时间", "空间", "黄泉", "冥界", "天堂", "地狱", "炼狱", "虚空", "深渊"], "authority_human": ["战争", "智慧", "爱", "美", "王权", "秩序", "混沌", "正义", "律法", "审判", "命运", "预言", "梦", "睡眠", "疯狂", "恐惧", "欲望", "欢愉", "音乐", "诗歌", "戏剧", "工艺", "商业", "旅行", "道路", "边界", "契约", "誓约", "婚姻", "生育", "家宅", "医术", "竞技", "记忆", "遗忘", "酒", "神谕", "祭祀", "航海", "牧羊", "献祭", "卢恩", "财富", "幸运", "业"], "concept": ["概念池", "战争", "爱", "美", "死亡", "命运", "智慧", "狩猎", "丰收", "王权", "复仇", "正义", "审判", "秩序", "混沌", "梦", "睡眠", "恐惧", "希望", "绝望", "欲望", "欢愉", "痛苦", "牺牲", "誓约", "契约", "罪", "救赎", "灵魂", "轮回", "记忆", "遗忘", "时间", "空间", "创造", "毁灭", "生命", "真理", "虚数", "根源", "界限", "起源", "终末", "光", "暗", "夜", "昼", "因果", "和平", "律法", "业", "虚空", "深渊", "疯狂", "丰穰", "王座", "加冕", "神谕", "祭祀", "献祭", "血液", "铁", "金", "银", "宝石", "锻造", "城邦", "社稷", "语言", "文字", "知识", "诗歌", "戏剧", "舞蹈", "音乐", "艺术", "医疗", "瘟疫", "转生", "黄泉", "天堂", "地狱", "炼狱", "末日", "星", "海", "大地"], "phenomena": ["丰收", "台风", "地震", "地鸣", "季风", "寒潮", "山火", "干旱", "日晕", "日食", "星辰错位", "暴雪", "月相异变", "月食", "极光", "极夜", "极昼", "枯萎", "梅雨", "死者骚动", "沙尘暴", "河水改道", "洪水", "流星雨", "浓雾", "海啸", "海市", "涌泉", "潮汐", "火山", "热浪", "献祭之印", "瘟疫", "瘟疫退散", "落雷", "虹", "蝗灾", "镜面之雾", "陨石", "雷暴", "霜冻", "风止", "黄泉之门", "龙卷"]};
 var PHEN2AUTH = {"雷暴": "雷霆", "落雷": "雷霆", "台风": "风暴", "龙卷": "风暴", "沙尘暴": "风", "季风": "风", "风止": "风", "地震": "大地", "地鸣": "大地", "海啸": "海洋", "潮汐": "海洋", "洪水": "水", "涌泉": "水", "河水改道": "水", "干旱": "干旱", "火山": "火", "山火": "火", "日食": "太阳", "日晕": "太阳", "极昼": "太阳", "月食": "月", "月相异变": "月", "极光": "光明", "虹": "光明", "海市": "光明", "流星雨": "星辰", "陨石": "星辰", "星辰错位": "星辰", "浓雾": "雾", "蝗灾": "丰收", "丰收": "丰收", "枯萎": "丰收", "瘟疫": "瘟疫", "瘟疫退散": "治愈", "死者骚动": "冥界", "黄泉之门": "冥界", "极夜": "夜", "镜面之雾": "夜", "献祭之印": "献祭", "霜冻": "冬", "暴雪": "冬", "寒潮": "冬", "梅雨": "夏", "热浪": "夏"};
@@ -2767,7 +2767,8 @@ var out = [
 {label:'外貌', id:'a3-look', ph:'一眼能认出来的特征'}
 ];
 if(t === '神明'){
-out.push({label:'神灵灵格', id:'a3-rank', type:'select', options:DEITY_RANK});
+out.push({label:'神格位阶', id:'a3-rank', type:'select', options:DEITY_RANK});
+out.push({label:'神系身份 / 特殊性质（选填）', id:'a3-divine-title', ph:'神王 / 创世神 / 地母神 / 原初神…'});
 out.push({label:'现界形态', id:'a3-manifestation', type:'select', options:DEITY_FORM});
 out.push({label:'神系 / 地域', id:'a3-pantheon', ph:'美索不达米亚 / 希腊 / 北欧 / 不列颠…'});
 if(sub === '机神') out.push({label:'真体特性 / 功能', id:'a3-truebody', type:'textarea', ph:'机神真体的机能、可切换的形态与代价'});
@@ -2881,7 +2882,7 @@ renderPools(curType, curSub);
 });
 var LABELS = {
 'a3-name':'姓名 / 神名','a3-gender':'性别','a3-era':'时代 / 地域','a3-look':'外貌',
-'a3-rank':'神灵灵格','a3-manifestation':'现界形态','a3-pantheon':'神系 / 地域','a3-mana':'真以太适应','a3-truebody':'真体特性 / 功能',
+'a3-rank':'神格位阶','a3-divine-title':'神系身份 / 特殊性质','a3-manifestation':'现界形态','a3-pantheon':'神系 / 地域','a3-mana':'真以太适应','a3-truebody':'真体特性 / 功能',
 'a3-race-rank':'格位','a3-purpose':'目的','a3-ability':'种族能力','a3-special':'权能 / 特殊能力总述',
 'a3-lineage':'出身','a3-clan':'所属氏族','a3-state':'现状',
 'a3-principle':'原理血戒 / 固有结界','a3-weak':'弱点',
@@ -5113,7 +5114,7 @@ html.touch-editing body{padding-bottom:var(--keyboard-inset)!important}
 })();</script>
 <link rel="stylesheet" href="creator-dossier.css">
 <script src="creator-dossier.js" defer></script>
-<script src="creator-hidden.js" defer></script>
+<script src="creator-hidden.js?v=deity4-1217" defer></script>
 </body></html>
 
 
