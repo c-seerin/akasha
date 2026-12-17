@@ -268,7 +268,7 @@
 
   const DEITY_RANKS = [
     { short: '主神 · 大神', full: '主神 · 大神', quota: '每篇章 1 项', note: '神系核心或独立的高位神祇，可有跨地域的祭祀中心。神王等职位另填。大权能每篇章 1 项，受现界形态限制。' },
-    { short: '正神', full: '正神', quota: '每两篇章 1 项', note: '神格完整，独立司掌一方领域，有稳定的区域或行业信仰。此位阶与善恶、阵营及信仰正统性无关。大权能每两篇章 1 项，受现界形态限制。' },
+    { short: '正神', full: '正神', note: '神格完整，独立司掌一方领域，有稳定的区域或行业信仰。此位阶与善恶、阵营及信仰正统性无关。没有常规大权能额度。可逐项登记特例，仅在指定的特殊条件成立且载体允许时行使。' },
     { short: '下级神 · 小神', full: '下级神 · 小神', note: '守护一方水土、聚落或特定行当，执掌有限领域。大权能只作登记。' },
     { short: '自然灵 · 零落神灵', full: '自然灵 · 零落神灵', note: '神格尚未完备的自然灵，或信仰衰退的零落神灵，可有地方或秘传祭祀。大权能只作登记。' }
   ];
@@ -340,6 +340,12 @@
   function greatAuthorityNote() {
     const { deityRank, deityForm } = dv.fields;
     const quota = dv.fields.legacyGreatQuota ? '旧档每两篇章 1 项' : DEITY_RANKS.find(x => x.full === deityRank)?.quota;
+    if (deityRank === '正神') {
+      const rule = '无常规额度，仅限已登记且特殊条件已满足的项目';
+      if (deityForm.startsWith('0档')) return rule;
+      if (deityForm.startsWith('-1档') && dv.sub === '机神') return rule + '，另需真体后盾';
+      return '正神无常规额度，此载体不可行使';
+    }
     if (!quota) return '仅登记，此神格不可行使';
     if (deityForm.startsWith('0档')) return '本体' + quota;
     if (deityForm.startsWith('-1档') && dv.sub === '机神') return '机神终端需真体后盾，' + quota;
@@ -876,7 +882,8 @@
     if (validGA.length) {
       L.push('大权能（自定义）：', `行使限制：${greatAuthorityNote()}`);
       validGA.forEach(g => {
-        L.push(`- 名称：${g.name.trim()}${g.effect.trim() ? '｜效果：' + g.effect.trim() : ''}${g.note.trim() ? '｜补充：' + g.note.trim() : ''}`);
+        const condition = f.deityRank === '正神' ? '｜特殊触发条件：' + (g.trigger?.trim() || '未指定，仅登记不可发动') : '';
+        L.push(`- 名称：${g.name.trim()}${condition}${g.effect.trim() ? '｜效果：' + g.effect.trim() : ''}${g.note.trim() ? '｜补充：' + g.note.trim() : ''}`);
       });
     }
     if (f.notes) L.push(`补充说明：${f.notes}`);
@@ -1449,6 +1456,7 @@
         <div class="cd-field-grid">
           <div class="cd-field"><label class="cd-field-label">概念名称</label><input data-ga-idx="${idx}" data-ga-k="name" value="${escAttr(ga.name)}" placeholder="如：国土创造 / 冥界开辟"></div>
           <div class="cd-field"><label class="cd-field-label">事象改写效果</label><input data-ga-idx="${idx}" data-ga-k="effect" value="${escAttr(ga.effect)}" placeholder="创生、消灭或改写何种世界规则"></div>
+          ${f.deityRank === '正神' ? `<div class="cd-field span-full"><label class="cd-field-label" for="av-trigger-${idx}">特殊触发条件</label><input id="av-trigger-${idx}" data-ga-idx="${idx}" data-ga-k="trigger" value="${escAttr(ga.trigger || '')}" placeholder="例如：仅当守护的城邦濒临覆灭，且全城共同祈愿"><div class="av-spec-note">本项没有常规额度。留空只作登记，触发条件、载体与代价分别核验。</div></div>` : ''}
           <div class="cd-field span-full"><label class="cd-field-label">行使条件与代价</label><input data-ga-idx="${idx}" data-ga-k="note" value="${escAttr(ga.note)}" placeholder="灵基负荷、真以太消耗或神域限制"></div>
         </div>
       </div>
@@ -1577,7 +1585,7 @@
     });
 
     extraBody.querySelector('[data-add-ga]')?.addEventListener('click', () => {
-      dv.greatAuths.push({ name: '', effect: '', note: '' });
+      dv.greatAuths.push({ name: '', effect: '', trigger: '', note: '' });
       renderDivineDynamic();
     });
     extraBody.querySelector('[data-toggle-arch]')?.addEventListener('click', () => {
