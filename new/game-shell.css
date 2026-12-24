@@ -334,7 +334,7 @@ body #app-shell #formation .formation-label{
  text-shadow:0 .12cqw .08cqw #fff8, .04cqw .06cqw .06cqw #37352955!important;
 }
 /* Subsetted static WOFF2 weight for 800 registration titles. */
-@font-face{font-family:'Akasha Registration Serif VF';src:url('fonts/noto-sc-800.woff2') format('woff2');font-weight:700 900;font-style:normal;font-display:swap;}
+@font-face{font-family:'Akasha Registration Serif VF';src:url('fonts/noto-sc-600.woff2') format('woff2');font-weight:700 900;font-style:normal;font-display:swap;}
 body #app-shell #formation .formation-label{font-family:'Akasha Registration Serif VF',serif!important;font-weight:800!important;font-variation-settings:'wght' 800;font-synthesis:none;font-size:5.65cqw!important;letter-spacing:.025em!important;-webkit-text-stroke:0!important;color:#555247!important;text-shadow:0 .10cqw .05cqw #fff9,.04cqw .05cqw .05cqw #37352940!important;}
 /* Align Chinese labels with the native English strip's text center (~267/444). */
 body #app-shell #formation .formation-label{left:35.135135%!important;width:50%!important;}
