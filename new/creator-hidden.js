@@ -963,10 +963,14 @@
               <input data-dv-static="era" placeholder="角色所属出身地域与时代，如：神代苏美尔 / 妖精历不列颠 / 千年城">
             </div>
             <div class="cd-field">
+              <label class="cd-field-label">开局位置（选填）</label>
+              <input type="text" data-dv-loc placeholder="开局物理所在地，留空抽种子自选；如：乌鲁克南门 / 爱琴海港 / 冬木新都">
+            </div>
+            <div class="cd-field">
               <label class="cd-field-label">外貌特征</label>
               <input data-dv-static="look" placeholder="现界时的容貌、瞳色或装束特征">
             </div>
-            <div class="cd-field span-2-md">
+            <div class="cd-field">
               <label class="cd-field-label">性格与行动原理</label>
               <input data-dv-static="persona" placeholder="言行举止、善恶尺度或无法妥协的原则">
             </div>
@@ -1023,11 +1027,6 @@
             <button type="button" class="cd-link-pill" data-dv-go-talent style="cursor:pointer;background:rgba(255,255,255,0.68);border-color:rgba(136,162,196,0.42);color:var(--av-ink)!important;">
               <span>四步天赋抽卡：</span><strong data-dv-talent style="color:var(--av-a1);">未抽卡</strong>
             </button>
-          </div>
-
-          <div class="cd-field" style="margin-bottom:14px;">
-            <label class="cd-field-label">开局位置（选填 · 角色开局物理所在地）</label>
-            <input type="text" data-dv-loc placeholder="可留空，如：乌鲁克南门 / 爱琴海港 / 冬木新都；留空则开局抽种子自选">
           </div>
 
           <div class="av-epilogue-scroll" style="margin-bottom:14px;">
