@@ -266,8 +266,7 @@
   ];
 
   const state = {
-    openingMode: 'direct',
-    genesisHint: '',
+    startLocation: '',
     forcedSource: 'auto'
   };
 
@@ -351,15 +350,9 @@
     };
   }
 
-  function getOpeningGenesisBlock() {
-    if (state.openingMode !== 'genesis') return [];
-    const extra = state.genesisHint.trim();
-    if (!extra) return [];
-    return [
-      '',
-      '【开局倾向】',
-      `方向：${extra}`
-    ];
+  function getStartLocationLine() {
+    const loc = state.startLocation.trim();
+    return loc ? `开局位置：${loc}` : '';
   }
 
   /* ------------------------------------------------------------------
@@ -411,6 +404,7 @@
       '',
       '【时间登录点】',
       world.full,
+      ...(getStartLocationLine() ? [getStartLocationLine()] : []),
       '',
       '【人物设定】',
       `样貌：${look}`,
@@ -441,7 +435,6 @@
       L.push('', '【天赋】', talents.text);
     }
 
-    L.push(...getOpeningGenesisBlock());
     const full = window.akashaRegistration ? window.akashaRegistration(L.join('\n')) : L.join('\n');
     const out = document.getElementById('servant-profile-merge');
     if (out) out.textContent = full;
@@ -482,6 +475,7 @@
       '',
       '【世界登录点】',
       world.full,
+      ...(getStartLocationLine() ? [getStartLocationLine()] : []),
       '',
       '【人物设定】',
       `外貌：${look}`,
@@ -502,7 +496,6 @@
     }
     if (notes) L.push('', '【补充说明】', notes);
 
-    L.push(...getOpeningGenesisBlock());
     const full = window.akashaRegistration ? window.akashaRegistration(L.join('\n')) : L.join('\n');
     const out = document.getElementById('profile-merge');
     if (out) out.textContent = full;
@@ -531,11 +524,11 @@
 
     if (g && g !== '依原设') L.push(`性别：${g}`);
     if (worldFinal) L.push(`世界线：${worldFinal}`);
+    if (getStartLocationLine()) L.push(getStartLocationLine());
     if (x) L.push(`备注：${x}`);
 
     const talents = getTalentRollSummary();
     if (talents.count > 0) L.push('', '【天赋】', talents.text);
-    L.push(...getOpeningGenesisBlock());
 
     const full = window.akashaRegistration ? window.akashaRegistration(L.join('\n')) : L.join('\n');
     const out = document.getElementById('origin-merge');
@@ -619,19 +612,9 @@
             <span>天赋：</span><strong data-cd-talent-pill>未抽卡</strong>
           </a>
         </div>
-        <div class="cd-opening-grid" role="radiogroup" aria-label="开局方式">
-          <button type="button" class="cd-opening-card is-on" data-opening-mode="direct">
-            <strong>序章自选开局</strong>
-            <span>第1轮写简短序章并给出五条推荐开局，时机 / 起点 / 身份 / 路线皆可自由定。</span>
-          </button>
-          <button type="button" class="cd-opening-card" data-opening-mode="genesis">
-            <strong>指定开局方向</strong>
-            <span>提前写明想进场的时机、起点或立场，第1轮按你的方向切入。</span>
-          </button>
-        </div>
-        <div class="cd-field" data-genesis-hint-wrap hidden style="margin-bottom:14px;">
-          <label class="cd-field-label">补充方向</label>
-          <input type="text" data-genesis-hint-input placeholder="如：战前两周从伦敦出发，或中途加入冬木新都、以自由魔术师身份切入">
+        <div class="cd-field" style="margin-bottom:14px;">
+          <label class="cd-field-label">开局位置（选填 · 角色开局物理所在地）</label>
+          <input type="text" data-start-location-input placeholder="可留空，如：冬木新都 / 伦敦时钟塔 / 柳洞寺；留空则开局抽种子自选">
         </div>
         <div class="cd-contract-box">
           <pre class="cd-contract-pre" data-live-contract></pre>
@@ -644,17 +627,9 @@
       </div>
     `;
 
-    folio.querySelectorAll('[data-opening-mode]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        state.openingMode = btn.dataset.openingMode;
-        window.__lastFilledSection = sectionId;
-        refreshAllStudios();
-      });
-    });
-
-    const hintInp = folio.querySelector('[data-genesis-hint-input]');
-    hintInp.addEventListener('input', () => {
-      state.genesisHint = hintInp.value;
+    const locInp = folio.querySelector('[data-start-location-input]');
+    locInp.addEventListener('input', () => {
+      state.startLocation = locInp.value;
       window.__lastFilledSection = sectionId;
       refreshAllStudios();
     });
@@ -1523,17 +1498,10 @@
           <button type="button" class="cd-chip" data-src-pick="profile">魔术师</button>
           <button type="button" class="cd-chip" data-src-pick="origin-login">原角色</button>
         </div>
-        <div class="cd-source-pills">
-          <button type="button" class="cd-chip is-on" data-archive-opening="direct">序章自选开局</button>
-          <button type="button" class="cd-chip" data-archive-opening="genesis">指定开局方向</button>
-        </div>
       `;
       pvItem.insertBefore(bar, mergeEl);
       bar.querySelectorAll('[data-src-pick]').forEach(btn => {
         btn.addEventListener('click', () => { state.forcedSource = btn.dataset.srcPick; refreshAllStudios(); });
-      });
-      bar.querySelectorAll('[data-archive-opening]').forEach(btn => {
-        btn.addEventListener('click', () => { state.openingMode = btn.dataset.archiveOpening; refreshAllStudios(); });
       });
     }
 
@@ -1578,12 +1546,8 @@
 
     $$('[data-cd-world-pill]').forEach(el => { el.textContent = world.short; });
     $$('[data-cd-talent-pill]').forEach(el => { el.textContent = talents.pillText; });
-    $$('[data-opening-mode]').forEach(btn => btn.classList.toggle('is-on', btn.dataset.openingMode === state.openingMode));
-    $$('[data-archive-opening]').forEach(btn => btn.classList.toggle('is-on', btn.dataset.archiveOpening === state.openingMode));
-    $$('[data-genesis-hint-wrap]').forEach(w => {
-      w.hidden = state.openingMode !== 'genesis';
-      const inp = w.querySelector('input');
-      if (inp && inp.value !== state.genesisHint) inp.value = state.genesisHint;
+    $$('[data-start-location-input]').forEach(inp => {
+      if (inp.value !== state.startLocation) inp.value = state.startLocation;
     });
     $$('[data-src-pick]').forEach(btn => btn.classList.toggle('is-on', btn.dataset.srcPick === state.forcedSource));
 

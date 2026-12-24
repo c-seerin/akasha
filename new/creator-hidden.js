@@ -713,8 +713,7 @@
     greatAuths: [],
     attendantRoles: {},
     showArchivedBox: false,
-    openingMode: 'direct',
-    genesisHint: ''
+    startLocation: ''
   };
 
   function canPickCard(poolKey, name) {
@@ -806,15 +805,16 @@
     ];
     const w = getWorldSummary();
     if (w && w !== '未选择') L.push(`世界线：${w}`);
+    if (dv.startLocation.trim()) L.push(`开局位置：${dv.startLocation.trim()}`);
 
     if (f.name) L.push(`姓名 / 神名：${f.name}`);
     if (f.gender) L.push(`性别：${f.gender}`);
-    if (f.era) L.push(`时代 / 地域：${f.era}`);
+    if (f.era) L.push(`所属地域 / 时代：${f.era}`);
     if (f.look) L.push(`外貌：${f.look}`);
     if (f.persona) L.push(`性格：${f.persona}`);
 
     if (dv.type === '神明') {
-      if (f.pantheon) L.push(`神系 / 地域：${f.pantheon}`);
+      if (f.pantheon) L.push(`所属神系：${f.pantheon}`);
       if (f.deityRank) L.push(`神格位阶：${f.deityRank}`);
       if (f.divineTitle?.trim()) L.push(`神系身份 / 特殊性质：${f.divineTitle.trim()}`);
       if (f.legacyGreatQuota) L.push('旧档大神额度：每两篇章 1 项，已用状态沿用');
@@ -904,11 +904,6 @@
       if (tal.custom) L.push(`- 【自定义】${tal.custom}`);
     }
 
-    if (dv.openingMode === 'genesis') {
-      L.push('', '【开局倾向】');
-      if (dv.genesisHint.trim()) L.push(`方向：${dv.genesisHint.trim()}`);
-    }
-
     const full = window.akashaRegistration ? window.akashaRegistration(L.join('\n')) : L.join('\n');
     const oldPick = document.getElementById('a3-pick');
     if (oldPick) oldPick.textContent = full;
@@ -964,8 +959,8 @@
               </div>
             </div>
             <div class="cd-field">
-              <label class="cd-field-label">时代与地域</label>
-              <input data-dv-static="era" placeholder="如：神代乌鲁克 / 妖精历不列颠 / 千年城">
+              <label class="cd-field-label">所属地域 / 时代</label>
+              <input data-dv-static="era" placeholder="角色所属出身地域与时代，如：神代苏美尔 / 妖精历不列颠 / 千年城">
             </div>
             <div class="cd-field">
               <label class="cd-field-label">外貌特征</label>
@@ -1030,18 +1025,9 @@
             </button>
           </div>
 
-          <div class="cd-opening-grid">
-            <button type="button" class="cd-opening-card is-on" data-dv-open="direct">
-              <strong>序章自选开局</strong><span>第1轮写简短序章并给出五条推荐开局，时机 / 起点 / 身份 / 路线皆可自由定。</span>
-            </button>
-            <button type="button" class="cd-opening-card" data-dv-open="genesis">
-              <strong>指定开局方向</strong><span>提前写明想进场的时机、起点或立场，第1轮按你的方向切入。</span>
-            </button>
-          </div>
-
-          <div class="cd-field" data-dv-hint-wrap hidden style="margin-bottom:14px;">
-            <label class="cd-field-label">序幕切入方向</label>
-            <input type="text" data-dv-hint placeholder="可留空，如：从地表神秘衰退前夜或阿瓦隆苏醒写起">
+          <div class="cd-field" style="margin-bottom:14px;">
+            <label class="cd-field-label">开局位置（选填 · 角色开局物理所在地）</label>
+            <input type="text" data-dv-loc placeholder="可留空，如：乌鲁克南门 / 爱琴海港 / 冬木新都；留空则开局抽种子自选">
           </div>
 
           <div class="av-epilogue-scroll" style="margin-bottom:14px;">
@@ -1083,14 +1069,8 @@
       closeAct3();
       location.hash = '#roll';
     });
-    shell.querySelectorAll('[data-dv-open]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        dv.openingMode = btn.dataset.dvOpen;
-        syncDivineLive();
-      });
-    });
-    shell.querySelector('[data-dv-hint]').addEventListener('input', e => {
-      dv.genesisHint = e.target.value;
+    shell.querySelector('[data-dv-loc]').addEventListener('input', e => {
+      dv.startLocation = e.target.value;
       syncDivineLive();
     });
     const copyBtn = shell.querySelector('[data-dv-copy]');
@@ -1614,9 +1594,8 @@
     if (!shell) return;
     shell.querySelector('[data-dv-world]').textContent = getWorldSummary();
     shell.querySelector('[data-dv-talent]').textContent = getTalentSummary().pill;
-    shell.querySelectorAll('[data-dv-open]').forEach(b => b.classList.toggle('is-on', b.dataset.dvOpen === dv.openingMode));
-    const hw = shell.querySelector('[data-dv-hint-wrap]');
-    if (hw) hw.hidden = dv.openingMode !== 'genesis';
+    const locInp = shell.querySelector('[data-dv-loc]');
+    if (locInp && locInp.value !== dv.startLocation) locInp.value = dv.startLocation;
     shell.querySelector('[data-dv-pre]').textContent = buildDivineRecordText();
   }
 
@@ -1648,12 +1627,12 @@
       nps: [{ name: '', rank: 'A+', type: '对军宝具', desc: '' }],
       notes: ''
     },
-    openingMode: 'direct',
-    genesisHint: ''
+    startLocation: ''
   };
 
   function buildLostbeltRecordText() {
     const L = ['【异闻带登录】'];
+    if (lb.startLocation.trim()) L.push(`开局位置：${lb.startLocation.trim()}`);
     if (lb.mode === 'crypter') {
       const c = lb.crypter;
       L.push('类型：隐匿者');
@@ -1710,11 +1689,6 @@
         if (x.summary) L.push('  ' + x.summary);
       });
       if (tal.custom) L.push(`- 【自定义】${tal.custom}`);
-    }
-
-    if (lb.openingMode === 'genesis') {
-      L.push('', '【开局倾向】');
-      if (lb.genesisHint.trim()) L.push(`方向：${lb.genesisHint.trim()}`);
     }
 
     const full = window.akashaRegistration ? window.akashaRegistration(L.join('\n')) : L.join('\n');
@@ -1774,17 +1748,9 @@
       <div class="cd-folio">
         <div class="cd-folio-head"><h4 class="cd-folio-title">登记预览</h4></div>
         <div class="cd-folio-body">
-          <div class="cd-opening-grid">
-            <button type="button" class="cd-opening-card is-on" data-lb-open="direct">
-              <strong>序章自选开局</strong><span>第1轮写简短序章并给出五条推荐开局，时机 / 起点 / 身份 / 路线皆可自由定。</span>
-            </button>
-            <button type="button" class="cd-opening-card" data-lb-open="genesis">
-              <strong>指定开局方向</strong><span>提前写明想进场的时机、起点或立场，第1轮按你的方向切入。</span>
-            </button>
-          </div>
-          <div class="cd-field" data-lb-hint-wrap hidden style="margin-bottom:14px;">
-            <label class="cd-field-label">补充方向</label>
-            <input type="text" data-lb-hint placeholder="可留空，如：从边境观测到潜航艇反应写起">
+          <div class="cd-field" style="margin-bottom:14px;">
+            <label class="cd-field-label">开局位置（选填 · 角色开局物理所在地）</label>
+            <input type="text" data-lb-loc placeholder="可留空，如：王城外围 / 边境聚落 / 冻土哨所；留空则开局抽种子自选">
           </div>
           <div class="cd-lb-preview-box">
             <pre class="cd-contract-pre" data-lb-pre></pre>
@@ -1807,14 +1773,8 @@
         renderLostbeltDynamic();
       });
     });
-    shell.querySelectorAll('[data-lb-open]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        lb.openingMode = btn.dataset.lbOpen;
-        syncLostbeltLive();
-      });
-    });
-    shell.querySelector('[data-lb-hint]').addEventListener('input', e => {
-      lb.genesisHint = e.target.value;
+    shell.querySelector('[data-lb-loc]').addEventListener('input', e => {
+      lb.startLocation = e.target.value;
       syncLostbeltLive();
     });
     const copyBtn = shell.querySelector('[data-lb-copy]');
@@ -2124,9 +2084,8 @@
     const shell = document.querySelector('#lb-gate .cd-hidden-single');
     if (!shell) return;
     shell.querySelector('[data-lb-badge]').textContent = `${lb.world.place || '未知坐标'} · 深度 ${lb.world.depth || 'A'}`;
-    shell.querySelectorAll('[data-lb-open]').forEach(b => b.classList.toggle('is-on', b.dataset.lbOpen === lb.openingMode));
-    const hw = shell.querySelector('[data-lb-hint-wrap]');
-    if (hw) hw.hidden = lb.openingMode !== 'genesis';
+    const lbLocInp = shell.querySelector('[data-lb-loc]');
+    if (lbLocInp && lbLocInp.value !== lb.startLocation) lbLocInp.value = lb.startLocation;
     shell.querySelector('[data-lb-pre]').textContent = buildLostbeltRecordText();
   }
 
