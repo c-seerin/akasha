@@ -1941,13 +1941,12 @@
               <div class="cd-field span-full">
                 <label class="cd-field-label">属性</label>
                 <div class="cd-align-wrap">
-                  <div class="cd-align-matrix">
+                  <div class="cd-align-matrix" role="radiogroup" aria-label="属性">
                     ${['秩序','中立','混沌'].flatMap(l => ['善','中庸','恶'].map(g => {
                       const v = `${l}·${g}`;
                       return `<button type="button" class="cd-align-cell${b.align === v ? ' is-on' : ''}" data-set-b="align" data-v="${v}">${v}</button>`;
                     })).join('')}
                   </div>
-                  <input data-lb-b="align" value="${escAttr(b.align)}" placeholder="点选左侧或手填">
                 </div>
               </div>
               <div class="cd-field"><label class="cd-field-label">样貌</label><input data-lb-b="look" value="${escAttr(b.look)}" placeholder="服饰与兵装特征"></div>

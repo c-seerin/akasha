@@ -806,8 +806,11 @@
       <div class="cd-folio-body">
         <div class="cd-class-grid" role="radiogroup" aria-label="职阶"></div>
         <div class="cd-field-grid">
-          <div class="cd-field span-full" data-slot="s-name">
+          <div class="cd-field" data-slot="s-name">
             <label class="cd-field-label" for="s-name">真名</label>
+          </div>
+          <div class="cd-field" data-slot="s-hw">
+            <label class="cd-field-label" for="s-height-weight">身高 / 体重</label>
           </div>
           <div class="cd-field" data-slot="s-master">
             <label class="cd-field-label" for="s-master">御主</label>
@@ -817,14 +820,10 @@
             <label class="cd-field-label" for="s-gender">性别</label>
             <div class="cd-micro-chips" data-chips-for="s-gender"></div>
           </div>
-          <div class="cd-field" data-slot="s-hw">
-            <label class="cd-field-label" for="s-height-weight">身高 / 体重</label>
-          </div>
           <div class="cd-field span-full">
-            <label class="cd-field-label" for="s-alignment">属性</label>
+            <label class="cd-field-label">属性</label>
             <div class="cd-align-wrap">
-              <div class="cd-align-matrix" data-align-matrix></div>
-              <div data-slot="s-align"></div>
+              <div class="cd-align-matrix" data-align-matrix role="radiogroup" aria-label="属性"></div>
             </div>
           </div>
         </div>
@@ -851,7 +850,8 @@
     f1.querySelector('[data-slot="s-master"]').insertBefore(sMaster, f1.querySelector('[data-chips-for="s-master"]'));
     f1.querySelector('[data-slot="s-gender"]').insertBefore(sGender, f1.querySelector('[data-chips-for="s-gender"]'));
     f1.querySelector('[data-slot="s-hw"]').appendChild(sHW);
-    f1.querySelector('[data-slot="s-align"]').appendChild(sAlign);
+    sAlign.classList.add('cd-native-hidden');
+    f1.appendChild(sAlign);
 
     ['待定', '迦勒底御主', '远坂凛', '卫宫士郎', '无主现界'].forEach(txt => {
       const chip = document.createElement('button');

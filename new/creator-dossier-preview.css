@@ -668,11 +668,11 @@ body[data-screen="preview-all"] #app-shell {
   padding: 18px 20px 20px;
 }
 
-/* 7. 12-Class Official FGO Gold Diamond Medallion Grid */
+/* 7. 13-Class Official FGO Gold Diamond Medallion Grid (7 Regular + 6 Extra) */
 .cd-class-grid {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 8px;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 7px;
   margin-bottom: 18px;
 }
 
@@ -831,40 +831,46 @@ body[data-screen="preview-all"] #app-shell {
   color: #3b2704 !important;
 }
 
-/* 9. 3x3 Alignment Compass (FGO Status Tag Style) */
+/* 9. 3x3 Alignment Compass (FGO Status Tag Style · Full-Width Balanced Matrix) */
 .cd-align-wrap {
-  display: grid;
-  grid-template-columns: 236px minmax(0, 1fr);
-  gap: 14px;
-  align-items: center;
+  display: block;
   margin-top: 4px;
 }
 
 .cd-align-matrix {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 5px;
-  padding: 6px;
-  border-radius: 5px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+  padding: 8px;
+  border-radius: 6px;
   background: #dce8f4;
   border: 1px solid #9ab4cc;
 }
 
 .cd-align-cell {
-  padding: 6px 4px;
-  border-radius: 4px;
+  padding: 9px 6px;
+  border-radius: 5px;
   border: 1px solid #a8bfd4;
   background: linear-gradient(180deg, #ffffff, #edf3f9);
   color: var(--fgo-navy-ink) !important;
-  font-size: 11.5px;
+  font-size: 12.5px;
   font-weight: 700;
+  letter-spacing: 0.04em;
   text-align: center;
   cursor: pointer;
+  transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+}
+
+.cd-align-cell:hover {
+  border-color: #6c96c4;
+  background: linear-gradient(180deg, #ffffff, #e2eefb);
+  transform: translateY(-1px);
 }
 
 .cd-align-cell.is-on {
   background: linear-gradient(180deg, #2367b8, #123e7c);
   border-color: #e7c770;
+  box-shadow: 0 2px 8px rgba(18, 62, 124, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.22);
   color: #ffffff !important;
 }
 
