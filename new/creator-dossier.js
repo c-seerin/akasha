@@ -265,8 +265,11 @@
     }
   ];
 
+  const PLOT_STAGES = ['事件前', '前期', '中期', '后期', '随机'];
+
   const state = {
     startLocation: '',
+    plotStage: '随机',
     forcedSource: 'auto'
   };
 
@@ -355,6 +358,10 @@
     return loc ? `开局位置：${loc}` : '';
   }
 
+  function getPlotStageLine() {
+    return `剧情阶段：${state.plotStage || '随机'}`;
+  }
+
   /* ------------------------------------------------------------------
      2. Bespoke Contract Builders (Zero === INITIAL PROFILE ===)
      ------------------------------------------------------------------ */
@@ -405,6 +412,7 @@
       '【时间登录点】',
       world.full,
       ...(getStartLocationLine() ? [getStartLocationLine()] : []),
+      getPlotStageLine(),
       '',
       '【人物设定】',
       `样貌：${look}`,
@@ -476,6 +484,7 @@
       '【世界登录点】',
       world.full,
       ...(getStartLocationLine() ? [getStartLocationLine()] : []),
+      getPlotStageLine(),
       '',
       '【人物设定】',
       `外貌：${look}`,
@@ -525,6 +534,7 @@
     if (g && g !== '依原设') L.push(`性别：${g}`);
     if (worldFinal) L.push(`世界线：${worldFinal}`);
     if (getStartLocationLine()) L.push(getStartLocationLine());
+    L.push(getPlotStageLine());
     if (x) L.push(`备注：${x}`);
 
     const talents = getTalentRollSummary();
@@ -612,9 +622,15 @@
             <span>天赋：</span><strong data-cd-talent-pill>未抽卡</strong>
           </a>
         </div>
-        <div class="cd-field" style="margin-bottom:14px;">
+        <div class="cd-field" style="margin-bottom:12px;">
           <label class="cd-field-label">开局位置（选填 · 角色开局物理所在地）</label>
-          <input type="text" data-start-location-input placeholder="可留空，如：冬木新都 / 伦敦时钟塔 / 柳洞寺；留空则开局抽种子自选">
+          <input type="text" data-start-location-input placeholder="可留空，如：冬木新都 / 伦敦时钟塔 / 柳洞寺；留空则由世界线自然落脚">
+        </div>
+        <div class="cd-field" style="margin-bottom:14px;">
+          <label class="cd-field-label">剧情阶段（主线时间节点）</label>
+          <div class="cd-micro-chips">
+            ${PLOT_STAGES.map(st => `<button type="button" class="cd-chip${st === state.plotStage ? ' is-on' : ''}" data-plot-stage="${st}">${st}</button>`).join('')}
+          </div>
         </div>
         <div class="cd-contract-box">
           <pre class="cd-contract-pre" data-live-contract></pre>
@@ -632,6 +648,14 @@
       state.startLocation = locInp.value;
       window.__lastFilledSection = sectionId;
       refreshAllStudios();
+    });
+
+    folio.querySelectorAll('[data-plot-stage]').forEach(chip => {
+      chip.addEventListener('click', () => {
+        state.plotStage = chip.dataset.plotStage;
+        window.__lastFilledSection = sectionId;
+        refreshAllStudios();
+      });
     });
 
     const copyBtn = folio.querySelector('[data-copy-contract]');
@@ -1549,6 +1573,7 @@
     $$('[data-start-location-input]').forEach(inp => {
       if (inp.value !== state.startLocation) inp.value = state.startLocation;
     });
+    $$('[data-plot-stage]').forEach(btn => btn.classList.toggle('is-on', btn.dataset.plotStage === state.plotStage));
     $$('[data-src-pick]').forEach(btn => btn.classList.toggle('is-on', btn.dataset.srcPick === state.forcedSource));
 
     /* --- #servant-profile --- */

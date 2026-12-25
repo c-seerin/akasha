@@ -693,6 +693,8 @@
   };
   const AUTH_RANKS = ['C', 'B', 'A', 'A+', 'A++', 'A+++'];
 
+  const PLOT_STAGES = ['事件前', '前期', '中期', '后期', '随机'];
+
   const dv = {
     bg: 'avalon-tower',
     type: '神明',
@@ -713,7 +715,8 @@
     greatAuths: [],
     attendantRoles: {},
     showArchivedBox: false,
-    startLocation: ''
+    startLocation: '',
+    plotStage: '随机'
   };
 
   function canPickCard(poolKey, name) {
@@ -806,6 +809,7 @@
     const w = getWorldSummary();
     if (w && w !== '未选择') L.push(`世界线：${w}`);
     if (dv.startLocation.trim()) L.push(`开局位置：${dv.startLocation.trim()}`);
+    L.push(`剧情阶段：${dv.plotStage || '随机'}`);
 
     if (f.name) L.push(`姓名 / 神名：${f.name}`);
     if (f.gender) L.push(`性别：${f.gender}`);
@@ -964,7 +968,7 @@
             </div>
             <div class="cd-field">
               <label class="cd-field-label">开局位置（选填）</label>
-              <input type="text" data-dv-loc placeholder="开局物理所在地，留空抽种子自选；如：乌鲁克南门 / 爱琴海港 / 冬木新都">
+              <input type="text" data-dv-loc placeholder="开局物理所在地，留空自动落点；如：乌鲁克南门 / 爱琴海港 / 冬木新都">
             </div>
             <div class="cd-field">
               <label class="cd-field-label">外貌特征</label>
@@ -973,6 +977,12 @@
             <div class="cd-field">
               <label class="cd-field-label">性格与行动原理</label>
               <input data-dv-static="persona" placeholder="言行举止、善恶尺度或无法妥协的原则">
+            </div>
+          </div>
+          <div class="cd-field" style="margin-top:12px;">
+            <label class="cd-field-label">剧情阶段（主线时间节点）</label>
+            <div class="cd-micro-chips">
+              ${PLOT_STAGES.map(st => `<button type="button" class="cd-chip${st === dv.plotStage ? ' is-on' : ''}" data-dv-stage="${st}">${st}</button>`).join('')}
             </div>
           </div>
         </div>
@@ -1071,6 +1081,12 @@
     shell.querySelector('[data-dv-loc]').addEventListener('input', e => {
       dv.startLocation = e.target.value;
       syncDivineLive();
+    });
+    shell.querySelectorAll('[data-dv-stage]').forEach(chip => {
+      chip.addEventListener('click', () => {
+        dv.plotStage = chip.dataset.dvStage;
+        syncDivineLive();
+      });
     });
     const copyBtn = shell.querySelector('[data-dv-copy]');
     copyBtn.addEventListener('click', () => {
@@ -1595,6 +1611,7 @@
     shell.querySelector('[data-dv-talent]').textContent = getTalentSummary().pill;
     const locInp = shell.querySelector('[data-dv-loc]');
     if (locInp && locInp.value !== dv.startLocation) locInp.value = dv.startLocation;
+    shell.querySelectorAll('[data-dv-stage]').forEach(b => b.classList.toggle('is-on', b.dataset.dvStage === dv.plotStage));
     shell.querySelector('[data-dv-pre]').textContent = buildDivineRecordText();
   }
 
@@ -1626,12 +1643,14 @@
       nps: [{ name: '', rank: 'A+', type: '对军宝具', desc: '' }],
       notes: ''
     },
-    startLocation: ''
+    startLocation: '',
+    plotStage: '随机'
   };
 
   function buildLostbeltRecordText() {
     const L = ['【异闻带登录】'];
     if (lb.startLocation.trim()) L.push(`开局位置：${lb.startLocation.trim()}`);
+    L.push(`剧情阶段：${lb.plotStage || '随机'}`);
     if (lb.mode === 'crypter') {
       const c = lb.crypter;
       L.push('类型：隐匿者');
@@ -1747,9 +1766,15 @@
       <div class="cd-folio">
         <div class="cd-folio-head"><h4 class="cd-folio-title">登记预览</h4></div>
         <div class="cd-folio-body">
-          <div class="cd-field" style="margin-bottom:14px;">
+          <div class="cd-field" style="margin-bottom:12px;">
             <label class="cd-field-label">开局位置（选填 · 角色开局物理所在地）</label>
-            <input type="text" data-lb-loc placeholder="可留空，如：王城外围 / 边境聚落 / 冻土哨所；留空则开局抽种子自选">
+            <input type="text" data-lb-loc placeholder="可留空，如：王城外围 / 边境聚落 / 冻土哨所；留空自动落点">
+          </div>
+          <div class="cd-field" style="margin-bottom:14px;">
+            <label class="cd-field-label">剧情阶段（主线时间节点）</label>
+            <div class="cd-micro-chips">
+              ${PLOT_STAGES.map(st => `<button type="button" class="cd-chip${st === lb.plotStage ? ' is-on' : ''}" data-lb-stage="${st}">${st}</button>`).join('')}
+            </div>
           </div>
           <div class="cd-lb-preview-box">
             <pre class="cd-contract-pre" data-lb-pre></pre>
@@ -1775,6 +1800,12 @@
     shell.querySelector('[data-lb-loc]').addEventListener('input', e => {
       lb.startLocation = e.target.value;
       syncLostbeltLive();
+    });
+    shell.querySelectorAll('[data-lb-stage]').forEach(chip => {
+      chip.addEventListener('click', () => {
+        lb.plotStage = chip.dataset.lbStage;
+        syncLostbeltLive();
+      });
     });
     const copyBtn = shell.querySelector('[data-lb-copy]');
     copyBtn.addEventListener('click', () => {
@@ -2084,6 +2115,7 @@
     shell.querySelector('[data-lb-badge]').textContent = `${lb.world.place || '未知坐标'} · 深度 ${lb.world.depth || 'A'}`;
     const lbLocInp = shell.querySelector('[data-lb-loc]');
     if (lbLocInp && lbLocInp.value !== lb.startLocation) lbLocInp.value = lb.startLocation;
+    shell.querySelectorAll('[data-lb-stage]').forEach(b => b.classList.toggle('is-on', b.dataset.lbStage === lb.plotStage));
     shell.querySelector('[data-lb-pre]').textContent = buildLostbeltRecordText();
   }
 
