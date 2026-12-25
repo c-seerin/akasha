@@ -37,6 +37,33 @@
     return w || '未选择';
   }
 
+  function getWorldLoginLines() {
+    const r = document.querySelector('input[name="entry-world"]:checked') ||
+              document.querySelector('input[name="servant-entry-world"]:checked');
+    if (!r) {
+      const w = getWorldSummary();
+      return w && w !== '未选择' ? [`世界线：${w}`] : ['世界线：未选择（请先选择目标世界线或手写指定）'];
+    }
+    if (r.id === 'pick-custom') {
+      const c = (document.getElementById('custom-timeline-entry')?.value || '').trim();
+      return [c ? `世界线：原创：${c}` : '世界线：原创（未填具体设定）'];
+    }
+    const card = r.closest('.timeline-card');
+    if (card) {
+      const title = card.querySelector('h4')?.textContent.trim() || r.value || '已选世界线';
+      const rawVal = (r.value || '').trim();
+      const tl = (window.__tlChoiceOf && window.__tlChoiceOf(card)) || card.getAttribute('data-tl-choice') || '';
+      const cleanTitle = title.replace(/^里侧登录点\s*[·・]\s*/, '');
+      const out = [`世界线：${cleanTitle}`];
+      if (rawVal && rawVal !== title && rawVal !== cleanTitle && !rawVal.includes('|')) {
+        out.push(`切入点：${rawVal}`);
+      }
+      if (tl) out.push(`时间点：${tl}`);
+      return out;
+    }
+    return [`世界线：${r.value || getWorldSummary()}`];
+  }
+
   function getTalentSummary() {
     const roll = window.__TALENT_EXPORT__ ? window.__TALENT_EXPORT__() : { selected: [], custom: '' };
     const picked = (Array.isArray(roll.selected) ? roll.selected : []).filter(x => !String(x.step || '').includes('异世界'));
@@ -1644,17 +1671,38 @@
       notes: ''
     },
     startLocation: '',
-    plotStage: '随机'
+    plotStage: '随机',
+    stageMode: 'self'
   };
 
   function buildLostbeltRecordText() {
+    const isCross = lb.stageMode === 'cross';
+    const worldText = getWorldSummary();
     const L = ['【异闻带登录】'];
-    if (lb.startLocation.trim()) L.push(`开局位置：${lb.startLocation.trim()}`);
-    L.push(`剧情阶段：${lb.plotStage || '随机'}`);
+
+    const pushStageBlock = () => {
+      if (isCross) {
+        L.push('', '【世界登录点】');
+        L.push(...getWorldLoginLines());
+        L.push(lb.mode === 'crypter'
+          ? '开局舞台：切入既有世界线（跨带访客／异闻带隐匿者）'
+          : '开局舞台：切入既有世界线（来自剪定异闻史的异界存在）');
+        if (lb.startLocation.trim()) L.push(`开局位置：${lb.startLocation.trim()}`);
+        L.push(`剧情阶段：${lb.plotStage || '随机'}`);
+      } else {
+        L.push('', '【开局舞台】');
+        L.push('开局舞台：留守本异闻带（自建第 8 异闻带本土开演）');
+        if (lb.startLocation.trim()) L.push(`开局位置：${lb.startLocation.trim()}`);
+        L.push(`剧情阶段：${lb.plotStage || '随机'}`);
+      }
+    };
+
     if (lb.mode === 'crypter') {
       const c = lb.crypter;
       L.push('类型：隐匿者');
       if (c.name) L.push(`姓名：${c.name}`);
+      pushStageBlock();
+      L.push('');
       if (c.gender) L.push(`性别：${c.gender}`);
       if (c.age) L.push(`年龄：${c.age}`);
       if (c.look) L.push(`外貌：${c.look}`);
@@ -1664,7 +1712,7 @@
       if (c.persona) L.push(`性格：${c.persona}`);
       if (c.idea) L.push(`理念：${c.idea}`);
       if (c.from) L.push(`出身：${c.from}`);
-      if (lb.world.place) L.push(`所辖异闻带：${lb.world.place}`);
+      if (lb.world.place) L.push(`${isCross ? '原辖异闻带' : '所辖异闻带'}：${lb.world.place}`);
       if (c.servant) L.push(`从者：${c.servant}`);
       if (c.gs) L.push(`大令咒：${c.gs}（发动以生命为代价）`);
       if (c.notes) L.push(`补充说明：${c.notes}`);
@@ -1673,6 +1721,8 @@
       L.push('类型：异闻带存在');
       L.push(`职阶：${b.cls}`);
       if (b.truename) L.push(`真名：${b.truename}`);
+      pushStageBlock();
+      L.push('');
       if (b.gender) L.push(`性别：${b.gender}`);
       if (b.align) L.push(`属性：${b.align}`);
       if (b.size) L.push(`身高 / 体重：${b.size}`);
@@ -1692,8 +1742,8 @@
     }
 
     const w = lb.world;
-    L.push('', '-------------------------------------------------', '【异闻带情报】');
-    L.push(`位置：${w.place || '南欧'}`);
+    L.push('', '-------------------------------------------------', isCross ? '【异闻带情报（角色出身源流）】' : '【异闻带情报】');
+    L.push(`${isCross ? '出身异闻带坐标' : '位置'}：${w.place || '南欧'}`);
     L.push(`异闻带之王：${w.king || '待定'}`);
     L.push(`空想树：${w.tree || '未命名空想树'}｜异闻带深度：${w.depth || 'A'}`);
     if (w.year || w.event) L.push(`历史分歧点：${[w.year, w.event].filter(Boolean).join(' · ')}`);
@@ -1766,12 +1816,36 @@
       <div class="cd-folio">
         <div class="cd-folio-head"><h4 class="cd-folio-title">登记预览</h4></div>
         <div class="cd-folio-body">
+          <div class="cd-field" style="margin-bottom:14px;">
+            <label class="cd-field-label">开局舞台</label>
+            <div class="cd-arch-grid cols-2">
+              <button type="button" class="cd-arch-card is-on" data-lb-stage-mode="self">
+                <strong>留守本异闻带（默认）</strong><span>在自建第 8 异闻带本土开演，不强绑他作主线；阶段对应空想树与迦勒底接触进度。</span>
+              </button>
+              <button type="button" class="cd-arch-card" data-lb-stage-mode="cross">
+                <strong>切入既有世界线（异界存在）</strong><span>携本异闻带出身落脚已选世界线，以剪定世界异界存在／跨带访客身份介入主线。</span>
+              </button>
+            </div>
+          </div>
+          <div data-lb-world-bar style="display:none;margin-bottom:12px;">
+            <div class="cd-linked-strip" style="margin:0;">
+              <span class="cd-link-pill">
+                <span>目标世界线：</span><strong data-lb-world>未选择</strong>
+              </span>
+              <button type="button" class="cd-link-pill" data-lb-go-world style="cursor:pointer;">
+                <span>✦ 前往选择世界线</span>
+              </button>
+            </div>
+            <div data-lb-world-warn style="display:none;margin-top:6px;font-size:12px;opacity:.82;">
+              尚未在世界线页选择目标主线，请点上方「前往选择世界线」挂载后再回到本页复制。
+            </div>
+          </div>
           <div class="cd-field" style="margin-bottom:12px;">
             <label class="cd-field-label">开局位置（选填 · 角色开局物理所在地）</label>
             <input type="text" data-lb-loc placeholder="可留空，如：王城外围 / 边境聚落 / 冻土哨所；留空自动落点">
           </div>
           <div class="cd-field" style="margin-bottom:14px;">
-            <label class="cd-field-label">剧情阶段（主线时间节点）</label>
+            <label class="cd-field-label" data-lb-stage-label>剧情阶段（本异闻带进度：初降整合 → 本土暗涌 → 外敌逼近 → 存亡前夜）</label>
             <div class="cd-micro-chips">
               ${PLOT_STAGES.map(st => `<button type="button" class="cd-chip${st === lb.plotStage ? ' is-on' : ''}" data-lb-stage="${st}">${st}</button>`).join('')}
             </div>
@@ -1796,6 +1870,16 @@
         lb.mode = btn.dataset.lbMode;
         renderLostbeltDynamic();
       });
+    });
+    shell.querySelectorAll('[data-lb-stage-mode]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        lb.stageMode = btn.dataset.lbStageMode;
+        syncLostbeltLive();
+      });
+    });
+    shell.querySelector('[data-lb-go-world]')?.addEventListener('click', () => {
+      closeLbGate();
+      location.hash = '#timeline';
     });
     shell.querySelector('[data-lb-loc]').addEventListener('input', e => {
       lb.startLocation = e.target.value;
@@ -2112,9 +2196,31 @@
   function syncLostbeltLive() {
     const shell = document.querySelector('#lb-gate .cd-hidden-single');
     if (!shell) return;
-    shell.querySelector('[data-lb-badge]').textContent = `${lb.world.place || '未知坐标'} · 深度 ${lb.world.depth || 'A'}`;
+    const isCross = lb.stageMode === 'cross';
+    const worldText = getWorldSummary();
+    shell.querySelector('[data-lb-badge]').textContent = isCross
+      ? `异界切入 · ${worldText !== '未选择' ? worldText : '待选世界线'}`
+      : `${lb.world.place || '未知坐标'} · 深度 ${lb.world.depth || 'A'}`;
+    shell.querySelectorAll('[data-lb-stage-mode]').forEach(b => b.classList.toggle('is-on', b.dataset.lbStageMode === lb.stageMode));
+    const worldBar = shell.querySelector('[data-lb-world-bar]');
+    if (worldBar) worldBar.style.display = isCross ? '' : 'none';
+    const worldEl = shell.querySelector('[data-lb-world]');
+    if (worldEl) worldEl.textContent = worldText;
+    const worldWarn = shell.querySelector('[data-lb-world-warn]');
+    if (worldWarn) worldWarn.style.display = (isCross && worldText === '未选择') ? '' : 'none';
+    const stageLbl = shell.querySelector('[data-lb-stage-label]');
+    if (stageLbl) {
+      stageLbl.textContent = isCross
+        ? '剧情阶段（所选世界线主线时间节点）'
+        : '剧情阶段（本异闻带进度：初降整合 → 本土暗涌 → 外敌逼近 → 存亡前夜）';
+    }
     const lbLocInp = shell.querySelector('[data-lb-loc]');
-    if (lbLocInp && lbLocInp.value !== lb.startLocation) lbLocInp.value = lb.startLocation;
+    if (lbLocInp) {
+      if (lbLocInp.value !== lb.startLocation) lbLocInp.value = lb.startLocation;
+      lbLocInp.placeholder = isCross
+        ? '可留空，如：冬木新都 / 乌鲁克外城 / 索尔兹伯里；留空由所选世界线自然落点'
+        : '可留空，如：王城外围 / 边境聚落 / 冻土哨所；留空自动落点';
+    }
     shell.querySelectorAll('[data-lb-stage]').forEach(b => b.classList.toggle('is-on', b.dataset.lbStage === lb.plotStage));
     shell.querySelector('[data-lb-pre]').textContent = buildLostbeltRecordText();
   }
